@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="artifact-type" content="narrative">
+<meta name="design-style" content="kiln">
+<title>雙溪口地方誌：桃園市大園區溪海國小、溪海里與和平里的時光地景</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  color-scheme: light;
+
+  /* 1. Kiln Style Tokens */
+  --background: #f4f1ea;
+  --surface-container-low: #ebe6db;
+  --surface-container: #e3ddd0;
+  --surface-container-high: #d9d1c2;
+
+  --on-surface: #1c1b18;
+  --on-surface-variant: #5e5a51;
+
+  --outline: #1c1b18;
+  --outline-variant: #d2cbbd;
+
+  --primary: #1c1b18;
+  --on-primary: #f4f1ea;
+  --primary-container: #ebe6db;
+  --on-primary-container: #1c1b18;
+  --secondary: #4a5d46;
+  --tertiary: #9e3b2b;
+  --error: #9e2a22;
+  --on-error: #f4f1ea;
+
+  --data-1: #4a5d46;
+  --data-2: #9e3b2b;
+  --data-3: #1c1b18;
+  --data-4: #8a6f48;
+  --data-context: #c7bfb0;
+
+  /* Diagram & map semantic tokens */
+  --water-fill: #dce4df;
+  --water-stroke: #567067;
+  --earth-warm: #dfd7c6;
+  --brick-soft: #f2e2de;
+  --moss-soft: #e2e8df;
+  --grid-line: rgba(28, 27, 24, 0.06);
+
+  /* Fonts (Traditional Chinese first per non-Latin rules) */
+  --font-headline: 'Noto Serif TC', 'Shippori Mincho', serif;
+  --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+  --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+  /* Shape */
+  --rounded: 0.125rem;
+  --rounded-lg: 0.125rem;
+  --rounded-full: 0.125rem;
+
+  /* Style effects */
+  --rule-sumi-left: 2px solid var(--outline);
+  --rule-cinnabar-left: 2px solid var(--tertiary);
+  --rule-moss-left: 2px solid var(--secondary);
+  --rule-sumi: 1px solid var(--outline);
+  --rule-linen: 1px solid var(--outline-variant);
+  --label-tracking: 0.12em;
+
+  /* 3. Shared Foundation Tokens */
+  --positive: #3e5b3a;
+  --warning: #8a6f48;
+  --focus: #9e3b2b;
+
+  /* Narrative Type Scale */
+  --display-size: clamp(2.1rem, 1.45rem + 2.6vw, 3.35rem);
+  --headline-size: clamp(1.55rem, 1.2rem + 1.35vw, 2.15rem);
+  --subhead-size: clamp(1.1rem, 1.02rem + 0.35vw, 1.3rem);
+  --body-size: clamp(1rem, 0.96rem + 0.18vw, 1.09375rem);
+  --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+  /* Spacing scale (4pt base) */
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2.5rem;
+  --space-2xl: 4rem;
+  --space-3xl: 5.5rem;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-micro: 120ms;
+  --dur-short: 220ms;
+  --dur-long: 420ms;
+}
+
+/* Base reset */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  overflow-x: clip;
+  margin: 0;
+  padding: 0;
+  background-color: var(--background);
+  color: var(--on-surface);
+  font-family: var(--font-body);
+  font-size: var(--body-size);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+}
+header { position: static !important; }
+button, input, select, textarea { font-family: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.page-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+}
+.page-shell * { min-width: 0; }
+
+/* Section dividers & rhythm */
+.story-section {
+  padding: var(--space-2xl) 0;
+  border-top: var(--rule-linen);
+}
+.story-section.banded {
+  background-color: var(--surface-container-low);
+  margin-left: calc(-1 * var(--space-lg));
+  margin-right: calc(-1 * var(--space-lg));
+  padding-left: var(--space-lg);
+  padding-right: var(--space-lg);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-linen);
+}
+
+/* Typography classes */
+.kicker {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  font-weight: 500;
+  color: var(--secondary);
+  margin: 0 0 var(--space-sm) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.kicker .mono-code {
+  letter-spacing: var(--label-tracking);
+  text-transform: uppercase;
+}
+.display-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--display-size);
+  line-height: 1.18;
+  color: var(--on-surface);
+  margin: 0;
+}
+.section-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: var(--headline-size);
+  line-height: 1.25;
+  color: var(--on-surface);
+  margin: 0;
+}
+.subhead-moss {
+  font-family: var(--font-headline);
+  font-weight: 500;
+  font-size: var(--subhead-size);
+  line-height: 1.45;
+  color: var(--secondary);
+  margin: var(--space-sm) 0 0 0;
+}
+.prose {
+  max-width: 65ch;
+  color: var(--on-surface);
+  margin: var(--space-md) 0 0 0;
+}
+.prose-muted {
+  max-width: 65ch;
+  color: var(--on-surface-variant);
+  font-size: 0.95rem;
+  margin: var(--space-sm) 0 0 0;
+}
+
+/* Hero block with vertical cinnabar hanko seal */
+.hero-header {
+  padding-bottom: var(--space-2xl);
+}
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-lg);
+}
+.hero-titles {
+  flex: 1 1 auto;
+}
+.seal-stamp {
+  flex: 0 0 auto;
+  border: 1px solid var(--tertiary);
+  color: var(--tertiary);
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 0.875rem;
+  letter-spacing: 0.22em;
+  padding: 0.55rem 0.45rem;
+  writing-mode: vertical-rl;
+  border-radius: var(--rounded);
+  user-select: none;
+  background-color: transparent;
+}
+.hero-lede {
+  margin-top: var(--space-lg);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--surface-container-low);
+  border-left: var(--rule-cinnabar-left);
+  border-radius: var(--rounded);
+  max-width: 68ch;
+}
+.hero-lede p {
+  margin: 0;
+  color: var(--on-surface);
+}
+.hero-lede .quote-attribution {
+  margin-top: var(--space-sm);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+
+/* Quick index anchors */
+.chapter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.chapter-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--space-md);
+  border: var(--rule-linen);
+  background-color: var(--background);
+  color: var(--on-surface);
+  text-decoration: none;
+  font-size: 0.9rem;
+  border-radius: var(--rounded);
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.chapter-link:hover {
+  background-color: var(--surface-container);
+}
+
+/* Washi Cards */
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-xl);
+}
+.washi-card {
+  background-color: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md) var(--space-lg);
+}
+.washi-card.cinnabar-spine {
+  border-left: var(--rule-cinnabar-left);
+}
+.washi-card.moss-spine {
+  border-left: var(--rule-moss-left);
+}
+.washi-card .card-label {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+  margin-bottom: var(--space-xs);
+}
+.washi-card .card-value {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  line-height: 1.2;
+  color: var(--on-surface);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+.washi-card .card-note {
+  margin-top: var(--space-xs);
+  color: var(--secondary);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+/* Buttons & Filter Pills (Kiln uses 2px corners, no pills) */
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-top: var(--space-lg);
+}
+.kiln-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  border-radius: var(--rounded);
+  border: var(--rule-linen);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+.kiln-btn:hover {
+  background-color: var(--surface-container-high);
+}
+.kiln-btn.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.kiln-btn.moss-active.active {
+  background-color: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+
+/* Two-column asymmetric layout for Map & Inspector */
+.map-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  align-items: start;
+}
+.map-canvas-box {
+  background-color: var(--surface-container-low);
+  background-image:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+  border: var(--rule-sumi);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.map-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-top: var(--space-sm);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-linen);
+  font-size: var(--label-size);
+  color: var(--on-surface-variant);
+}
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.legend-swatch {
+  width: 12px;
+  height: 12px;
+  display: inline-block;
+  border-radius: var(--rounded);
+}
+.swatch-xihai { background-color: var(--secondary); }
+.swatch-heping { background-color: var(--tertiary); }
+.swatch-water { background-color: var(--water-stroke); }
+.swatch-school { background-color: var(--primary); }
+
+.map-svg {
+  width: 100%;
+  height: auto;
+  min-height: 360px;
+  display: block;
+}
+.map-pin {
+  cursor: pointer;
+}
+.map-pin circle.pin-halo {
+  fill: transparent;
+  transition: fill var(--dur-short) var(--ease-out);
+}
+.map-pin:hover circle.pin-halo,
+.map-pin:focus-visible circle.pin-halo,
+.map-pin.selected circle.pin-halo {
+  fill: var(--surface-container-high);
+}
+.map-pin text {
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 500;
+  fill: var(--on-surface);
+  pointer-events: none;
+}
+.map-pin.selected text {
+  font-weight: 700;
+}
+
+.inspector-panel {
+  background-color: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.tag-badge {
+  display: inline-block;
+  padding: 0.2rem 0.5rem;
+  border: var(--rule-linen);
+  background-color: var(--background);
+  color: var(--secondary);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  border-radius: var(--rounded);
+}
+.tag-badge.heping {
+  color: var(--tertiary);
+  border-color: var(--tertiary);
+}
+.inspector-title {
+  font-family: var(--font-headline);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: var(--space-sm) 0 var(--space-xs) 0;
+}
+.inspector-meaning {
+  font-weight: 500;
+  color: var(--secondary);
+  margin: 0 0 var(--space-md) 0;
+}
+.inspector-desc {
+  margin: 0;
+  color: var(--on-surface);
+}
+.inspector-meta {
+  margin-top: var(--space-md);
+  padding-top: var(--space-sm);
+  border-top: var(--rule-linen);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+
+/* Toponym directory cards */
+.toponym-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-lg);
+}
+.toponym-card {
+  text-align: left;
+  background-color: var(--background);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+  cursor: pointer;
+  min-height: 44px;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.toponym-card:hover {
+  background-color: var(--surface-container-low);
+}
+.toponym-card.selected {
+  background-color: var(--surface-container);
+  border-left-color: var(--tertiary);
+}
+.toponym-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-sm);
+}
+.toponym-name {
+  font-family: var(--font-headline);
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--on-surface);
+}
+.toponym-village {
+  font-size: var(--label-size);
+  color: var(--secondary);
+}
+.toponym-card.heping-card .toponym-village {
+  color: var(--tertiary);
+}
+.toponym-meaning {
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+  margin-top: var(--space-xs);
+}
+
+/* Clan & Faith Switcher + Timeline */
+.clan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  align-items: start;
+}
+.clan-selector-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.clan-tab-btn {
+  text-align: left;
+  padding: var(--space-md);
+  min-height: 44px;
+  background-color: var(--background);
+  border: var(--rule-linen);
+  border-left: 3px solid var(--outline-variant);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.clan-tab-btn:hover {
+  background-color: var(--surface-container);
+}
+.clan-tab-btn.active {
+  background-color: var(--surface-container);
+  border-left-color: var(--tertiary);
+}
+.clan-tab-title {
+  font-family: var(--font-headline);
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: var(--on-surface);
+  display: block;
+}
+.clan-tab-sub {
+  font-size: 0.85rem;
+  color: var(--on-surface-variant);
+  display: block;
+  margin-top: 0.2rem;
+}
+.clan-detail-card {
+  background-color: var(--background);
+  border: var(--rule-linen);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.fact-list {
+  margin: var(--space-md) 0 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: var(--rule-linen);
+}
+.fact-list li {
+  padding: var(--space-sm) 0;
+  border-bottom: var(--rule-linen);
+  display: grid;
+  grid-template-columns: minmax(90px, 120px) minmax(0, 1fr);
+  gap: var(--space-md);
+  font-size: 0.95rem;
+}
+.fact-key {
+  font-weight: 500;
+  color: var(--secondary);
+}
+
+/* Interactive Chronology Strip */
+.timeline-wrapper {
+  margin-top: var(--space-xl);
+}
+.timeline-track {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(130px, 100%), 1fr));
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.era-btn {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  min-height: 44px;
+  border: var(--rule-linen);
+  background-color: var(--background);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.era-btn:hover {
+  background-color: var(--surface-container-high);
+}
+.era-btn.active {
+  background-color: var(--primary);
+  color: var(--on-primary);
+  border-color: var(--primary);
+}
+.era-year {
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  display: block;
+  opacity: 0.85;
+}
+.era-short {
+  font-weight: 500;
+  font-size: 0.9rem;
+  display: block;
+  margin-top: 0.15rem;
+}
+.era-stage {
+  margin-top: var(--space-md);
+  padding: var(--space-md) var(--space-lg);
+  background-color: var(--background);
+  border-left: var(--rule-cinnabar-left);
+  border-radius: var(--rounded);
+}
+
+/* 12-Month Agricultural Phenology Strip */
+.month-strip {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--space-xs);
+  margin-top: var(--space-lg);
+}
+.month-btn {
+  min-height: 48px;
+  padding: var(--space-xs);
+  border: var(--rule-linen);
+  background-color: var(--surface-container-low);
+  color: var(--on-surface);
+  font-family: var(--font-label);
+  font-size: 0.85rem;
+  font-weight: 500;
+  border-radius: var(--rounded);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.month-btn:hover {
+  background-color: var(--surface-container-high);
+}
+.month-btn.active {
+  background-color: var(--secondary);
+  color: var(--on-primary);
+  border-color: var(--secondary);
+}
+.month-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--rounded);
+  background-color: var(--data-4);
+}
+.month-btn.season-spring .month-dot { background-color: var(--tertiary); }
+.month-btn.season-summer .month-dot { background-color: var(--secondary); }
+.month-btn.season-autumn .month-dot { background-color: var(--data-4); }
+.month-btn.season-winter .month-dot { background-color: var(--on-surface-variant); }
+.month-btn.active .month-dot { background-color: var(--on-primary); }
+
+.season-stage {
+  margin-top: var(--space-md);
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: var(--space-lg);
+  background-color: var(--surface-container-low);
+  border-left: var(--rule-moss-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+/* Kiln-styled clean data table */
+.kiln-table-wrap {
+  margin-top: var(--space-xl);
+  overflow-x: auto;
+}
+.kiln-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+.kiln-table thead th {
+  text-align: left;
+  padding: var(--space-sm) var(--space-md);
+  border-top: var(--rule-sumi);
+  border-bottom: var(--rule-sumi);
+  font-family: var(--font-label);
+  font-size: var(--label-size);
+  color: var(--secondary);
+  font-weight: 500;
+}
+.kiln-table tbody td {
+  padding: var(--space-md);
+  border-bottom: var(--rule-linen);
+  vertical-align: top;
+}
+.kiln-table .num-col {
+  font-family: var(--font-label);
+  font-variant-numeric: lining-nums tabular-nums;
+  white-space: nowrap;
+}
+
+/* Pond metric visual bars */
+.pond-bars {
+  margin-top: var(--space-lg);
+  display: grid;
+  gap: var(--space-md);
+}
+.pond-bar-row {
+  display: grid;
+  grid-template-columns: minmax(140px, 180px) minmax(0, 1fr) auto;
+  gap: var(--space-md);
+  align-items: center;
+}
+.pond-bar-track {
+  height: 16px;
+  background-color: var(--surface-container);
+  border-radius: var(--rounded);
+  overflow: hidden;
+}
+.pond-bar-fill {
+  height: 100%;
+  background-color: var(--data-1);
+}
+.pond-bar-fill.cinnabar {
+  background-color: var(--data-2);
+}
+
+/* School transformation & Principal Mommy story selector */
+.school-two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+}
+.story-reader-box {
+  margin-top: var(--space-xl);
+  background-color: var(--background);
+  border: var(--rule-linen);
+  border-left: var(--rule-cinnabar-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+
+/* Contemporary Art & Ecology split + Interactive Staircase Anatomy */
+.staircase-workbench {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: var(--space-lg);
+  margin-top: var(--space-lg);
+  align-items: center;
+}
+.staircase-svg-box {
+  background-color: var(--surface-container-low);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  padding: var(--space-md);
+}
+.stair-layer {
+  cursor: pointer;
+  transition: opacity var(--dur-short) var(--ease-out);
+}
+.stair-layer:hover {
+  opacity: 0.88;
+}
+
+/* Quiz Section */
+.quiz-box {
+  margin-top: var(--space-lg);
+  background-color: var(--surface-container-low);
+  border-left: var(--rule-sumi-left);
+  border-radius: var(--rounded);
+  padding: var(--space-lg);
+}
+.quiz-options {
+  display: grid;
+  gap: var(--space-sm);
+  margin-top: var(--space-md);
+}
+.quiz-opt-btn {
+  text-align: left;
+  min-height: 44px;
+  padding: var(--space-sm) var(--space-md);
+  background-color: var(--background);
+  border: var(--rule-linen);
+  border-radius: var(--rounded);
+  cursor: pointer;
+  color: var(--on-surface);
+  font-size: 0.95rem;
+  transition: background-color var(--dur-short) var(--ease-out);
+}
+.quiz-opt-btn:hover:not(:disabled) {
+  background-color: var(--surface-container-high);
+}
+.quiz-opt-btn.is-correct {
+  background-color: var(--moss-soft);
+  border-color: var(--positive);
+  color: var(--on-surface);
+  font-weight: 500;
+}
+.quiz-opt-btn.is-wrong {
+  background-color: var(--brick-soft);
+  border-color: var(--error);
+  color: var(--on-surface);
+}
+.quiz-feedback {
+  margin-top: var(--space-md);
+  padding: var(--space-md);
+  background-color: var(--background);
+  border-left: var(--rule-moss-left);
+  border-radius: var(--rounded);
+  font-size: 0.95rem;
+}
+
+/* Collapsible details */
+details.source-drawer {
+  margin-top: var(--space-lg);
+  border-top: var(--rule-linen);
+  border-bottom: var(--rule-linen);
+  padding: var(--space-md) 0;
+}
+details.source-drawer summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--secondary);
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+/* Footer sources */
+.site-footer {
+  margin-top: var(--space-2xl);
+  padding-top: var(--space-xl);
+  border-top: var(--rule-sumi);
+  font-size: 0.875rem;
+  color: var(--on-surface-variant);
+}
+.sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+  gap: var(--space-md);
+  margin-top: var(--space-md);
+}
+.source-group h4 {
+  margin: 0 0 var(--space-xs) 0;
+  color: var(--on-surface);
+  font-size: 0.9rem;
+}
+.source-group ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Container queries for component adaptation */
+.card-wrapper { container-type: inline-size; }
+@container (max-width: 480px) {
+  .season-stage { grid-template-columns: 1fr; }
+  .fact-list li { grid-template-columns: 1fr; gap: var(--space-xs); }
+  .pond-bar-row { grid-template-columns: 1fr; gap: var(--space-xs); }
+}
+
+/* Mobile page-level breakpoint */
+@media (max-width: 640px) {
+  .page-shell {
+    padding: var(--space-lg) var(--space-md) var(--space-2xl);
+  }
+  .story-section.banded {
+    margin-left: calc(-1 * var(--space-md));
+    margin-right: calc(-1 * var(--space-md));
+    padding-left: var(--space-md);
+    padding-right: var(--space-md);
+  }
+  .hero-top {
+    flex-direction: column-reverse;
+  }
+  .seal-stamp {
+    writing-mode: horizontal-tb;
+    letter-spacing: 0.16em;
+  }
+  .map-workbench,
+  .clan-grid,
+  .season-stage,
+  .staircase-workbench {
+    grid-template-columns: 1fr;
+  }
+  .month-strip {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+</style>
+</head>
+<body>
+<div style="background:#16283f;padding:10px 5vw;border-bottom:3px solid #b08a3e;font-family:'Microsoft JhengHei',sans-serif">
+<a href="../index.html" style="color:#f7f1e3;text-decoration:none;font-weight:700">← 回溪海七十・數位典藏館</a>
+<span style="color:#d9bc7a;margin-left:14px">地方記憶館</span><a href="../files/local-memory.pdf" style="color:#d9bc7a;margin-left:18px;text-decoration:none">下載雙溪口簡介文件 PDF →</a></div>
+
+
+<main class="page-shell">
+
+  <!-- HERO / OPENING -->
+  <header class="hero-header">
+    <div class="hero-top">
+      <div class="hero-titles">
+        <p class="kicker">
+          <span class="mono-code">TAOYUAN · DAYUAN · SHUANGXIKOU</span>
+          <span>地方文史與校園記憶互動誌</span>
+        </p>
+        <h1 class="display-title">雙溪口地方誌：溪海國小、溪海里與和平里的時光地景</h1>
+        <p class="subhead-moss">從「城鄉差距」翻轉的偏鄉閱讀亮點學校，走進隱身紅壇、老樟樹與埤塘花海間的百年客家拓墾聚落</p>
+      </div>
+      <div class="seal-stamp" aria-label="印記：大園雙溪口">大園雙溪口</div>
+    </div>
+
+    <div class="hero-lede">
+      <p>「到了溪海才知道什麼叫做『城鄉差距』——都市學校的設備，還不如鄉下學校。」</p>
+      <p class="quote-attribution">—— 2013 年市區校長參訪大園溪海國小後的讚嘆。這座創校於 1950 年、曾僅有 18 班的小校，背後連結著梁屋與劉屋的百年開墾、新東陽家族的飲水思源，以及雙溪口兩里交織的農村再生。</p>
+    </div>
+
+    <nav class="chapter-strip" aria-label="章節快速導覽">
+      <a class="chapter-link" href="#sec-toponyms">一、雙溪口與小地名圖誌</a>
+      <a class="chapter-link" href="#sec-clans">二、隱性客家聚落與信仰</a>
+      <a class="chapter-link" href="#sec-seasons">三、四季農田與埤塘水文</a>
+      <a class="chapter-link" href="#sec-school">四、溪海國小與普仁微光</a>
+      <a class="chapter-link" href="#sec-revival">五、紅瓦屋與漂流木美學</a>
+      <a class="chapter-link" href="#sec-quiz">六、地方記憶隨堂測驗</a>
+    </nav>
+
+    <div class="metrics-grid">
+      <div class="washi-card cinnabar-spine">
+        <div class="card-label">1711 年（清康熙 50 年）</div>
+        <div class="card-value">315 年家族史</div>
+        <div class="card-note">和平里梁氏先祖三兄弟渡臺，15 世祖瑟璋公於乾隆年間入墾大園雙溪口。</div>
+      </div>
+      <div class="washi-card moss-spine">
+        <div class="card-label">1950 年（民國 39 年）</div>
+        <div class="card-value">溪海國小創校</div>
+        <div class="card-note">自「大園國校和平分校」起步，歷經校友捐資與校長經營，成為閱讀亮點學校。</div>
+      </div>
+      <div class="washi-card">
+        <div class="card-label">8.7 公頃 / 10 公頃</div>
+        <div class="card-value">雙陂蓄水命脈</div>
+        <div class="card-note">梁屋陂與罐子埤（長度 1314 公尺）撐起水稻、蓮藕與鳥類棲地的農業水網。</div>
+      </div>
+      <div class="washi-card">
+        <div class="card-label">10 個核心小地名</div>
+        <div class="card-value">溪海 × 和平</div>
+        <div class="card-note">古稱合稱「雙溪口」，記錄沙丘、草蓆屋、蔗園與清咸豐械鬥的歷史地景。</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SECTION 1: TOPONYM & SCHEMATIC MAP -->
+  <section id="sec-toponyms" class="story-section">
+    <p class="kicker"><span class="mono-code">01 / TOPONYMY &amp; HYDROLOGY</span><span>地理水文與小地名檔案</span></p>
+    <h2 class="section-title">兩條溪流交會而成的「雙溪口」，藏著十段開墾與衝突記憶</h2>
+    <p class="prose">桃園市大園區的<strong>溪海里</strong>（東、北側）與<strong>和平里</strong>（西、南側），古地名合稱「雙溪口」。發源自中壢的月眉、芝芭里小河流在洽溪合流，加上溪洲溪會合為雙溪；清光緒 20 年（1894）分屬新竹縣竹北二堡溪洲仔莊與下縣厝仔莊，日治明治 34 年（1901）併為桃仔園廳大坵園支廳雙溪口庄，直到 2014 年（民國 103 年）桃園升格直轄市，定名為大園區溪海里與和平里。</p>
+    <p class="prose-muted">點擊下方示意圖誌上的聚落標記，或使用篩選按鈕切換檢視兩里 10 處小地名的命名意義與文獻故事。</p>
+
+    <div class="btn-row" role="group" aria-label="小地名分類篩選">
+      <button type="button" class="kiln-btn active" onclick="filterToponyms('all', this)">全部地景（10）</button>
+      <button type="button" class="kiln-btn moss-active" onclick="filterToponyms('xihai', this)">溪海里（6）</button>
+      <button type="button" class="kiln-btn" onclick="filterToponyms('heping', this)">和平里（4）</button>
+      <button type="button" class="kiln-btn" onclick="filterToponyms('nature', this)">地形與水文</button>
+      <button type="button" class="kiln-btn" onclick="filterToponyms('clan', this)">姓氏與聚落史</button>
+    </div>
+
+    <div class="map-workbench">
+      <div class="map-canvas-box">
+        <svg class="map-svg" viewBox="0 0 640 430" role="img" aria-label="大園雙溪口（溪海里與和平里）地方聚落相對位置示意圖誌">
+          <!-- Directional labels -->
+          <text x="20" y="26" font-size="12" fill="var(--on-surface-variant)">北（往許厝港／北港里）</text>
+          <text x="480" y="26" font-size="12" fill="var(--on-surface-variant)">東（往田心里／大園市區）</text>
+          <text x="20" y="415" font-size="12" fill="var(--on-surface-variant)">西（往觀音區／草漯）</text>
+          <text x="470" y="415" font-size="12" fill="var(--on-surface-variant)">南（往中壢區／洽溪）</text>
+
+          <!-- Creek lines (Schematic representation of Shuangxikou Creek & Tianxinzi Creek) -->
+          <path d="M 520 400 C 440 340, 390 250, 315 190 C 260 145, 220 90, 170 35" fill="none" stroke="var(--water-stroke)" stroke-width="5" stroke-linecap="round" opacity="0.7" />
+          <path d="M 410 405 C 375 330, 345 265, 315 190" fill="none" stroke="var(--water-stroke)" stroke-width="3.5" stroke-dasharray="6 4" opacity="0.65" />
+          <text x="215" y="102" font-size="11" fill="var(--water-stroke)" font-weight="500">雙溪口溪合流</text>
+          <text x="415" y="340" font-size="11" fill="var(--water-stroke)">田心子溪／中壢來水</text>
+
+          <!-- Boundary divider (Heping west/south vs Xihai east/north) -->
+          <path d="M 335 60 L 315 190 L 290 365" fill="none" stroke="var(--tertiary)" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.55" />
+          <text x="120" y="210" font-size="14" font-weight="600" fill="var(--tertiary)" opacity="0.4">和平里（西南部）</text>
+          <text x="435" y="150" font-size="14" font-weight="600" fill="var(--secondary)" opacity="0.45">溪海里（雙溪口東側）</text>
+
+          <!-- Ponds (Schematic) -->
+          <ellipse cx="475" cy="185" rx="34" ry="20" fill="var(--water-fill)" stroke="var(--water-stroke)" stroke-width="1.5" />
+          <text x="448" y="189" font-size="11" fill="var(--on-surface)">罐子埤</text>
+
+          <ellipse cx="180" cy="300" rx="28" ry="17" fill="var(--water-fill)" stroke="var(--water-stroke)" stroke-width="1.5" />
+          <text x="158" y="304" font-size="11" fill="var(--on-surface)">梁屋陂</text>
+
+          <ellipse cx="260" cy="120" rx="24" ry="14" fill="var(--water-fill)" stroke="var(--water-stroke)" stroke-width="1.5" />
+          <text x="235" y="124" font-size="10.5" fill="var(--on-surface)">紅土屋陂</text>
+
+          <!-- Key Landmarks & Toponym Pins -->
+          <!-- Xihai Elementary School -->
+          <g class="map-pin" id="pin-school" tabindex="0" role="button" aria-label="溪海國小（和平西路一段420號）" onclick="selectLandmark('school')" onkeydown="handlePinKey(event, 'school')">
+            <circle class="pin-halo" cx="348" cy="165" r="20" />
+            <rect x="340" y="157" width="16" height="16" fill="var(--primary)" rx="2" />
+            <text x="364" y="169">溪海國小</text>
+          </g>
+
+          <!-- Sanhe Temple -->
+          <g class="map-pin" id="pin-sanhe" tabindex="0" role="button" aria-label="雙溪口三和宮（兩里交界）" onclick="selectLandmark('sanhe')" onkeydown="handlePinKey(event, 'sanhe')">
+            <circle class="pin-halo" cx="298" cy="195" r="18" />
+            <circle cx="298" cy="195" r="7" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+            <text x="238" y="182">三和宮（紅壇）</text>
+          </g>
+
+          <!-- Xizhouzai -->
+          <g class="map-pin selected" id="pin-xizhou" tabindex="0" role="button" aria-label="溪洲仔（溪海里）" onclick="selectToponym('xizhou')" onkeydown="handlePinKey(event, 'xizhou')">
+            <circle class="pin-halo" cx="385" cy="120" r="18" />
+            <circle cx="385" cy="120" r="7" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
+            <text x="398" y="124">溪洲仔</text>
+          </g>
+
+          <!-- Chaishulun -->
+          <g class="map-pin" id="pin-chaishulun" tabindex="0" role="button" aria-label="柴梳崙（溪海里）" onclick="selectToponym('chaishulun')" onkeydown="handlePinKey(event, 'chaishulun')">
+            <circle class="pin-halo" cx="465" cy="275" r="18" />
+            <circle cx="465" cy="275" r="7" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
+            <text x="478" y="279">柴梳崙</text>
+          </g>
+
+          <!-- Caoxicuo -->
+          <g class="map-pin" id="pin-caoxicuo" tabindex="0" role="button" aria-label="草蓆厝（溪海里）" onclick="selectToponym('caoxicuo')" onkeydown="handlePinKey(event, 'caoxicuo')">
+            <circle class="pin-halo" cx="535" cy="230" r="18" />
+            <circle cx="535" cy="230" r="7" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
+            <text x="548" y="234">草蓆厝</text>
+          </g>
+
+          <!-- Lizi Xikan -->
+          <g class="map-pin" id="pin-lizixikan" tabindex="0" role="button" aria-label="李仔溪崁（溪海里）" onclick="selectToponym('lizixikan')" onkeydown="handlePinKey(event, 'lizixikan')">
+            <circle class="pin-halo" cx="395" cy="235" r="18" />
+            <circle cx="395" cy="235" r="7" fill="var(--secondary)" stroke="var(--background)" stroke-width="2" />
+            <text x="408" y="239">李仔溪崁</text>
+          </g>
+
+          <!-- Xiaxiancuozi -->
+          <g class="map-pin" id="pin-xiaxian" tabindex="0" role="button" aria-label="下縣厝仔（和平里）" onclick="selectToponym('xiaxian')" onkeydown="handlePinKey(event, 'xiaxian')">
+            <circle class="pin-halo" cx="150" cy="145" r="18" />
+            <circle cx="150" cy="145" r="7" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+            <text x="163" y="149">下縣厝仔</text>
+          </g>
+
+          <!-- Jiucuozi -->
+          <g class="map-pin" id="pin-jiucuo" tabindex="0" role="button" aria-label="舊厝仔（和平里）" onclick="selectToponym('jiucuo')" onkeydown="handlePinKey(event, 'jiucuo')">
+            <circle class="pin-halo" cx="255" cy="250" r="18" />
+            <circle cx="255" cy="250" r="7" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+            <text x="268" y="254">舊厝仔</text>
+          </g>
+
+          <!-- Liangcuo -->
+          <g class="map-pin" id="pin-liangcuo" tabindex="0" role="button" aria-label="梁厝／安定堂（和平里）" onclick="selectToponym('liangcuo')" onkeydown="handlePinKey(event, 'liangcuo')">
+            <circle class="pin-halo" cx="135" cy="255" r="18" />
+            <circle cx="135" cy="255" r="7" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+            <text x="72" y="259">梁厝（梁屋）</text>
+          </g>
+
+          <!-- Liucuo Heping -->
+          <g class="map-pin" id="pin-liucuo_hp" tabindex="0" role="button" aria-label="劉厝（和平里，三和宮周邊）" onclick="selectToponym('liucuo_hp')" onkeydown="handlePinKey(event, 'liucuo_hp')">
+            <circle class="pin-halo" cx="275" cy="215" r="18" />
+            <circle cx="275" cy="215" r="7" fill="var(--tertiary)" stroke="var(--background)" stroke-width="2" />
+            <text x="208" y="224">劉厝（和平）</text>
+          </g>
+        </svg>
+
+        <div class="map-legend-row">
+          <span class="legend-item"><span class="legend-swatch swatch-xihai"></span>溪海里小地名</span>
+          <span class="legend-item"><span class="legend-swatch swatch-heping"></span>和平里小地名與三和宮</span>
+          <span class="legend-item"><span class="legend-swatch swatch-school"></span>溪海國小</span>
+          <span class="legend-item"><span class="legend-swatch swatch-water"></span>雙溪水系與埤塘</span>
+          <span>註：依文獻相對方位繪製之人文空間示意圖，非精確比例街道圖。</span>
+        </div>
+      </div>
+
+      <aside class="inspector-panel" id="toponym-inspector" aria-live="polite">
+        <span class="tag-badge" id="insp-badge">溪海里 · 地形水文</span>
+        <h3 class="inspector-title" id="insp-title">溪洲仔</h3>
+        <p class="inspector-meaning" id="insp-meaning">地名意義：溪中的浮洲地</p>
+        <p class="inspector-desc" id="insp-desc">溪流之沖積地叫「洲」，位於田心子溪和雙溪口溪之間。該地地勢狹長，是一大片肥沃的沖積地，因此稻穀年年豐收。周邊亦保存雙溪口地區最古老的土地公廟「溪洲老福德祠」。</p>
+        <div class="inspector-meta" id="insp-meta">沿革背景：清光緒 20 年（1894）屬新竹縣竹北二堡溪洲仔莊；今為桃園市大園區溪海里重要農作核心。</div>
+      </aside>
+    </div>
+
+    <div class="toponym-grid" id="toponym-grid" aria-label="小地名檔案列表"></div>
+  </section>
+
+  <!-- SECTION 2: HIDDEN HAKKA CLANS & FAITH NETWORK -->
+  <section id="sec-clans" class="story-section banded">
+    <p class="kicker"><span class="mono-code">02 / CLAN LINEAGE &amp; FAITH</span><span>聚落家族與信仰網絡</span></p>
+    <h2 class="section-title">日常改說閩南語的隱性客家聚落：用磚瓦、輪值香爐與伯公守住祖籍記憶</h2>
+    <p class="prose">和平里與溪海里居民看似以閩籍漳州裔為主，但深入田野就會發現「雙溪口」擁有極為深厚的客家墾拓史。和廣路的<strong>梁屋</strong>（陸豐客）與三和宮旁的<strong>劉屋</strong>（饒平客），雖因世代通婚與族群融合使後代日常多以閩南語交談，卻透過「一堂多橫屋」的傳統夥房格局、農曆八月初十祭祖習俗，以及分香自溪洲老福德祠的伯公網絡，緊密維繫著社區認同。</p>
+
+    <div class="clan-grid">
+      <div class="clan-selector-list" role="tablist" aria-label="雙溪口家族與信仰體系">
+        <button type="button" class="clan-tab-btn active" role="tab" aria-selected="true" onclick="selectClan('liang', this)">
+          <span class="clan-tab-title">一、和平里梁屋（梁厝／安定堂）</span>
+          <span class="clan-tab-sub">廣東陸豐客 · 安定堂與半月池 · 新東陽麥氏外孫淵源</span>
+        </button>
+        <button type="button" class="clan-tab-btn" role="tab" aria-selected="false" onclick="selectClan('liu', this)">
+          <span class="clan-tab-title">二、三和宮旁劉屋與老商行</span>
+          <span class="clan-tab-sub">廣東饒平客劉登財開墾 · 閩籍漳州劉家三界壇老店</span>
+        </button>
+        <button type="button" class="clan-tab-btn" role="tab" aria-selected="false" onclick="selectClan('sanhe', this)">
+          <span class="clan-tab-title">三、雙溪口三和宮（紅壇）與舊戲臺傳說</span>
+          <span class="clan-tab-sub">三聖壇→聖化壇→三和宮 · 家戶輪值三官大帝香爐</span>
+        </button>
+        <button type="button" class="clan-tab-btn" role="tab" aria-selected="false" onclick="selectClan('bogong', this)">
+          <span class="clan-tab-title">四、溪洲老福德祠與田頭伯公信仰網</span>
+          <span class="clan-tab-sub">割火分香網絡 · 竹叢三粒石建廟 · 草漯保障宮祭祀圈</span>
+        </button>
+      </div>
+
+      <div class="clan-detail-card card-wrapper" id="clan-detail-card" aria-live="polite">
+        <span class="tag-badge heping" id="clan-tag">和平里 10 鄰與部分 9 鄰 · 和廣路周邊</span>
+        <h3 class="inspector-title" id="clan-title">和平里梁屋（梁厝／安定堂）</h3>
+        <p class="prose" id="clan-summary">梁氏先祖原籍廣東省惠州府陸豐縣，14 世祖文開、文舉、文韜三兄弟於清康熙 50 年（1711）渡臺在臺南登陸，經員林、內港楓樹下北遷，再由 15 世祖瑟璋公於乾隆年間遷入大園雙溪口開墾，傳承「承輝、承勇、承全、承泰、承旺」五大房共十餘戶。</p>
+        <ul class="fact-list" id="clan-facts"></ul>
+      </div>
+    </div>
+
+    <div class="timeline-wrapper">
+      <p class="kicker"><span class="mono-code">CHRONOLOGY 1711–2026</span><span>雙溪口三百年歷史關鍵節點（點擊年代閱讀脈絡）</span></p>
+      <div class="timeline-track" id="timeline-track"></div>
+      <div class="era-stage" id="era-stage" aria-live="polite">
+        <strong id="era-stage-title">1711 年（清康熙 50 年）：梁氏三兄弟渡臺入墾</strong>
+        <p id="era-stage-body" style="margin: var(--space-xs) 0 0 0;">原籍廣東省惠州府陸豐縣的梁氏 14 世祖文開、文舉、文韜渡臺於臺南登陸入墾員林，後因洪水北遷內港楓樹下，開啟家族在北臺灣落腳的序幕。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3: AGRICULTURE, RICE EVOLUTION & PONDS -->
+  <section id="sec-seasons" class="story-section">
+    <p class="kicker"><span class="mono-code">03 / AGRICULTURAL LANDSCAPE &amp; PONDS</span><span>農村地景、四季輪作與埤塘水網</span></p>
+    <h2 class="section-title">從在來米、夏蓮藕到冬雪般的蕎麥花海：隨節氣變色的雙溪口農田</h2>
+    <p class="prose">自清代先民入墾以來，雙溪口便一直是大園主要的農業生產區。儘管民國 60 年代起受整體經濟結構轉變影響，部分稻田轉為住宅、道路或休閒農業區，雙溪口仍以深厚的水稻與埤塘文化為骨幹，在春夏秋冬演繹出截然不同的田園色彩。</p>
+
+    <p class="prose-muted">點選 1 至 12 月節氣月曆，檢視雙溪口農田在該月分的作物景觀與農事活動：</p>
+
+    <div class="month-strip" role="group" aria-label="雙溪口十二個月農業物候選擇器" id="month-strip"></div>
+
+    <div class="card-wrapper">
+      <div class="season-stage" id="season-stage" aria-live="polite">
+        <div>
+          <span class="tag-badge" id="season-badge">冬季 · 二期稻作休耕轉作示範區</span>
+          <h3 class="inspector-title" id="season-title">十一月：雪白蕎麥花海盛開如雪</h3>
+          <p class="prose" id="season-desc">配合農糧署「大糧倉計畫」以舒緩國產稻米過剩壓力、提升雜糧自給率，和平里梁家成為大園蕎麥推廣示範區。9 月灑下的蕎麥種子於 11 月初盛開，整片農田如覆蓋白雪，花期一路延續到年底。</p>
+        </div>
+        <div class="washi-card" style="background-color: var(--background);">
+          <div class="card-label" id="season-crop-label">當季關鍵作物與記憶</div>
+          <div class="card-value" id="season-crop-main" style="font-size: 1.45rem;">蕎麥花／昔日芥菜酸菜</div>
+          <div class="card-note" id="season-crop-note">回溯民國 50 年代，梁家秋冬曾大量種植芥菜作為酸菜原料；如今則由雪白蕎麥花田接棒冬日地景。</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kiln-table-wrap">
+      <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin: 0 0 var(--space-sm) 0;">雙溪口稻作百年演變譜系</h3>
+      <table class="kiln-table">
+        <thead>
+          <tr>
+            <th>時期</th>
+            <th>主要稻米品種</th>
+            <th>品種特性與地方農業轉折</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="num-col">清代年間</td>
+            <td><strong>在來米（秈稻）</strong></td>
+            <td>先民入墾雙溪口初期之主要糧食作物，奠定溪洲仔沃地稻穀豐收的基礎。</td>
+          </tr>
+          <tr>
+            <td class="num-col">1910–1935 年</td>
+            <td><strong>引進粳稻 → 蓬萊米</strong></td>
+            <td>1910 年代試植日本粳稻，1920 年代初期育成適合臺灣氣候的蓬萊米；昭和 10 年（1935）大園逐漸改種蓬萊米。</td>
+          </tr>
+          <tr>
+            <td class="num-col">民國 50 年代（1960s）</td>
+            <td><strong>全面種植蓬萊米</strong></td>
+            <td>戰後初期仍與在來米並行，至民國 50 年代才全面以蓬萊米為主；秋冬並大量輪作芥菜製作酸菜。</td>
+          </tr>
+          <tr>
+            <td class="num-col">民國 93 年（2004）迄今</td>
+            <td><strong>桃園 3 號香米</strong></td>
+            <td>農委會農試所育成之粳稻香米，米粒圓潤晶瑩、帶濃郁芋頭香，且經儲存 4 個月後仍具香味，成為大園主力品種（和平里亦產「大賀米」）。</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: var(--space-xl);">
+      <h3 style="font-family: var(--font-headline); font-size: 1.25rem; margin: 0;">雙溪口八大埤塘與空間尺度對照</h3>
+      <p class="prose-muted">先民為灌溉農田挖掘諸多陂塘，包含梁屋陂、紅土屋陂、茶寮陂、大埔陂、甕仔陂（罐子埤）、崙頂陂、崙后陂、李仔溪崁陂，並於農田邊廣設田頭伯公祠庇佑收成。</p>
+      <div class="pond-bars">
+        <div class="pond-bar-row">
+          <div>
+            <strong>罐子埤（草仔陂）</strong>
+            <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">溪海里六口埤塘生態之首</div>
+          </div>
+          <div class="pond-bar-track" aria-hidden="true">
+            <div class="pond-bar-fill cinnabar" style="width: 100%;"></div>
+          </div>
+          <div class="num-col">面積約 <strong>10 公頃</strong> · 長度 1,314 公尺 · 深約 2 丈（6 公尺）</div>
+        </div>
+        <div class="pond-bar-row">
+          <div>
+            <strong>梁屋陂（梁厝埤）</strong>
+            <div style="font-size: 0.8125rem; color: var(--on-surface-variant);">石門水庫完工後二口合一</div>
+          </div>
+          <div class="pond-bar-track" aria-hidden="true">
+            <div class="pond-bar-fill" style="width: 87%;"></div>
+          </div>
+          <div class="num-col">面積約 <strong>8.7 公頃</strong> · 養殖大頭鰱、草魚、福壽魚</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 4: XIHAI ELEMENTARY SCHOOL -->
+  <section id="sec-school" class="story-section banded">
+    <p class="kicker"><span class="mono-code">04 / XIHAI ELEMENTARY SCHOOL</span><span>溪海國小校史、校友回饋與品德教育</span></p>
+    <h2 class="section-title">從偏鄉分校到「愛閱亮點學校」：校友麥幸夫與「校長媽咪」的接力守護</h2>
+    <p class="prose">民國 39 年（1950）設立的「大園國校和平分校」，翌年改名溪海分校，並於民國 57 年（1968）九年國民教育實施之際獨立改制為「溪海國民小學」。位處和平西路一段 420 號、全校含幼兒園僅 18 班的鄉村小校，卻在校友回饋與歷任校長深耕下，綻放出連都市名校都自嘆不如的能量。</p>
+
+    <div class="school-two-col">
+      <div class="washi-card" style="background-color: var(--background);">
+        <div class="card-label">硬體翻轉 · 校友飲水思源（2013 報導）</div>
+        <h3 style="font-family: var(--font-headline); font-size: 1.3rem; margin: var(--space-xs) 0;">新東陽麥幸夫與黃金種子圖書館</h3>
+        <p style="margin: var(--space-sm) 0 0 0;">和平里梁家外孫、新東陽集團創辦人<strong>麥幸夫</strong>是溪海國小校友，每年固定捐助 <strong>50 萬元</strong>協助母校辦學，並牽線引入玉山銀行「黃金種子計畫」，全額贊助逾 <strong>300 萬元</strong>興建新圖書館，且每年持續提供 <strong>10 萬元</strong>增添新書與維護運作，讓學校獲教育部指定為「閱讀亮點學校」。</p>
+      </div>
+
+      <div class="washi-card moss-spine" style="background-color: var(--background);">
+        <div class="card-label">校園美學 · 鄭惠欽校長空間改造</div>
+        <h3 style="font-family: var(--font-headline); font-size: 1.3rem; margin: var(--space-xs) 0;">生態池、新幼兒園與歐式彩繪班牌</h3>
+        <p style="margin: var(--space-sm) 0 0 0;">鄭惠欽校長向教育部申請 <strong>120 萬元</strong>，將漏水舊圖書館改建為新穎幼兒園，原舊幼兒園則轉型為低年級放學等候家長接送的托兒教室；再向鄉公所爭取補助，把停車場改建為<strong>景觀生態池</strong>（水生植物與魚池活教材）、增建會議室與禮堂，並請藝術家彩繪班級歐式吊架名牌，使校園徹底改頭換面。</p>
+      </div>
+    </div>
+
+    <div class="story-reader-box">
+      <p class="kicker"><span class="mono-code">MORAL EDUCATION &amp; PUREN AWARD</span><span>「校長媽咪」蔡淑華與普仁小太陽的生命故事（2022）</span></p>
+      <p class="prose-muted" style="margin-top: 0;">點擊下方人物標籤，閱讀榮獲「推動品德教育楷模獎」的蔡淑華校長與三位在逆境中發光的溪海學童故事：</p>
+
+      <div class="btn-row" role="tablist" aria-label="溪海國小人物故事選擇">
+        <button type="button" class="kiln-btn active" role="tab" aria-selected="true" onclick="selectSchoolStory('principal', this)">蔡淑華校長（校長媽咪）</button>
+        <button type="button" class="kiln-btn" role="tab" aria-selected="false" onclick="selectSchoolStory('yan', this)">小妍（對抗紫斑症的微笑）</button>
+        <button type="button" class="kiln-btn" role="tab" aria-selected="false" onclick="selectSchoolStory('wei', this)">小偉（把走廊玻璃擦到發亮）</button>
+        <button type="button" class="kiln-btn" role="tab" aria-selected="false" onclick="selectSchoolStory('xuan', this)">小萱（逆風飛翔的照顧者）</button>
+      </div>
+
+      <div id="school-story-stage" aria-live="polite" style="margin-top: var(--space-md); padding-top: var(--space-md); border-top: var(--rule-linen);">
+        <h3 id="ss-title" style="font-family: var(--font-headline); font-size: 1.35rem; margin: 0;">「切記好好照顧貧苦人家的孩子」——校長媽咪蔡淑華</h3>
+        <p id="ss-body" class="prose">蔡淑華校長的父親是戰亂中父母雙亡、與手足離散的孤兒，自幼當長工放牛耕田。當她考上桃園市正式教師時，父親對她說：「切記一定要好好照顧每個孩子，尤其是貧苦人家的孩子。」這句叮嚀成為她教育生涯的座右銘。她在溪海國小推動每班推選「孝親楷模」，並連續 6 年推薦弱勢但堅毅向學的學生角逐靈鷲山「普仁獎」，讓孩子站上領獎台看見自己的價值。</p>
+      </div>
+    </div>
+
+    <details class="source-drawer">
+      <summary>展開檢視：溪海國小科學探究與多元社團一覽</summary>
+      <div class="metrics-grid" style="margin-top: var(--space-md);">
+        <div class="washi-card" style="background-color: var(--background);">
+          <div class="card-label">閱讀教育</div>
+          <p style="margin: 0;">教育部指定「閱讀亮點學校」，落實課堂閱讀理解教學，教學團隊常受邀至他校實務分享。</p>
+        </div>
+        <div class="washi-card" style="background-color: var(--background);">
+          <div class="card-label">科學教育</div>
+          <p style="margin: 0;">結合課程紮根與主題探究，積極投入發明展、科展與全民科學日，多次於科學競賽獲獎。</p>
+        </div>
+        <div class="washi-card" style="background-color: var(--background);">
+          <div class="card-label">多元社團</div>
+          <p style="margin: 0;">設有樂隊、兒童舞蹈班、扯鈴社、科學社、田徑隊、書法社與跆拳道，累積對外比賽與演出經驗。</p>
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- SECTION 5: CONTEMPORARY REVIVAL (2024–2026) -->
+  <section id="sec-revival" class="story-section">
+    <p class="kicker"><span class="mono-code">05 / CONTEMPORARY REVIVAL 2024–2026</span><span>生態文史與當代社區美學</span></p>
+    <h2 class="section-title">罐子埤紅瓦屋與漂流木故事階梯：當代農村的新公共客廳</h2>
+    <p class="prose">近年溪海與和平兩里沒有停留在懷舊，而是把百年信仰、埤塘生態與在地農業轉化為當代美學。一邊是溪海里以休閒農業區串聯濕地鳥類與紅瓦屋文史空間；另一邊是和平里攜手藝術家與社區志工，用疏伐木料與海邊漂流木構築出社區故事地標。</p>
+
+    <div class="washi-card moss-spine" style="margin-top: var(--space-lg);">
+      <div class="card-label">溪海里 · 2024 罐子埤生態與紅瓦屋文史空間</div>
+      <h3 style="font-family: var(--font-headline); font-size: 1.35rem; margin: var(--space-xs) 0;">從「深三丈」的灌溉大埤，到賞鳥、花卉與文史展館</h3>
+      <p class="prose" style="margin-top: var(--space-xs);">溪海里六口埤塘中以<strong>罐子埤（草仔陂）</strong>最富生態，面積約 10 公頃、長度恰好為 <strong>1,314 公尺</strong>。池畔植有苦楝、烏桕，是黑臉鵐、粉紅鸚嘴、山紅頭、褐頭鷦鶯、極北柳鶯與綠繡眼的重要棲地。2024 年春季「溪海花卉農遊趣」在此打造迷你艾菲爾鐵塔與貢多拉船裝置；同時在溪海休閒農業發展協會理事長王應和、溪海里長劉健勲爭取下，整修啟用<strong>「罐子埤紅瓦屋」</strong>作為文史生態展示空間，讓遊客賞景之餘能讀懂埤塘歷史。</p>
+    </div>
+
+    <div class="staircase-workbench">
+      <div class="staircase-svg-box">
+        <p style="font-family: var(--font-label); font-size: var(--label-size); color: var(--secondary); margin: 0 0 var(--space-sm) 0;">和平里公共藝術構造解析（2026 年 7 月）· 點擊各層構造檢視設計意涵</p>
+        <svg viewBox="0 0 400 300" width="100%" role="img" aria-label="和平里故事階梯櫥窗三層構造示意圖">
+          <!-- Ground line -->
+          <line x1="20" y1="275" x2="380" y2="275" stroke="var(--outline)" stroke-width="1.5" />
+
+          <!-- Layer 3: Staircase base & branched tree-trunk pillars -->
+          <g class="stair-layer" id="stair-base" tabindex="0" role="button" aria-label="下半部階梯基座與次生林分叉木柱" onclick="selectStairLayer('base')" onkeydown="handleStairKey(event, 'base')">
+            <!-- Stepped base -->
+            <rect x="65" y="245" width="270" height="30" fill="var(--surface-container-high)" stroke="var(--outline)" stroke-width="1.5" />
+            <rect x="95" y="220" width="210" height="25" fill="var(--surface-container)" stroke="var(--outline)" stroke-width="1.5" />
+            <!-- Forked tree trunk pillars -->
+            <path d="M 110 220 L 110 115 M 110 155 L 92 125" fill="none" stroke="var(--data-4)" stroke-width="7" stroke-linecap="round" />
+            <path d="M 290 220 L 290 115 M 290 155 L 308 125" fill="none" stroke="var(--data-4)" stroke-width="7" stroke-linecap="round" />
+            <text x="148" y="264" font-size="11.5" fill="var(--on-surface)" font-weight="500">下半部：階梯座臺 × 分叉樹幹支柱</text>
+          </g>
+
+          <!-- Layer 2: Middle Showcase Window -->
+          <g class="stair-layer" id="stair-window" tabindex="0" role="button" aria-label="中段故事櫥窗圖文看板" onclick="selectStairLayer('window')" onkeydown="handleStairKey(event, 'window')">
+            <rect x="122" y="118" width="156" height="92" fill="var(--background)" stroke="var(--outline)" stroke-width="2" />
+            <!-- Three story panels inside window -->
+            <rect x="132" y="130" width="40" height="66" fill="var(--brick-soft)" stroke="var(--tertiary)" stroke-width="1" />
+            <text x="138" y="160" font-size="10" fill="var(--tertiary)">三和宮</text>
+            <text x="142" y="175" font-size="10" fill="var(--tertiary)">信仰</text>
+
+            <rect x="180" y="130" width="40" height="66" fill="var(--moss-soft)" stroke="var(--secondary)" stroke-width="1" />
+            <text x="186" y="160" font-size="10" fill="var(--secondary)">大賀米</text>
+            <text x="190" y="175" font-size="10" fill="var(--secondary)">榮耀</text>
+
+            <rect x="228" y="130" width="40" height="66" fill="var(--surface-container-low)" stroke="var(--data-4)" stroke-width="1" />
+            <text x="234" y="160" font-size="10" fill="var(--on-surface)">生態</text>
+            <text x="234" y="175" font-size="10" fill="var(--on-surface)">工藝</text>
+          </g>
+
+          <!-- Layer 1: Triangular Driftwood Roof -->
+          <g class="stair-layer" id="stair-roof" tabindex="0" role="button" aria-label="頂部三角屋頂碎木拼貼人形與飛鳥" onclick="selectStairLayer('roof')" onkeydown="handleStairKey(event, 'roof')">
+            <polygon points="85,115 200,32 315,115" fill="var(--earth-warm)" stroke="var(--outline)" stroke-width="2" />
+            <!-- Stylized driftwood mosaic bird & human figure -->
+            <circle cx="182" cy="86" r="6" fill="var(--tertiary)" />
+            <path d="M 182 93 L 182 108 M 173 98 L 191 98" stroke="var(--tertiary)" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M 210 74 Q 220 66 230 74 Q 222 76 218 82 Q 214 76 210 74 Z" fill="var(--secondary)" />
+            <text x="148" y="22" font-size="11.5" fill="var(--on-surface)" font-weight="500">頂部：碎木拼貼人形與飛鳥</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="washi-card cinnabar-spine" id="stair-detail-card" aria-live="polite">
+        <span class="tag-badge heping" id="stair-tag">和平里故事階梯櫥窗 · 整體與構造</span>
+        <h3 class="inspector-title" id="stair-title">中段故事櫥窗：社區文化圖文看板</h3>
+        <p class="prose" id="stair-desc">2026 年 7 月，和平里長劉鈺貞、珍愛祥和家園協進會與藝術家盧建銘響應桃園地景藝術節，整理社區廢耕農地次生林木料並至海邊撿拾漂流木共同創作。中段櫥窗將「三和宮百年信仰」、「大賀米榮耀」與「生態工藝」轉化為可閱讀的社區立體誌，讓建築不再只是冷冰的水泥塊。</p>
+        <div class="btn-row" style="margin-top: var(--space-md);">
+          <button type="button" class="kiln-btn" onclick="selectStairLayer('roof')">頂部：碎木飛鳥屋頂</button>
+          <button type="button" class="kiln-btn active" onclick="selectStairLayer('window')">中段：三和宮與大賀米櫥窗</button>
+          <button type="button" class="kiln-btn" onclick="selectStairLayer('base')">底部：樹幹支柱與休憩階梯</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 6: INTERACTIVE QUIZ -->
+  <section id="sec-quiz" class="story-section">
+    <p class="kicker"><span class="mono-code">06 / FIELD CHECK</span><span>雙溪口地方知識小測驗</span></p>
+    <h2 class="section-title">走讀完溪海與和平，測試你對「雙溪口」的認識</h2>
+    <p class="prose-muted">共 5 題，題目皆取材自雙溪口在地文史、校園報導與農業地景紀錄。點選選項即可獲得解答與脈絡說明。</p>
+
+    <div class="quiz-box" id="quiz-box">
+      <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); flex-wrap: wrap;">
+        <span class="tag-badge" id="quiz-progress">第 1 / 5 題</span>
+        <span style="font-family: var(--font-label); font-size: var(--label-size); color: var(--secondary);" id="quiz-score-label">目前答對：0 題</span>
+      </div>
+      <h3 id="quiz-question" style="font-family: var(--font-headline); font-size: 1.3rem; margin: var(--space-md) 0 0 0;"></h3>
+      <div class="quiz-options" id="quiz-options"></div>
+      <div class="quiz-feedback" id="quiz-feedback" hidden></div>
+      <div class="btn-row" style="margin-top: var(--space-md);">
+        <button type="button" class="kiln-btn active" id="quiz-next-btn" onclick="nextQuizQuestion()" hidden>下一題</button>
+        <button type="button" class="kiln-btn" id="quiz-restart-btn" onclick="restartQuiz()" hidden>重新作答</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOURCES FOOTER (Plain text citations only, no external <a> links) -->
+  <footer class="site-footer">
+    <p style="margin: 0; font-weight: 500; color: var(--on-surface);">文史與新聞資料來源彙整（依原典內容忠實編寫，純文字標註出處）</p>
+    <div class="sources-grid">
+      <div class="source-group">
+        <h4>地方小地名與戶政檔案</h4>
+        <ul>
+          <li>桃園市大園區戶政事務所：《園來如此－大園區小地名檔案（溪海里、和平里等）》（2019 年 12 月發布；引用大園鄉志、大園鄉志續篇一、內政部地名資訊服務網與《西海桃花源－大園鄉老照片》）</li>
+        </ul>
+      </div>
+      <div class="source-group">
+        <h4>客家聚落、信仰與農田調查</h4>
+        <ul>
+          <li>客家委員會客家文化發展中心／客家文化資產數位網：《和平里梁屋（梁厝）》（林冠廷撰，2025 年 5 月）</li>
+          <li>客家文化資產數位網：《雙溪口三和宮與周邊家族》（林晏伊撰，2025 年 5 月）</li>
+          <li>客家文化資產數位網：《雙溪口的農田景觀》（2025 年 5 月）</li>
+        </ul>
+      </div>
+      <div class="source-group">
+        <h4>溪海國小校史、人物與社區創生</h4>
+        <ul>
+          <li>桃園市大園區溪海國小：《溪海國小學校簡介》</li>
+          <li>自由時報電子報：《偏校設備超讚 都市學校嘆不如》（記者薛翰駿，2013 年 10 月）</li>
+          <li>靈鷲山慈善基金會．普仁獎：《成就普仁小太陽 溪海國小校長蔡淑華樂當推手》（王蘭英文，2022 年 3 月）</li>
+          <li>自由時報電子報：《溪海花卉農遊趣美拍景點+1 桃園大園罐子埤異國裝置超浪漫》（記者李容萍，2024 年 3 月）</li>
+          <li>中時新聞網（觸mii）：《漂流木也能變藝術品！桃園和平里攜手藝術家活化社區美學》（廖姮玥報導，2026 年 7 月）</li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+// Data collections using template literals for safe string escaping
+
+const TOPONYMS = [
+  {
+    id: `xizhou`,
+    name: `溪洲仔`,
+    village: `溪海里`,
+    villageKey: `xihai`,
+    category: `nature`,
+    catLabel: `地形水文`,
+    meaning: `溪中的浮洲地`,
+    desc: `溪流沖積地稱為「洲」，位於田心子溪和雙溪口溪之間。因地勢狹長、土壤肥沃，稻穀年年豐收。周邊亦保存雙溪口最古老的土地公廟「溪洲老福德祠」。`,
+    meta: `清光緒 20 年（1894）屬新竹縣竹北二堡溪洲仔莊；日明治 34 年（1901）併入桃仔園廳大坵園支廳雙溪口庄。`,
+    pinId: `pin-xizhou`
+  },
+  {
+    id: `chaishulun`,
+    name: `柴梳崙`,
+    village: `溪海里`,
+    villageKey: `xihai`,
+    category: `nature`,
+    catLabel: `地形水文`,
+    meaning: `像柴梳（木梳）的山丘`,
+    desc: `位於中壢向雙溪口傾斜的數條高亢陵地，因地形起伏宛如古代婦女梳髮用的木梳而得名。當地田間亦建有「梳仔崙伯公廟」守護農作。`,
+    meta: `展現大園台地邊緣向海岸傾斜的微地形特徵，農田周邊保留傳統田頭伯公信仰。`,
+    pinId: `pin-chaishulun`
+  },
+  {
+    id: `caoxicuo`,
+    name: `草蓆厝`,
+    village: `溪海里`,
+    villageKey: `xihai`,
+    category: `nature`,
+    catLabel: `墾殖生活`,
+    meaning: `草蓆蓋的臨時房子`,
+    desc: `先民拓墾發展時期，因佃農生活困苦，常就地取材利用廢棄的草蓆搭建臨時遮風避雨的房舍，聚落遂以「草蓆厝」為名。`,
+    meta: `見證早期佃農艱辛開墾的庶民生活史；農田旁現建有「草蓆屋福德祠」。`,
+    pinId: `pin-caoxicuo`
+  },
+  {
+    id: `lizixikan`,
+    name: `李仔溪崁`,
+    village: `溪海里`,
+    villageKey: `xihai`,
+    category: `clan`,
+    catLabel: `歷史事件`,
+    meaning: `雙溪口溪洲仔崁崖`,
+    desc: `清咸豐三年（1853），大坵園一帶閩粵族群為爭地發生集體械鬥，粵人不敵漸退至四丈高之李仔溪崁崖壁上，下方為深潭河水，無路可退下遭圍殺或迫墜崖，留下死傷無數之歷史憾事。`,
+    meta: `周邊現為「李仔溪崁陂」灌溉水域與夏季重要菜蓮（蓮藕）栽種區。`,
+    pinId: `pin-lizixikan`
+  },
+  {
+    id: `liucuo_xh`,
+    name: `劉厝（溪海）`,
+    village: `溪海里`,
+    villageKey: `xihai`,
+    category: `clan`,
+    catLabel: `姓氏聚落`,
+    meaning: `劉姓人家聚落`,
+    desc: `為溪海里境內劉姓宗親聚居之小地名，與相鄰和平里三和宮周邊的劉姓家族共同構成雙溪口重要的姓氏聚落脈絡。`,
+    meta: `臺灣傳統農村常見以開墾宗族姓氏命名聚落。`,
+    pinId: null
+  },
+  {
+    id: `wucuo`,
+    name: `吳厝`,
+    village: `溪海里`,
+    villageKey: `xihai`,
+    category: `clan`,
+    catLabel: `姓氏聚落`,
+    meaning: `吳姓人家聚落`,
+    desc: `為溪海里內吳姓家族集中聚居之處，是雙溪口農耕聚落版圖中以單一姓氏著稱的小地名。`,
+    meta: `與溪洲仔、柴梳崙共同見證溪海里早年農村聚落的分布。`,
+    pinId: null
+  },
+  {
+    id: `xiaxian`,
+    name: `下縣厝仔`,
+    village: `和平里`,
+    villageKey: `heping`,
+    category: `nature`,
+    catLabel: `墾殖與行政`,
+    meaning: `在下方縣市中的屋子`,
+    desc: `早年為板橋林本源家之蔗園，佃農搭簡陋矮屋而居。因當年此地屬新竹縣管轄，林家人則居淡水縣，依「上北下南」之習而稱為「下縣厝仔」。`,
+    meta: `亦為日治時期今和平里一帶之主要大字／小地名，清光緒 20 年屬竹北二堡下縣厝仔莊。`,
+    pinId: `pin-xiaxian`
+  },
+  {
+    id: `jiucuo`,
+    name: `舊厝仔`,
+    village: `和平里`,
+    villageKey: `heping`,
+    category: `clan`,
+    catLabel: `姓氏聚落`,
+    meaning: `古老的房子`,
+    desc: `位處於三和宮（紅壇）南方，大多居住的是許姓人家；由於先祖在此建立家園已歷數代、住宅顯得老舊，因而得名「舊厝仔」。`,
+    meta: `周邊農田現亦分布雙溪口的蓮藕田景觀。`,
+    pinId: `pin-jiucuo`
+  },
+  {
+    id: `liangcuo`,
+    name: `梁厝（梁屋）`,
+    village: `和平里`,
+    villageKey: `heping`,
+    category: `clan`,
+    catLabel: `客家聚落`,
+    meaning: `梁姓人家的屋子`,
+    desc: `位於下縣厝仔南方，今和廣路周邊（和平里 10 鄰與部分 9 鄰）。由廣東陸豐客 15 世祖瑟璋公乾隆年間開墾，大正年間梁萬基興建紅瓦磚造「安定堂」，前有半月池與梁屋陂。`,
+    meta: `梁家外孫麥幸夫、麥寬成、麥石來共同創立新東陽，並回饋梁家福德祠與溪海國小。`,
+    pinId: `pin-liangcuo`
+  },
+  {
+    id: `liucuo_hp`,
+    name: `劉厝（和平）`,
+    village: `和平里`,
+    villageKey: `heping`,
+    category: `clan`,
+    catLabel: `客家聚落`,
+    meaning: `劉姓人家聚落`,
+    desc: `位於下縣厝仔東方、三和宮（紅壇）周邊。祖籍廣東饒平客（劉巨淵派下），日明治年間劉登財由龜山塔寮坑（迴龍）遷入開墾，發展為五大房十餘戶。`,
+    meta: `早期建一堂左二右一橫屋，農田水源來自紅土屋陂；鄰近亦標有「張厝」。`,
+    pinId: `pin-liucuo_hp`
+  }
+];
+
+const EXTRA_LANDMARKS = {
+  school: {
+    badge: `雙溪口教育核心 · 溪海里和平西路一段 420 號`,
+    title: `桃園市大園區溪海國民小學`,
+    meaning: `1950 年設大園國校和平分校 → 1968 年獨立為溪海國小`,
+    desc: `雖位處鄉村、全校含幼兒園僅 18 班，卻因校友麥幸夫捐助與玉山銀行「黃金種子計畫」逾三百萬元興建新圖書館，加上鄭惠欽校長改造生態池與幼兒園、蔡淑華校長推動品德教育，蛻變為都會學校稱羨的閱讀亮點學校。`,
+    meta: `見第四章：校友回饋、校園空間改造與普仁小太陽故事。`
+  },
+  sanhe: {
+    badge: `兩里信仰中心 · 和平里 14 鄰（交界處）`,
+    title: `雙溪口三和宮（紅壇）`,
+    meaning: `清代「三聖壇」 → 日治「聖化壇／紅壇」 → 民國 67 年「三和宮」`,
+    desc: `主祀三官大帝。早年廟內僅擺神桌，香爐由家戶輪值供奉，直到農曆 8 月 15 日還福平安祭典才請回紅壇；民國 67 年改建為二樓廟宇並雕塑神尊登龕，一樓曾作為社區活動中心。`,
+    meta: `見第二章：三和宮舊戲臺三塊石板掉落傳說與對面 60 年老店「和平便利商店」。`
+  }
+};
+
+const CLAN_DATA = {
+  liang: {
+    tag: `和平里 10 鄰與部分 9 鄰 · 和廣路周邊`,
+    title: `和平里梁屋（梁厝／安定堂）`,
+    summary: `梁氏先祖原籍廣東省惠州府陸豐縣，14 世祖文開、文舉、文韜三兄弟於清康熙 50 年（1711）渡臺在臺南登陸，經員林、內港楓樹下北遷，再由 15 世祖瑟璋公於乾隆年間遷入大園雙溪口開墾，傳承「承輝、承勇、承全、承泰、承旺」五大房共十餘戶。`,
+    facts: [
+      { k: `歷史遷徙`, v: `咸豐年間曾因閩粵分類械鬥遷往新竹關西避難，光緒 20 年（1894）左右才重返大園家園。` },
+      { k: `安定堂建築`, v: `日大正年間 19 世梁萬基發起改建紅瓦磚造屋，採落額型式，前落一堂左二右二橫屋、後落一堂左一右一橫屋，屋脊飾火形棟頭，堂前建有半月池。` },
+      { k: `學堂與保正樓`, v: `右橫屋旁曾設漢學學堂，旁有近 90 年老樟樹與兩層樓紅磚建築（梁萬基任雙溪口保正時之辦公處所）。` },
+      { k: `語言與祭祖`, v: `已傳至第 23 世，日常使用閩南語，但仍成立瑟璋公五大房宗親會，並遵循原籍習俗於農曆 8 月 10 日祭祖。` },
+      { k: `新東陽淵源`, v: `梁萬基五房子女麥阿銀育四子五女，其子麥幸夫、麥寬成、麥石來共同創立新東陽，並捐建梁屋福德祠與回饋溪海國小。` }
+    ]
+  },
+  liu: {
+    tag: `和平里 14 鄰 · 三和宮周邊`,
+    title: `三和宮旁劉屋與老商行`,
+    summary: `三和宮周邊多為劉姓客家聚落，祖籍廣東省潮州府饒平縣（劉巨淵派下），相傳清乾隆年間渡臺後原居桃園龜山塔寮坑（迴龍），至日明治年間（1900 年代）由劉登財遷至大園雙溪口砍樹開墾。`,
+    facts: [
+      { k: `夥房演變`, v: `開墾之初興建泥磚屋，後發展成一堂左二右一橫屋格局，民國 60 年代翻修為紅磚牆；和平西路拓寬至 12 公尺後，老屋多改建為現代建築。` },
+      { k: `五大房與語言`, v: `家族分為五大房共十餘戶，早年仍會講客家話，如今日常多改以閩南語交談。` },
+      { k: `水利與求學`, v: `農田灌溉主要仰賴「紅土屋陂」，早年經濟較不豐裕，日治時期僅少數孩童能赴大橫峰的大園公學校（今大園國小）就學。` },
+      { k: `三界壇老商店`, v: `三和宮對面的「和平便利商店」（原名三界壇商店）已開業逾 60 年，是當地重要愛心商行與生活補給站；其店主劉家祖籍福建漳州府，亦是現任和平里長劉鈺貞之家。` }
+    ]
+  },
+  sanhe: {
+    tag: `和平里與溪海里交界 · 主祀三官大帝`,
+    title: `雙溪口三和宮（紅壇）與舊戲臺傳說`,
+    summary: `雙溪口三和宮是和平、溪海兩里共同的宗教信仰中心。從清代的泥磚小壇到民國 67 年的二層樓廟宇，見證了「神明寄住家戶、香火輪流守護」的農村互助精神。`,
+    facts: [
+      { k: `紅壇演變`, v: `清代初名「三聖壇」（泥磚屋），日治時期募資以紅磚重修後改名「聖化壇」，別稱三界壇或「紅壇」。` },
+      { k: `香爐輪值習俗`, v: `昔日紅壇內不常駐神尊，三官大帝香爐由家戶輪值供奉；每年農曆 8 月 15 日還福平安祭典時，才將香爐請回紅壇安座。` },
+      { k: `現代廟貌`, v: `民國 67 年（1978）改建為二樓建築，二樓正殿雕塑三官大帝神尊入座並定名「三和宮」；一樓曾作社區活動中心，後遷至平南路 77 巷。` },
+      { k: `舊戲臺傳說`, v: `早期戲臺建在正殿對面平南路巷口、砌於兩棟民宅外牆間；某日戲臺頂正面刻有「三和宮」的三塊石板竟同時掉落且遍尋不著，眾人遂將戲臺廢棄，改於旁空地搭設臨時戲臺。` }
+    ]
+  },
+  bogong: {
+    tag: `雙溪口土地公與區域信仰圈`,
+    title: `溪洲老福德祠、田頭伯公與草漯保障宮`,
+    summary: `在雙溪口，伯公（土地公）既是守護田埂收成的「田頭公」，也是聚落分枝開葉的印記。信徒從最古老的溪洲老福德祠「割火」分香，將信仰帶回各自鄰里與農田邊。`,
+    facts: [
+      { k: `溪洲老福德祠`, v: `位於溪海里，為雙溪口地區最老的伯公廟；早年信眾眾多，較遠聚落因年節奉拜不便，紛紛前來割火請回建廟。` },
+      { k: `梁家福德祠`, v: `約清光緒年間分香自雙溪口老伯公，由三片石板→日治磚造小祠→民國 72 年新東陽企業募資重建為單殿帶拜亭式廟宇。` },
+      { k: `三和宮後福德祠`, v: `位於劉家東側，原在竹叢下以三粒石塊奉為伯公拜祀，民國 78 年（1989）改建為正式廟宇。` },
+      { k: `田頭伯公群`, v: `雙溪口農田邊散布舊店仔田頭公祠、張屋田頭公祠、梁屋田頭福德祠、草蓆屋福德祠、梳仔崙伯公廟、航程路福德祠。` },
+      { k: `草漯保障宮`, v: `清代草漯同屬新竹縣竹北堡大坵園莊，和平里與溪海里同屬觀音區草漯保障宮天上聖母祭祀圈，每年農曆 7 月 15 日參與中元祭典。` }
+    ]
+  }
+};
+
+const TIMELINE_ERAS = [
+  { year: `1711 年`, short: `梁氏渡臺`, title: `1711 年（清康熙 50 年）：梁氏三兄弟渡臺`, body: `原籍廣東陸豐的 14 世祖文開、文舉、文韜於臺南登陸入墾員林，後北遷內港楓樹下；15 世祖瑟璋公復於乾隆年間遷入大園雙溪口開墾。` },
+  { year: `1853 年`, short: `李仔溪崁`, title: `1853 年（清咸豐 3 年）：李仔溪崁閩粵械鬥`, body: `大坵園一帶發生閩粵爭地械鬥，粵人退至溪海里四丈高的李仔溪崁崖壁死傷慘重；和平里梁氏家族亦曾於咸豐年間遷往新竹關西避難，至光緒 20 年左右返鄉。` },
+  { year: `1901–1920`, short: `雙溪口庄`, title: `1901–1920 年代：行政整併與安定堂興建`, body: `明治 34 年（1901）設桃仔園廳大坵園支廳雙溪口庄，劉登財自龜山遷入開墾；大正年間梁萬基擔任保正並興建紅瓦磚造「安定堂」，1935 年大園亦漸改種蓬萊米。` },
+  { year: `1950 年`, short: `和平分校`, title: `1950 年（民國 39 年）：溪海國小前身創校`, body: `設「大園國校和平分校」，翌年易名「溪海分校」，並於民國 57 年（1968）正式獨立為「溪海國民小學」，成為兩里學童共同的成長基地。` },
+  { year: `1978–1983`, short: `廟宇重建`, title: `1978–1983 年：三和宮改建與新東陽捐修福德祠`, body: `民國 67 年（1978）紅壇改建為二樓「三和宮」並雕塑三官大帝神尊；民國 72 年（1983）梁家外孫創立的新東陽企業募資重建梁屋福德祠。` },
+  { year: `2009–2013`, short: `黃金種子`, title: `2009–2013 年：校友捐資與閱讀亮點學校蛻變`, body: `校友麥幸夫每年捐助 50 萬元辦學並牽線玉山銀行「黃金種子計畫」逾 300 萬元建置新圖書館；鄭惠欽校長接力改建幼兒園與景觀生態池，贏得都市校長讚嘆。` },
+  { year: `2022–2026`, short: `創生美學`, title: `2022–2026 年：普仁微光、紅瓦屋與漂流木藝術`, body: `2022 年蔡淑華校長推動品德與普仁獎受矚目；2024 年溪海罐子埤紅瓦屋文史空間啟用；2026 年和平里與藝術家盧建銘以漂流木打造「故事階梯櫥窗」。` }
+];
+
+const MONTHS_DATA = [
+  { m: `1月`, season: `winter`, badge: `冬季 · 新春農村休憩`, title: `一月：冬藏與水利養護期`, desc: `冬季田間經歷完蕎麥花季與稻作休耕，農民整理農具、維護桃園大圳支渠與陂塘蓄水，準備迎來開春整地。`, cropLabel: `當季水文與地方記憶`, cropMain: `陂塘蓄水養殖期`, cropNote: `梁屋陂等陂塘兼養大頭鰱、草魚與福壽魚，維繫早年農村的副業與生態。` },
+  { m: `2月`, season: `winter`, badge: `冬末春初 · 一期作準備`, title: `二月：春耕前夕與整地灌溉`, desc: `隨春節過後氣溫回暖，雙溪口稻田開始整地灌水，引自梁屋陂、紅土屋陂與桃園大圳的水源重新注入田畦。`, cropLabel: `當季關鍵作物`, cropMain: `桃園 3 號香米育苗`, cropNote: `現今雙溪口稻作主力「桃園 3 號米」準備展開新一年度的栽植循環。` },
+  { m: `3月`, season: `spring`, badge: `春季 · 花卉農遊與菜蓮登場`, title: `三月：菜蓮栽植與溪海花卉農遊趣`, desc: `三月中旬起，李仔溪崁陂、崙頂陂周邊與和平里舊厝仔開始整地栽植供採收蓮藕用的「菜蓮」。同時，溪海休閒農業區迎來春季花卉展區盛事（如 2024 年 3 月底至 4 月初於罐子埤設置異國美拍裝置）。`, cropLabel: `當季地景亮點`, cropMain: `菜蓮下種 × 罐子埤花季`, cropNote: `彩色海芋與巨型毛毛蟲、蝴蝶大地圖騰串聯罐子埤生態步道。` },
+  { m: `4月`, season: `spring`, badge: `春季 · 插秧與蓮苗抽芽`, title: `四月：水田綠意與菜蓮栽植尾聲`, desc: `菜蓮栽植作業持續至四月下旬；一期水稻則在雙溪口的沖積沃地上鋪展成一片翠綠，罐子埤畔的苦楝與鳥鳴伴隨春風。`, cropLabel: `當季關鍵植物`, cropMain: `一期水稻 × 菜蓮幼株`, cropNote: `罐子埤周邊可見粉紅鸚嘴、褐頭鷦鶯與綠繡眼等鳥類活躍林間。` },
+  { m: `5月`, season: `spring`, badge: `初夏 · 蓮葉伸展冒出花芽`, title: `五月：菜蓮栽種二個月後冒出花芽`, desc: `三、四月栽下的菜蓮歷經約兩個月生長，於五月陸續冒出花芽。其植株高大，葉柄長達 170 公分、葉片直徑超過 60 公分，形成壯觀的翠綠蓮田。`, cropLabel: `植株尺度特徵`, cropMain: `葉柄 170 cm · 葉徑 > 60 cm`, cropNote: `雙溪口主要種植白花菜蓮，專供採收鬆軟清甜的食用蓮藕。` },
+  { m: `6月`, season: `summer`, badge: `夏季 · 白蓮盛開與稻穗將熟`, title: `六月：結滿稻穗的沃地與白花蓮海`, desc: `溪洲仔與和平里的一期稻作漸趨金黃飽滿，農民祈求田頭伯公保佑順利收割；蓮田裡白色蓮花隨風搖曳，與候鳥、水塘共構雙溪口盛夏畫面。`, cropLabel: `當季信仰與農事`, cropMain: `一期稻穗飽滿 × 白蓮初綻`, cropNote: `散布田間的舊店仔、張屋、梁屋與梳仔崙等田頭伯公祠，是農忙時的心靈依靠。` },
+  { m: `7月`, season: `summer`, badge: `盛夏 · 一期稻收與中元敬拜`, title: `七月：收割新香米與草漯保障宮中元祭典`, desc: `一期稻作收穫「桃園 3 號香米」，煮出的米飯帶著濃郁芋頭香，即使儲存 4 個月仍香氣不減。農曆 7 月 15 日，梁家等雙溪口居民亦會參與草漯保障宮的中元祭典。`, cropLabel: `當季收穫與民俗`, cropMain: `桃園 3 號芋香米 × 中元祭`, cropNote: `和平里並出產「大賀米」，成為社區驕傲的農業品牌。` },
+  { m: `8月`, season: `summer`, badge: `夏末初秋 · 蓮藕採收與祭祖大典`, title: `八月：蓮藕採收季揭幕 × 農曆八月祭祖祈福`, desc: `菜蓮栽植後約 150 至 180 天進入採收期，8 月起迎來大園蓮藕採收季，口感鬆軟清甜。同時農曆 8 月 10 日梁屋依原籍習俗祭祖、農曆 8 月 15 日三和宮舉辦三官大帝還福平安祭典。`, cropLabel: `雙重地方大事`, cropMain: `蓮藕採收 × 祭祖與平安戲`, cropNote: `昔日三和宮香爐便是在農曆 8 月 15 日請回紅壇神桌安座。` },
+  { m: `9月`, season: `autumn`, badge: `秋季 · 蓮藕尾聲與蕎麥灑種`, title: `九月：蓮藕採收續行 × 二期轉作蕎麥灑種`, desc: `9 月仍是蓮藕主要採收月分；而在二期稻作休耕轉作的農地上，配合農糧署「大糧倉計畫」以提升雜糧自給率，和平里梁家等示範田開始灑下蕎麥種子。`, cropLabel: `農業政策轉型`, cropMain: `大園蓮藕 × 蕎麥灑種`, cropNote: `以蕎麥取代二期稻作，既疏緩稻米過剩壓力，也培養應變國際糧價的雜糧產能。` },
+  { m: `10月`, season: `autumn`, badge: `深秋 · 蕎麥抽苗蓄勢`, title: `十月：秋風中的綠意蓄勢待發`, desc: `9 月灑下的蕎麥在秋日東北季風吹拂下迅速成長覆蓋田面，溪海與和平里的農田景觀正醞釀著入冬前的雪白變身。`, cropLabel: `田間物候轉換`, cropMain: `蕎麥成長抽穗期`, cropNote: `部分農田亦配合休閒農業區轉植牧草或花卉，展現雙溪口多元農業面貌。` },
+  { m: `11月`, season: `autumn`, badge: `初冬 · 蕎麥花田雪白示範區`, title: `十一月：雪白蕎麥花海盛開如雪`, desc: `11 月初大園蕎麥花全面盛開，和平里梁家的大片示範區化為白色花海，彷彿為大地覆蓋一層初雪，吸引旅人走訪攝影。`, cropLabel: `季節限定景觀`, cropMain: `梁屋雪白蕎麥花海`, cropNote: `花海一路綻放至年底，與傳統紅瓦安定堂形成強烈視覺對比。` },
+  { m: `12月`, season: `winter`, badge: `歲末 · 蕎麥花期尾聲與芥菜記憶`, title: `十二月：蕎麥花謝結實與昔日芥菜酸菜記憶`, desc: `蕎麥花期持續至年底。對老一輩雙溪口人而言，民國 50 年代每逢秋冬則是大量種植「芥菜」作為酸菜原料的季節，田間曬菜、醃漬的記憶與今日蕎麥花海相互輝映。`, cropLabel: `跨世代冬季作物`, cropMain: `蕎麥結實 × 民國50年代芥菜`, cropNote: `從酸菜原料到雜糧蕎麥，見證臺灣農村半世紀來的產業轉型。` }
+];
+
+const SCHOOL_STORIES = {
+  principal: {
+    title: `「切記好好照顧貧苦人家的孩子」——校長媽咪蔡淑華`,
+    body: `蔡淑華校長的父親是戰亂中父母雙亡、與手足離散的孤兒，自幼當長工放牛耕田，嘗遍人間冷暖。當她考上桃園市正式教師時，父親哽咽叮囑：「切記一定要好好照顧每個孩子，尤其是貧苦人家的孩子。」這句話成為她往後辦學的最大力量。她在溪海國小請各班推選「孝親楷模」於親職教育日公開表揚，並連續 6 年推薦孩子參與靈鷲山「普仁獎」，榮獲推動品德教育楷模獎，成為學生口中最溫暖的「校長媽咪」。`
+  },
+  yan: {
+    title: `紫斑症考驗下的微笑——小妍`,
+    body: `貼心懂事、笑容滿面的小妍，兩年前在學校突然全身發紫昏倒，確診罹患罕見疾病紫斑症；一年前妹妹又被診斷出癲癇症，家中三個孩子有兩位需要長期醫療。小妍心疼父母負擔昂貴的標靶治療費用，治療後即便身體虛弱，仍堅持完成功課、按時就醫，體力允許時更主動幫忙洗碗與打掃，並總是以微笑安慰媽媽，展現超越年齡的堅韌與孝心。`
+  },
+  wei: {
+    title: `把走廊落地窗擦到發亮——四年級的小偉`,
+    body: `四年級才倉促轉學到溪海國小的小偉，在媽媽被遣返後，10 歲便扛起照顧年邁中風父親、幫爸爸按摩，以及協助發展遲緩弟弟與年幼妹妹的重擔。他課餘幫忙做資源回收貼補家用，領到的普仁獎學金也全數交給父親；在校卻從不喊苦，守規矩且主動協助老師與同學打飯菜，更將原本髒兮兮的走廊落地窗擦拭到發亮。`
+  },
+  xuan: {
+    title: `在校長與輔導室關愛下逆風飛翔——小萱`,
+    body: `母親早逝的小萱，平日除了靠姑姑微薄接濟，還得照料患有嚴重心臟病的父親與年幼妹妹，一肩包辦家務卻依然兼顧學業，成績名列前茅。家庭與學業兩頭燒讓她外表強裝堅強、內心卻極度敏感，擔心被同儕瞧不起；蔡淑華校長與輔導室細心察覺後給予陪伴與肯定，讓小萱確信「自己很棒」，得以在逆風中自信飛翔。`
+  }
+};
+
+const STAIR_LAYERS = {
+  roof: {
+    tag: `和平里故事階梯櫥窗 · 頂部構造`,
+    title: `頂部三角屋頂：海邊漂流木拼貼的人形與飛鳥`,
+    desc: `藝術家盧建銘與社區志工前往海邊撿拾小型漂流木，於三角屋頂內部以碎木拼貼出人形與飛鳥意象，象徵社區居民與自然生態共棲共榮，為公共空間賦予海洋與土地對話的環保溫度。`
+  },
+  window: {
+    tag: `和平里故事階梯櫥窗 · 中段構造`,
+    title: `中段故事櫥窗：三和宮百年信仰 × 大賀米榮耀`,
+    desc: `2026 年 7 月，和平里長劉鈺貞、珍愛祥和家園協進會與藝術家盧建銘響應桃園地景藝術節，整理社區廢耕農地次生林木料並至海邊撿拾漂流木共同創作。中段櫥窗融合「三和宮百年信仰」、「大賀米榮耀」與「生態工藝」圖文看板，讓社區記憶化為街角立體誌。`
+  },
+  base: {
+    tag: `和平里故事階梯櫥窗 · 底部構造`,
+    title: `下半部階梯基座與次生林分叉樹幹支柱`,
+    desc: `走踏廢耕農地次生林疏伐整理出的木料，刻意保留樹幹分叉的自然原形作為結構支柱；下半部階梯式木作基座既可擺放工藝品展覽，也是居民日常聚集聊天的休憩座椅，實踐有溫度的社區美學。`
+  }
+};
+
+const QUIZ_DATA = [
+  {
+    q: `桃園市大園區的「溪海里」與「和平里」，在古地名中合稱為什麼？`,
+    opts: [`許厝港`, `雙溪口`, `大牛稠`, `橫山崙`],
+    ans: 1,
+    exp: `兩里古稱合稱「雙溪口」，源自中壢區月眉、芝芭里小河於洽溪合流並會合溪洲溪；溪海里舊莊名「溪洲仔」、和平里日治小地名合稱「下縣厝仔」。`
+  },
+  {
+    q: `溪海里哪一個小地名，見證了清咸豐三年（1853）大坵園一帶閩粵爭地械鬥、粵人退至四丈高崖壁的歷史事件？`,
+    opts: [`柴梳崙`, `草蓆厝`, `李仔溪崁`, `舊厝仔`],
+    ans: 2,
+    exp: `「李仔溪崁」指雙溪口溪洲仔崁崖，清咸豐三年閩粵械鬥中粵人不敵退至四丈高崖壁死傷無數；如今周邊已成為灌溉用的李仔溪崁陂與夏季蓮藕田。`
+  },
+  {
+    q: `和平里梁屋的梁家外孫（麥幸夫、麥寬成、麥石來）共同創立了知名企業「新東陽」，校友麥幸夫曾牽線哪項計畫逾 300 萬元為溪海國小興建新圖書館？`,
+    opts: [`大糧倉計畫`, `玉山銀行黃金種子計畫`, `桃園地景藝術節`, `普仁獎小太陽計畫`],
+    ans: 1,
+    exp: `麥幸夫每年捐助 50 萬元辦學，並牽線玉山銀行「黃金種子計畫」全額贊助逾 300 萬元興建新圖書館且每年提供 10 萬元購書維護，使溪海國小成為閱讀亮點學校。`
+  },
+  {
+    q: `2024 年啟用「紅瓦屋」作為文史生態展示空間的溪海里埤塘「罐子埤（草仔陂）」，其面積與長度分別約為多少？`,
+    opts: [`面積約 8.7 公頃、長 800 公尺`, `面積約 10 公頃、長 1,314 公尺`, `面積約 150 公頃、長 2,000 公尺`, `面積約 3 公頃、長 500 公尺`],
+    ans: 1,
+    exp: `罐子埤（草仔陂）面積約 10 公頃，長度恰為「1,314 公尺」，且因早期開挖深達三丈而得名，也是黑臉鵐、粉紅鸚嘴等鳥類的重要棲地。`
+  },
+  {
+    q: `2026 年和平里與藝術家盧建銘運用次生林木料與海邊漂流木共同創作的公共藝術「故事階梯櫥窗」，中段看板融合了哪三項在地元素？`,
+    opts: [`三和宮百年信仰、大賀米榮耀、生態工藝`, `桃園國際機場、沙崙油庫、大牛稠眷村`, `黃金種子圖書館、紫斑症宣導、航空城`, `許厝港稅關、輕便車道、國軍眷村`],
+    ans: 0,
+    exp: `和平里長劉鈺貞與珍愛祥和家園協進會攜手藝術家盧建銘打造的「故事階梯櫥窗」，中段圖文看板融合三和宮百年信仰、大賀米榮耀與生態工藝，頂部則為碎木拼貼之人與飛鳥。`
+  }
+];
+
+let currentToponymFilter = `all`;
+let currentSelectedId = `xizhou`;
+let quizIdx = 0;
+let quizScore = 0;
+let quizAnswered = false;
+
+function handlePinKey(ev, id) {
+  if (ev.key === `Enter` || ev.key === ` `) {
+    ev.preventDefault();
+    if (id === `school` || id === `sanhe`) {
+      selectLandmark(id);
+    } else {
+      selectToponym(id);
+    }
+  }
+}
+
+function handleStairKey(ev, layerKey) {
+  if (ev.key === `Enter` || ev.key === ` `) {
+    ev.preventDefault();
+    selectStairLayer(layerKey);
+  }
+}
+
+function clearPinSelection() {
+  const pins = document.querySelectorAll(`.map-pin`);
+  pins.forEach(function (p) {
+    p.classList.remove(`selected`);
+  });
+}
+
+function updateInspector(badgeText, isHeping, titleText, meaningText, descText, metaText) {
+  const badge = document.getElementById(`insp-badge`);
+  const title = document.getElementById(`insp-title`);
+  const meaning = document.getElementById(`insp-meaning`);
+  const desc = document.getElementById(`insp-desc`);
+  const meta = document.getElementById(`insp-meta`);
+  if (!badge || !title || !meaning || !desc || !meta) return;
+
+  badge.textContent = badgeText;
+  if (isHeping) {
+    badge.classList.add(`heping`);
+  } else {
+    badge.classList.remove(`heping`);
+  }
+  title.textContent = titleText;
+  meaning.textContent = meaningText;
+  desc.textContent = descText;
+  meta.textContent = metaText;
+}
+
+function selectToponym(id) {
+  const item = TOPONYMS.find(function (t) { return t.id === id; });
+  if (!item) return;
+  currentSelectedId = id;
+
+  clearPinSelection();
+  if (item.pinId) {
+    const pin = document.getElementById(item.pinId);
+    if (pin) pin.classList.add(`selected`);
+  }
+
+  updateInspector(
+    `${item.village} · ${item.catLabel}`,
+    item.villageKey === `heping`,
+    item.name,
+    `地名意義：${item.meaning}`,
+    item.desc,
+    item.meta
+  );
+  renderToponymGrid();
+}
+
+function selectLandmark(key) {
+  const data = EXTRA_LANDMARKS[key];
+  if (!data) return;
+  currentSelectedId = key;
+  clearPinSelection();
+  const pin = document.getElementById(`pin-${key}`);
+  if (pin) pin.classList.add(`selected`);
+
+  updateInspector(
+    data.badge,
+    key === `sanhe`,
+    data.title,
+    data.meaning,
+    data.desc,
+    data.meta
+  );
+  renderToponymGrid();
+}
+
+function filterToponyms(filterKey, btnEl) {
+  currentToponymFilter = filterKey;
+  const buttons = document.querySelectorAll(`#sec-toponyms .btn-row .kiln-btn`);
+  buttons.forEach(function (b) { b.classList.remove(`active`); });
+  if (btnEl) btnEl.classList.add(`active`);
+  renderToponymGrid();
+}
+
+function renderToponymGrid() {
+  const grid = document.getElementById(`toponym-grid`);
+  if (!grid) return;
+
+  const filtered = TOPONYMS.filter(function (item) {
+    if (currentToponymFilter === `all`) return true;
+    if (currentToponymFilter === `xihai` || currentToponymFilter === `heping`) {
+      return item.villageKey === currentToponymFilter;
+    }
+    return item.category === currentToponymFilter;
+  });
+
+  grid.innerHTML = filtered.map(function (item) {
+    const selClass = item.id === currentSelectedId ? ` selected` : ``;
+    const villageClass = item.villageKey === `heping` ? ` heping-card` : ``;
+    return `<button type="button" class="toponym-card${villageClass}${selClass}" onclick="selectToponym('${item.id}')">
+      <div class="toponym-card-head">
+        <span class="toponym-name">${item.name}</span>
+        <span class="toponym-village">${item.village} · ${item.catLabel}</span>
+      </div>
+      <div class="toponym-meaning">${item.meaning}</div>
+    </button>`;
+  }).join(``);
+}
+
+function selectClan(key, btnEl) {
+  const data = CLAN_DATA[key];
+  if (!data) return;
+
+  const tabs = document.querySelectorAll(`#sec-clans .clan-tab-btn`);
+  tabs.forEach(function (t) {
+    t.classList.remove(`active`);
+    t.setAttribute(`aria-selected`, `false`);
+  });
+  if (btnEl) {
+    btnEl.classList.add(`active`);
+    btnEl.setAttribute(`aria-selected`, `true`);
+  }
+
+  const tag = document.getElementById(`clan-tag`);
+  const title = document.getElementById(`clan-title`);
+  const summary = document.getElementById(`clan-summary`);
+  const facts = document.getElementById(`clan-facts`);
+  if (!tag || !title || !summary || !facts) return;
+
+  tag.textContent = data.tag;
+  title.textContent = data.title;
+  summary.textContent = data.summary;
+  facts.innerHTML = data.facts.map(function (f) {
+    return `<li><span class="fact-key">${f.k}</span><span>${f.v}</span></li>`;
+  }).join(``);
+}
+
+function renderTimeline() {
+  const track = document.getElementById(`timeline-track`);
+  if (!track) return;
+  track.innerHTML = TIMELINE_ERAS.map(function (era, idx) {
+    const activeClass = idx === 0 ? ` active` : ``;
+    return `<button type="button" class="era-btn${activeClass}" onclick="selectEra(${idx}, this)">
+      <span class="era-year">${era.year}</span>
+      <span class="era-short">${era.short}</span>
+    </button>`;
+  }).join(``);
+}
+
+function selectEra(idx, btnEl) {
+  const era = TIMELINE_ERAS[idx];
+  if (!era) return;
+  const btns = document.querySelectorAll(`#timeline-track .era-btn`);
+  btns.forEach(function (b) { b.classList.remove(`active`); });
+  if (btnEl) btnEl.classList.add(`active`);
+
+  const titleEl = document.getElementById(`era-stage-title`);
+  const bodyEl = document.getElementById(`era-stage-body`);
+  if (titleEl) titleEl.textContent = era.title;
+  if (bodyEl) bodyEl.textContent = era.body;
+}
+
+function renderMonthStrip() {
+  const strip = document.getElementById(`month-strip`);
+  if (!strip) return;
+  strip.innerHTML = MONTHS_DATA.map(function (item, idx) {
+    const activeClass = idx === 10 ? ` active` : ``;
+    return `<button type="button" class="month-btn season-${item.season}${activeClass}" onclick="selectMonth(${idx}, this)" aria-label="切換至${item.m}農田景觀">
+      <span>${item.m}</span>
+      <span class="month-dot" aria-hidden="true"></span>
+    </button>`;
+  }).join(``);
+}
+
+function selectMonth(idx, btnEl) {
+  const item = MONTHS_DATA[idx];
+  if (!item) return;
+
+  const btns = document.querySelectorAll(`#month-strip .month-btn`);
+  btns.forEach(function (b) { b.classList.remove(`active`); });
+  if (btnEl) btnEl.classList.add(`active`);
+
+  const badge = document.getElementById(`season-badge`);
+  const title = document.getElementById(`season-title`);
+  const desc = document.getElementById(`season-desc`);
+  const cropLabel = document.getElementById(`season-crop-label`);
+  const cropMain = document.getElementById(`season-crop-main`);
+  const cropNote = document.getElementById(`season-crop-note`);
+
+  if (badge) badge.textContent = item.badge;
+  if (title) title.textContent = item.title;
+  if (desc) desc.textContent = item.desc;
+  if (cropLabel) cropLabel.textContent = item.cropLabel;
+  if (cropMain) cropMain.textContent = item.cropMain;
+  if (cropNote) cropNote.textContent = item.cropNote;
+}
+
+function selectSchoolStory(key, btnEl) {
+  const story = SCHOOL_STORIES[key];
+  if (!story) return;
+
+  const btns = document.querySelectorAll(`#sec-school .story-reader-box .btn-row .kiln-btn`);
+  btns.forEach(function (b) {
+    b.classList.remove(`active`);
+    b.setAttribute(`aria-selected`, `false`);
+  });
+  if (btnEl) {
+    btnEl.classList.add(`active`);
+    btnEl.setAttribute(`aria-selected`, `true`);
+  }
+
+  const titleEl = document.getElementById(`ss-title`);
+  const bodyEl = document.getElementById(`ss-body`);
+  if (titleEl) titleEl.textContent = story.title;
+  if (bodyEl) bodyEl.textContent = story.body;
+}
+
+function selectStairLayer(layerKey) {
+  const data = STAIR_LAYERS[layerKey];
+  if (!data) return;
+
+  const tag = document.getElementById(`stair-tag`);
+  const title = document.getElementById(`stair-title`);
+  const desc = document.getElementById(`stair-desc`);
+  if (tag) tag.textContent = data.tag;
+  if (title) title.textContent = data.title;
+  if (desc) desc.textContent = data.desc;
+
+  const btns = document.querySelectorAll(`#stair-detail-card .kiln-btn`);
+  const order = [`roof`, `window`, `base`];
+  btns.forEach(function (b, i) {
+    if (order[i] === layerKey) {
+      b.classList.add(`active`);
+    } else {
+      b.classList.remove(`active`);
+    }
+  });
+}
+
+function renderQuizQuestion() {
+  const qEl = document.getElementById(`quiz-question`);
+  const optsEl = document.getElementById(`quiz-options`);
+  const progEl = document.getElementById(`quiz-progress`);
+  const scoreEl = document.getElementById(`quiz-score-label`);
+  const fbEl = document.getElementById(`quiz-feedback`);
+  const nextBtn = document.getElementById(`quiz-next-btn`);
+  const restartBtn = document.getElementById(`quiz-restart-btn`);
+
+  if (!qEl || !optsEl || !progEl || !scoreEl || !fbEl || !nextBtn || !restartBtn) return;
+
+  const item = QUIZ_DATA[quizIdx];
+  quizAnswered = false;
+  progEl.textContent = `第 ${quizIdx + 1} / ${QUIZ_DATA.length} 題`;
+  scoreEl.textContent = `目前答對：${quizScore} 題`;
+  qEl.textContent = item.q;
+  fbEl.hidden = true;
+  nextBtn.hidden = true;
+  restartBtn.hidden = true;
+
+  optsEl.innerHTML = item.opts.map(function (opt, i) {
+    return `<button type="button" class="quiz-opt-btn" onclick="answerQuiz(${i}, this)">${opt}</button>`;
+  }).join(``);
+}
+
+function answerQuiz(choiceIdx, btnEl) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+
+  const item = QUIZ_DATA[quizIdx];
+  const opts = document.querySelectorAll(`#quiz-options .quiz-opt-btn`);
+  const fbEl = document.getElementById(`quiz-feedback`);
+  const scoreEl = document.getElementById(`quiz-score-label`);
+  const nextBtn = document.getElementById(`quiz-next-btn`);
+  const restartBtn = document.getElementById(`quiz-restart-btn`);
+
+  opts.forEach(function (b, i) {
+    b.disabled = true;
+    if (i === item.ans) {
+      b.classList.add(`is-correct`);
+    } else if (i === choiceIdx && choiceIdx !== item.ans) {
+      b.classList.add(`is-wrong`);
+    }
+  });
+
+  const isCorrect = choiceIdx === item.ans;
+  if (isCorrect) quizScore += 1;
+
+  if (scoreEl) scoreEl.textContent = `目前答對：${quizScore} 題`;
+  if (fbEl) {
+    fbEl.hidden = false;
+    fbEl.innerHTML = `<strong>${isCorrect ? `答對了！` : `再看一次脈絡：`}</strong>${item.exp}`;
+  }
+
+  if (quizIdx < QUIZ_DATA.length - 1) {
+    if (nextBtn) nextBtn.hidden = false;
+  } else {
+    if (fbEl) {
+      fbEl.innerHTML += `<p style="margin: var(--space-sm) 0 0 0; font-weight: 600; color: var(--tertiary);">測驗完成！總分：${quizScore} / ${QUIZ_DATA.length} 題。</p>`;
+    }
+    if (restartBtn) restartBtn.hidden = false;
+  }
+}
+
+function nextQuizQuestion() {
+  if (quizIdx < QUIZ_DATA.length - 1) {
+    quizIdx += 1;
+    renderQuizQuestion();
+  }
+}
+
+function restartQuiz() {
+  quizIdx = 0;
+  quizScore = 0;
+  renderQuizQuestion();
+}
+
+// Initial hydration on load
+document.addEventListener(`DOMContentLoaded`, function () {
+  renderToponymGrid();
+  selectClan(`liang`, document.querySelector(`#sec-clans .clan-tab-btn`));
+  renderTimeline();
+  renderMonthStrip();
+  selectMonth(10, document.querySelectorAll(`#month-strip .month-btn`)[10]);
+  renderQuizQuestion();
+});
+</script>
+</body>
+</html>
