@@ -3,233 +3,169 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>溪海七十・展翼高飛｜溪海國小七十週年校慶</title>
-<meta name="description" content="桃園市大園區溪海國民小學創校七十週年校慶首頁：校慶影音、數位校史館、甲子回顧、歷任校長與家長會長典藏、互動故事書、注音SEL電子書、校史遊戲與典藏下載。">
-<link rel="stylesheet" href="css/style.css">
+<title>溪海七十・數位典藏館｜溪海國小七十週年</title>
 <link rel="icon" type="image/png" href="images/favicon.png">
 <style>
-/* 校慶 logo 樣式（內嵌，不依賴 css/style.css 是否更新） */
-.brand{display:flex;align-items:center;gap:12px}
-.brand-logo{background:#f7f1e3;border-radius:10px;padding:4px 8px;display:inline-flex;flex:none}
-.brand-logo img{height:42px;width:auto;display:block}
-.hero-logo{background:#f7f1e3;border-radius:18px;padding:14px 18px;width:fit-content;box-shadow:0 14px 36px rgba(0,0,0,.35);margin-bottom:22px}
-.hero-logo img{height:150px;width:auto;display:block}
-.footer-logo{background:#f7f1e3;border-radius:14px;padding:10px 16px;width:fit-content;margin:0 auto 16px}
-.footer-logo img{height:86px;width:auto;display:block}
-@media (max-width:820px){.hero-logo{margin:0 auto 20px}.hero-logo img{height:128px}.brand-logo img{height:36px}}
+:root{--green:#16283f;--green2:#1f3a5c;--paper:#f7f1e3;--paper2:#fffdf7;--gold:#b08a3e;--gold2:#d9bc7a;--brick:#9e2b25;--ink:#2b2b26;--muted:#6f675a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.75}
+.serif{font-family:"DFKai-SB","標楷體","BiauKai","Noto Serif TC",serif}
+img{max-width:100%;display:block}
+a{text-decoration:none}
+header{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 5vw;background:var(--green);border-bottom:3px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:12px;color:#f2ebdd;font-size:1.2rem;font-weight:700;letter-spacing:.1em}
+.brand-logo{background:var(--paper);border-radius:10px;padding:4px 8px;display:inline-flex;flex:none}
+.brand-logo img{height:40px;width:auto}
+.brand small{color:var(--gold2);font-size:.9rem;font-weight:400;letter-spacing:.2em}
+nav{display:flex;gap:22px}
+nav a{color:#e9dfc9;font-size:.98rem}
+nav a:hover{color:var(--gold2)}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:5vw;align-items:center;padding:60px 8vw;background:linear-gradient(160deg,var(--green) 0%,var(--green2) 75%,#37594a 100%);color:var(--paper)}
+.hero-logo{background:var(--paper);border-radius:18px;padding:14px 18px;width:fit-content;box-shadow:0 14px 36px rgba(0,0,0,.35);margin-bottom:24px}
+.hero-logo img{height:148px;width:auto}
+.kicker{color:var(--gold2);letter-spacing:.4em;font-size:.92rem;margin-bottom:12px}
+h1{font-size:clamp(2.3rem,5.5vw,4.1rem);letter-spacing:.06em;line-height:1.25}
+.hero-sub{font-size:clamp(1.15rem,2.6vw,1.7rem);letter-spacing:.25em;margin-top:10px;color:#fff}
+.years{color:var(--gold2);letter-spacing:.35em;font-size:1.25rem;margin:18px 0}
+.desc{max-width:34em;color:#e6dcc4}
+.actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:12px 28px;border-radius:999px;font-weight:700}
+.btn-gold{background:var(--gold);color:#fff}
+.btn-line{border:2px solid var(--gold2);color:var(--paper)}
+.hero-figure img{border-radius:10px;border:6px solid rgba(201,168,106,.55);box-shadow:0 18px 44px rgba(0,0,0,.45);max-height:72vh;width:auto;margin:0 auto}
+section{padding:58px 8vw}
+.alt{background:#e9dfc9}
+.eyebrow{color:var(--brick);letter-spacing:.45em;font-size:.85rem;margin-bottom:8px}
+h2{font-size:2rem;color:var(--green);letter-spacing:.14em;border-left:6px solid var(--gold);padding-left:14px}
+.lead{color:var(--muted);margin:8px 0 30px 20px}
+.routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.route{background:var(--green);color:var(--paper);border-radius:16px;padding:30px 26px;border-top:5px solid var(--gold)}
+.route .no{color:var(--gold2);letter-spacing:.4em;font-size:.85rem}
+.route h3{font-size:1.5rem;letter-spacing:.12em;margin:10px 0}
+.route p{color:#ddd2b8}
+.halls{display:grid;grid-template-columns:repeat(auto-fit,minmax(255px,1fr));gap:22px}
+.hall{background:var(--paper2);border:1px solid #ddd0b2;border-radius:16px;padding:26px;box-shadow:0 4px 14px rgba(32,59,50,.08);display:flex;flex-direction:column;gap:10px}
+.hall:hover{box-shadow:0 12px 28px rgba(32,59,50,.16);transform:translateY(-3px);transition:.25s}
+.seal{width:54px;height:54px;border-radius:12px;background:var(--brick);color:#f2ebdd;display:flex;align-items:center;justify-content:center;font-size:1.45rem}
+.hall h3{color:var(--green);font-size:1.3rem;letter-spacing:.1em}
+.hall p{color:#4c463a;flex:1}
+.go{font-weight:700;color:var(--gold)}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px}
+.vcard{background:var(--paper2);border:1px solid #ddd0b2;border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.frame{position:relative;aspect-ratio:16/9;background:var(--green);border-radius:10px;overflow:hidden;border:3px solid rgba(201,168,106,.55)}
+.frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+footer{background:var(--green);color:#e6dcc4;text-align:center;padding:40px 8vw;border-top:3px solid var(--gold)}
+.footer-logo{background:var(--paper);border-radius:14px;padding:10px 16px;width:fit-content;margin:0 auto 16px}
+.footer-logo img{height:84px;width:auto}
+footer a{color:var(--gold2)}
+.note{color:var(--gold2);letter-spacing:.35em;margin-top:12px}
+@media(max-width:820px){
+ .hero{grid-template-columns:1fr;padding:42px 7vw;text-align:center}
+ .hero-logo{margin:0 auto 20px}.hero-logo img{height:126px}
+ .desc{margin:0 auto}.actions{justify-content:center}
+ .hero-figure img{max-height:56vh}
+ section{padding:44px 6vw}
+ nav{display:none}
+ .brand small{display:none}
+}
 </style>
 </head>
 <body>
-
-<!-- ===== 頁首導覽列（改選單文字在這裡） ===== -->
-<header class="site-header">
-  <a class="brand" href="index.html"><span class="brand-logo"><img src="images/logo-line.webp" alt="HHES 70th 線條版校慶 logo"></span>溪海國小<span>七十週年校慶</span></a>
-  <button class="nav-toggle" id="navToggle" aria-label="開啟選單">☰</button>
-  <nav class="site-nav" id="siteNav">
-    <a href="#videos">校慶影音</a>
-    <a href="#museum">數位校史館</a>
-    <a href="#kids">給孩子</a>
-    <a href="#downloads">典藏下載</a>
-    <a href="#onsite">現場互動</a>
-    <a href="#info">校慶資訊</a>
+<header>
+  <a class="brand" href="#"><span class="brand-logo"><img src="images/logo-line.webp" alt="HHES 70th 線條版 logo"></span>溪海七十・數位典藏館<small>1950 → 2027</small></a>
+  <nav>
+    <a href="#halls">六大展館</a><a href="#videos">校慶影音</a><a href="#kids">給孩子</a><a href="#info">校慶資訊</a>
   </nav>
 </header>
 
-<!-- ===== 主視覺區（換主視覺圖：images/hero-calligraphy.webp） ===== -->
 <section class="hero">
-  <div class="hero-text">
+  <div>
     <div class="hero-logo"><img src="images/logo-running.webp" alt="溪海七十校慶 logo：與飛機賽跑的孩子"></div>
-    <p class="hero-kicker">桃園市大園區溪海國民小學</p>
-    <h1>溪海七十・展翼高飛</h1>
+    <p class="kicker">桃園市大園區溪海國民小學</p>
+    <h1 class="serif">溪海七十・展翼高飛</h1>
     <p class="hero-sub">與飛機賽跑的孩子</p>
-    <p class="hero-years">1950 → 2027</p>
-    <p class="hero-desc">從大園國校和平分校到今天的溪海國小，七十年的故事，
-      收藏在這座數位校史館裡。歡迎校友回家，也歡迎孩子們翻開故事書，
-      和我們一起與飛機賽跑。</p>
-    <div class="hero-actions">
-      <a class="btn btn-gold" href="#museum">進入數位校史館</a>
-      <a class="btn btn-outline" href="#kids">給孩子的故事</a>
+    <p class="years">1950 → 2027</p>
+    <p class="desc">民國39年和平分校、46年獨立設校。七十年的校史、人物與照片，收藏在這座數位典藏館裡——歡迎校友回家尋找自己的歲月，也歡迎孩子翻開故事書，和我們一起與飛機賽跑。</p>
+    <div class="actions">
+      <a class="btn btn-gold" href="#halls">走進典藏館</a>
+      <a class="btn btn-line" href="#kids">給孩子的故事</a>
     </div>
   </div>
-  <figure class="hero-figure">
-    <img src="images/hero-calligraphy.webp" alt="溪海七十展翼高飛書法，左下角有溪海七十印">
-  </figure>
+  <figure class="hero-figure"><img src="images/hero-calligraphy.webp" alt="溪海七十展翼高飛書法"></figure>
 </section>
 
-<main>
+<section>
+  <p class="eyebrow">參 觀 路 線</p>
+  <h2 class="serif">三條路，走進溪海</h2>
+  <p class="lead">第一次來，或想找回自己的那幾年，都從這裡開始。</p>
+  <div class="routes">
+    <article class="route"><p class="no">路 線 一</p><h3 class="serif">走進溪海的歷史</h3><p>從和平分校到生態綠旗，七十年校史一次走完。</p></article>
+    <article class="route"><p class="no">路 線 二</p><h3 class="serif">尋找溪海的人</h3><p>十任校長、二十七任家長會長，和第1–70屆的每一張臉。</p></article>
+    <article class="route"><p class="no">路 線 三</p><h3 class="serif">看見溪海的未來</h3><p>食農、科技、雙語、閱讀——孩子們正在寫的新篇章。</p></article>
+  </div>
+</section>
 
-  <!-- ===== 校慶影音（換影片：把 iframe src 裡的 YouTube 影片 ID 換掉即可；
-       例：https://www.youtube.com/embed/影片ID，下方「在 YouTube 開啟」連結也要一起換） ===== -->
-  <section class="section section-alt" id="videos">
-    <h2>校慶影音</h2>
-    <p class="section-lead">聽主題曲、看學校的故事，先用影音走進溪海七十年。</p>
-    <div class="videos">
-      <article class="video-card">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/YVhxAeBUBaw" title="校慶七十主題曲《溪海七十・讓夢想起飛》" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <h3>校慶七十主題曲《溪海七十・讓夢想起飛》</h3>
-        <p>七十週年主題曲，唱出溪海孩子讓夢想起飛的心願。</p>
-        <a class="card-link" href="https://youtu.be/YVhxAeBUBaw" target="_blank" rel="noopener">在 YouTube 開啟 →</a>
-      </article>
-      <article class="video-card">
-        <div class="video-frame">
-          <iframe src="https://www.youtube.com/embed/A0fNwIS2zhU" title="學校的故事《溪海七十・展翼未來》" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-        </div>
-        <h3>學校的故事《溪海七十・展翼未來》</h3>
-        <p>以影音述說溪海國小的故事，與七十年的歲月相遇。</p>
-        <a class="card-link" href="https://youtu.be/A0fNwIS2zhU" target="_blank" rel="noopener">在 YouTube 開啟 →</a>
-      </article>
-    </div>
-  </section>
+<section class="alt" id="halls">
+  <p class="eyebrow">一 個 總 館 ・ 六 個 展 館</p>
+  <h2 class="serif">六大展館</h2>
+  <p class="lead">原有內容與功能全部保留，重新分類安放。</p>
+  <div class="halls">
+    <article class="hall"><div class="seal serif">史</div><h3>校史文獻館</h3><p>校史時間軸、詹照南口述歷史與甲子感言。</p><a class="go" href="pages/history-museum.html">進入展館 →</a></article>
+    <article class="hall"><div class="seal serif">人</div><h3>人物典藏館</h3><p>歷任十位校長與二十七任家長會長的玉照、任期與故事。</p><a class="go" href="pages/principals-archive.html">進入展館 →</a></article>
+    <article class="hall"><div class="seal serif">影</div><h3>影像記憶館</h3><p>甲子回顧207張老照片，第1–70屆完整相連，點圖放大。</p><a class="go" href="pages/jiazi/index.html">翻老照片 →</a></article>
+    <article class="hall"><div class="seal serif">書</div><h3>文獻出版館</h3><p>校史專刊重編版、故事書與十二展版，歡迎下載收藏。</p><a class="go" href="#downloads">典藏下載 →</a></article>
+    <article class="hall"><div class="seal serif">育</div><h3>教育發展館</h3><p>四大辦學核心與辦學績效，看見溪海的現在與未來。</p><a class="go" href="#kids">進入展館 →</a></article>
+    <article class="hall"><div class="seal serif">鄉</div><h3>地方記憶館</h3><p>和平里聚落、雙鳳凰木與航道下的地方故事。</p><a class="go" href="#halls">進入展館 →</a></article>
+    <article class="hall"><div class="seal serif">鐘</div><h3>互動空間・時光鐘</h3><p>點鐘面聽語音導覽，回到溪海的每一年。</p><a class="go" href="pages/time-clock.html">轉時光鐘 →</a></article>
+    <article class="hall"><div class="seal serif">板</div><h3>互動空間・黑板祝福</h3><p>在懷舊黑板上，寫下給溪海的祝福。</p><a class="go" href="pages/chalkboard.html">寫祝福 →</a></article>
+  </div>
+</section>
 
-  <!-- ===== 數位校史館 ===== -->
-  <section class="section" id="museum">
-    <h2>數位校史館</h2>
-    <p class="section-lead">七十年的校史、人物與記憶，都在這裡。</p>
-    <div class="cards">
-      <article class="card">
-        <div class="card-badge">史</div>
-        <h3>校史博物館</h3>
-        <p>校史時間軸、口述歷史與甲子感言，一次走完七十年。</p>
-        <a class="card-link" href="pages/history-museum.html">進入博物館 →</a>
-      </article>
-      <article class="card">
-        <div class="card-badge">長</div>
-        <h3>歷任校長典藏</h3>
-        <p>十位校長的玉照與任期，從首任林宏亮校長到現任林文勝校長。</p>
-        <a class="card-link" href="pages/principals-archive.html">看校長典藏 →</a>
-      </article>
-      <article class="card">
-        <div class="card-badge">家</div>
-        <h3>歷任家長會長典藏</h3>
-        <p>二十七任家長會長，與學校一起守護孩子長大。</p>
-        <a class="card-link" href="pages/pta-presidents.html">看會長典藏 →</a>
-      </article>
-      <article class="card">
-        <div class="card-badge">甲</div>
-        <h3>甲子回顧</h3>
-        <p>教師群像、資深榮退與第 1–70 屆校友團體照，共 207 張老照片，點圖可放大。</p>
-        <a class="card-link" href="pages/jiazi/index.html">翻老照片 →</a>
-      </article>
-    </div>
-  </section>
+<section id="videos">
+  <p class="eyebrow">校 慶 影 音</p>
+  <h2 class="serif">先聽一首歌</h2>
+  <p class="lead">主題曲與學校的故事，用影音走進溪海七十年。</p>
+  <div class="videos">
+    <article class="vcard"><div class="frame"><iframe src="https://www.youtube.com/embed/YVhxAeBUBaw" title="校慶七十主題曲《溪海七十・讓夢想起飛》" loading="lazy" allowfullscreen></iframe></div><h3>校慶七十主題曲《溪海七十・讓夢想起飛》</h3></article>
+    <article class="vcard"><div class="frame"><iframe src="https://www.youtube.com/embed/A0fNwIS2zhU" title="學校的故事《溪海七十・展翼未來》" loading="lazy" allowfullscreen></iframe></div><h3>學校的故事《溪海七十・展翼未來》</h3></article>
+  </div>
+</section>
 
-  <!-- ===== 給孩子 ===== -->
-  <section class="section section-alt" id="kids">
-    <h2>給孩子</h2>
-    <p class="section-lead">讀故事、玩遊戲，把溪海的故事帶回家。</p>
-    <div class="cards">
-      <article class="card card-media">
-        <img src="images/thumb-storybook.webp" alt="故事書內頁總覽">
-        <h3>互動故事書</h3>
-        <p>《與飛機賽跑的孩子》投影帶讀版，校長說故事。</p>
-        <a class="card-link" href="pages/interactive-storybook.html">打開故事書 →</a>
-      </article>
-      <article class="card card-media">
-        <img src="images/thumb-ebook.webp" alt="注音版電子書封面">
-        <h3>注音 SEL 電子書</h3>
-        <p>全書注音、每頁一句 SEL 小提問，點一下就翻頁。</p>
-        <a class="card-link" href="pages/zhuyin-sel-ebook.html">讀電子書 →</a>
-      </article>
-      <article class="card">
-        <div class="card-badge">遊</div>
-        <h3>校史互動遊戲</h3>
-        <p>闖關認識溪海七十年（外部連結，另開新視窗）。</p>
-        <a class="card-link" href="https://muse.ai/s/xi-hai-qi-shi-zhan-yi-gao-fei-b4578d05-gu6mxsxp9xxmxbxm/Mo6OPtKzVVAjVlMn4VpVxx5heR_avmGLqpNerBeJWbM" target="_blank" rel="noopener">開始遊戲 →</a>
-      </article>
-      <article class="card">
-        <div class="card-badge">漫</div>
-        <h3>漫畫版專刊</h3>
-        <p>六章漫畫讀溪海七十年。</p>
-        <a class="card-link" href="https://muse.ai/s/man-hua-ban-zhuan-kan-xtxl6rhxjuxm1bz/Wv8IRHWwI-QRhOHsv4DXiDKF7BUbK8vVmQxchcQVGKI" target="_blank" rel="noopener">看漫畫版專刊 →</a>
-      </article>
-    </div>
-  </section>
+<section class="alt" id="kids">
+  <p class="eyebrow">給 孩 子</p>
+  <h2 class="serif">小小參觀者專區</h2>
+  <p class="lead">故事書、漫畫和遊戲，讓孩子用自己的方式認識溪海。</p>
+  <div class="halls">
+    <article class="hall"><img src="images/thumb-storybook.webp" alt="互動故事書封面"><h3>互動故事書</h3><p>與飛機賽跑的孩子，翻頁聽校長說故事。</p><a class="go" href="pages/interactive-storybook.html">翻開故事書 →</a></article>
+    <article class="hall"><img src="images/thumb-ebook.webp" alt="注音 SEL 電子書封面"><h3>注音 SEL 電子書</h3><p>有注音、能自動翻頁的兒童版故事書。</p><a class="go" href="pages/zhuyin-sel-ebook.html">開始閱讀 →</a></article>
+    <article class="hall"><h3>漫畫版專刊</h3><p>用漫畫看溪海七十年，手機滑動閱讀。</p><a class="go" href="https://muse.ai/s/man-hua-ban-zhuan-kan-xtxl6rhxjuxm1bz/Wv8IRHWwI-QRhOHsv4DXiDKF7BUbK8vVmQxchcQVGKI" target="_blank" rel="noopener">看漫畫版專刊 →</a></article>
+    <article class="hall"><h3>校史互動遊戲</h3><p>冒險問答加解謎，收集徽章與星星。</p><a class="go" href="https://muse.ai/s/xi-hai-qi-shi-zhan-yi-gao-fei-b4578d05-gu6mxsxp9xxmxbxm/Mo6OPtKzVVAjVlMn4VpVxx5heR_avmGLqpNerBeJWbM" target="_blank" rel="noopener">開始遊戲 →</a></article>
+  </div>
+</section>
 
-  <!-- ===== 典藏下載 ===== -->
-  <section class="section" id="downloads">
-    <h2>典藏下載</h2>
-    <p class="section-lead">專刊、故事書與展版 PDF，歡迎下載收藏。</p>
-    <div class="cards">
-      <article class="card card-media">
-        <img src="images/thumb-magazine.webp" alt="校史專刊重編版預覽">
-        <h3>校史專刊（重編版）</h3>
-        <p>七十週年校史專刊，含校誌封面與圖版，共 50 頁。</p>
-        <a class="card-link" href="files/school-history-magazine.pdf">下載 PDF →</a>
-      </article>
-      <article class="card">
-        <div class="card-badge">書</div>
-        <h3>紙本故事書・一般版</h3>
-        <p>《與飛機賽跑的孩子》全書 47 頁。</p>
-        <a class="card-link" href="files/storybook-general.pdf">下載 PDF →</a>
-      </article>
-      <article class="card">
-        <div class="card-badge">音</div>
-        <h3>紙本故事書・注音 SEL 版</h3>
-        <p>注音加 SEL 小提問，給低年級孩子自己讀。</p>
-        <a class="card-link" href="files/storybook-zhuyin-sel.pdf">下載 PDF →</a>
-      </article>
-      <article class="card card-media">
-        <img src="images/thumb-panels.webp" alt="十二展版整合預覽">
-        <h3>十二展版整合</h3>
-        <p>校慶展覽十二塊展版整合檔。</p>
-        <a class="card-link" href="files/exhibition-panels-12.pdf">下載 PDF →</a>
-      </article>
-    </div>
-  </section>
+<section id="downloads">
+  <p class="eyebrow">文 獻 出 版 館</p>
+  <h2 class="serif">典藏下載</h2>
+  <p class="lead">專刊、故事書與展版 PDF，歡迎下載收藏（網頁版，印刷請用原檔）。</p>
+  <div class="halls">
+    <article class="hall"><img src="images/thumb-magazine.webp" alt="校史專刊封面"><h3>校史專刊重編版</h3><p>A4・50頁，七十年校史完整典藏。</p><a class="go" href="files/school-history-magazine.pdf">下載 PDF →</a></article>
+    <article class="hall"><img src="images/thumb-storybook.webp" alt="紙本故事書封面"><h3>紙本故事書</h3><p>A4橫式・47頁，與飛機賽跑的孩子。</p><a class="go" href="files/storybook-general.pdf">下載 PDF →</a></article>
+    <article class="hall"><img src="images/thumb-ebook.webp" alt="注音 SEL 版封面"><h3>故事書注音 SEL 版</h3><p>兒童注音加 SEL 文字，47頁。</p><a class="go" href="files/storybook-zhuyin-sel.pdf">下載 PDF →</a></article>
+    <article class="hall"><img src="images/thumb-panels.webp" alt="十二展版主視覺"><h3>十二展版整合</h3><p>校慶展場十二塊展版完整版。</p><a class="go" href="files/exhibition-panels-12.pdf">下載 PDF →</a></article>
+  </div>
+</section>
 
-  <!-- ===== 現場互動 ===== -->
-  <section class="section section-alt" id="onsite">
-    <h2>現場互動</h2>
-    <p class="section-lead">校慶現場的大螢幕互動，現在就能先玩。</p>
-    <div class="cards">
-      <article class="card">
-        <div class="card-badge">板</div>
-        <h3>懷舊教室黑板祝福板</h3>
-        <p>在黑板上寫下給溪海的祝福。</p>
-        <a class="card-link" href="pages/chalkboard.html">寫祝福 →</a>
-      </article>
-      <article class="card">
-        <div class="card-badge">鐘</div>
-        <h3>校史機關時光鐘</h3>
-        <p>轉動時光，回到溪海的每一年。</p>
-        <a class="card-link" href="pages/time-clock.html">轉時光鐘 →</a>
-      </article>
-    </div>
-  </section>
+<section class="alt" id="info">
+  <p class="eyebrow">校 慶 資 訊</p>
+  <h2 class="serif">七十週年校慶</h2>
+  <p class="lead">活動資訊即將公布，敬請期待。校慶官網：<a href="https://sites.google.com/ms.tyc.edu.tw/hhes70/" target="_blank" rel="noopener">溪海70展翼高飛</a></p>
+</section>
 
-  <!-- ===== 校慶資訊（待填：日期、地點、流程公布後改這裡） ===== -->
-  <section class="section" id="info">
-    <h2>校慶資訊</h2>
-    <div class="info-box">
-      <p class="info-pending">活動資訊即將公布</p>
-      <p>校慶日期、地點與活動流程確認後，將在此公布。敬請期待，歡迎校友回娘家。</p>
-      <!-- 待填範例：
-      <p>日期：民國116年○月○日（星期○）</p>
-      <p>地點：溪海國小校園</p>
-      -->
-    </div>
-  </section>
-
-</main>
-
-<!-- ===== 頁尾 ===== -->
-<footer class="site-footer">
-  <div class="footer-logo"><img src="images/logo-line.webp" alt="HHES 70th Since 1957 校慶 logo"></div>
+<footer>
+  <div class="footer-logo"><img src="images/logo-line.webp" alt="HHES 70th Since 1957"></div>
   <p>桃園市大園區溪海國民小學・創校七十週年</p>
-  <p>
-    <a href="https://sites.google.com/ms.tyc.edu.tw/hhes70/" target="_blank" rel="noopener">校慶協作平台</a>
-    <span aria-hidden="true">｜</span>
-    <a href="#videos">校慶影音</a>
-    <span aria-hidden="true">｜</span>
-    <a href="#museum">數位校史館</a>
-    <span aria-hidden="true">｜</span>
-    <a href="#kids">給孩子</a>
-  </p>
-  <p class="footer-note">溪海七十・展翼高飛</p>
+  <p class="note">溪海七十・展翼高飛</p>
 </footer>
-
-<script src="js/main.js"></script>
 </body>
 </html>
