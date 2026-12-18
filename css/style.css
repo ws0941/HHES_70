@@ -116,3 +116,18 @@ a{color:var(--ink-2)}
   .site-nav.open{display:flex}
   .site-nav a{padding:10px 0;border-top:1px solid rgba(217,188,122,.3)}
 }
+
+/* 校慶 logo（奔跑版主視覺＋線條版頁首頁尾） */
+.brand{display:flex;align-items:center;gap:12px}
+.brand-logo{background:var(--ivory);border-radius:10px;padding:4px 8px;display:inline-flex}
+.brand-logo img{height:42px;width:auto}
+.hero-logo{background:var(--ivory);border-radius:18px;padding:14px 18px;width:fit-content;
+  box-shadow:0 14px 36px rgba(0,0,0,.35);margin-bottom:22px}
+.hero-logo img{height:150px;width:auto}
+.footer-logo{background:var(--ivory);border-radius:14px;padding:10px 16px;width:fit-content;margin:0 auto 16px}
+.footer-logo img{height:86px;width:auto}
+@media (max-width:820px){
+  .hero-logo{margin:0 auto 20px}
+  .hero-logo img{height:128px}
+  .brand-logo img{height:36px}
+}
