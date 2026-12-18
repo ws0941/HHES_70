@@ -1,0 +1,264 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>與飛機賽跑的孩子｜溪海七十互動故事書</title>
+<style>
+*{box-sizing:border-box}:root{--a:.75;--a2:.68}html,body{margin:0;height:100%;font-family:"Noto Serif TC","Songti TC","PMingLiU",serif;background:#241a10;color:#3a2a18;overflow:hidden}
+#stage{position:relative;width:100vw;height:100vh;height:100dvh;background:#241a10}
+.page{position:absolute;inset:0;display:none;overflow:hidden}
+.page.on{display:block;animation:fade .7s ease}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes ken{from{transform:scale(1.02)}to{transform:scale(1.1)}}
+@keyframes rise{from{opacity:0;transform:translateY(3vh)}to{opacity:1;transform:none}}
+@keyframes riseC{from{opacity:0;transform:translate(-50%,3vh)}to{opacity:1;transform:translate(-50%,0)}}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;animation:ken 14s ease forwards}
+.bgblur{position:absolute;inset:-4%;width:108%;height:108%;object-fit:cover;filter:blur(28px) brightness(.82);transform:scale(1.05)}
+.bgfit{object-fit:contain;object-position:center;animation:none;filter:drop-shadow(0 1.5vh 4vh rgba(0,0,0,.45))}
+.page.logoPage{background:radial-gradient(120% 90% at 50% 30%,#fffaf0 0%,#f7ecd7 55%,#ecd9b8 100%)}
+.logoImg{position:absolute;left:50%;top:1.2vh;transform:translateX(-50%);height:56vh;max-width:70vw;object-fit:contain;filter:drop-shadow(0 1.2vh 3vh rgba(90,61,30,.25))}
+.card.bc{left:50%;transform:translateX(-50%);bottom:11vh;width:min(72vw,980px);max-width:min(72vw,980px);text-align:center;padding:2.2vh 2.6vw 2.4vh;animation:riseC .8s .15s ease both}
+.card.bc .x{font-size:3.2vh;line-height:1.7}
+.card.bc .t::after{margin-left:auto;margin-right:auto;background:linear-gradient(90deg,transparent,#c9973f,transparent)}
+.card.bc .x{text-align:center}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(36,26,16,.18),transparent 30%,transparent 62%,rgba(36,26,16,.28))}
+.trail{position:absolute;top:5.5vh;left:0;height:4px;width:100%;background:repeating-linear-gradient(90deg,rgba(232,185,62,.85) 0 14px,transparent 14px 26px);pointer-events:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.4))}
+.plane{position:absolute;top:3.4vh;right:3.5vw;font-size:4vh;transform:rotate(8deg);z-index:30;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+.bookmark{position:absolute;top:0;left:4vw;z-index:20;background:linear-gradient(180deg,#8c2f24,#a33b2e);color:#f7ecd7;padding:1.6vh 1.4vw 2.6vh;font-size:2.3vh;font-weight:700;letter-spacing:.18em;writing-mode:vertical-rl;clip-path:polygon(0 0,100% 0,100% 100%,50% 88%,0 100%);box-shadow:0 1vh 2vh rgba(0,0,0,.35)}
+.card{position:absolute;z-index:15;max-width:min(47vw,820px);background:linear-gradient(155deg,rgba(255,248,232,var(--a)),rgba(250,238,214,var(--a2)));border:1.5px solid rgba(201,151,63,.9);outline:1px solid rgba(255,248,232,.65);outline-offset:-7px;border-radius:1.8vh;padding:3vh 2.6vw 3.2vh;box-shadow:0 2vh 5vh rgba(36,26,16,.45);backdrop-filter:blur(3px);animation:rise .8s .15s ease both;text-shadow:0 1px 0 rgba(255,252,240,.9),0 0 1.2vh rgba(255,248,232,.85)}
+.grip{position:absolute;left:.7vh;top:.7vh;z-index:5;width:3.4vh;height:3.4vh;display:flex;align-items:center;justify-content:center;font-size:2.2vh;color:#a3762f;background:rgba(255,248,232,.75);border:1px solid rgba(201,151,63,.8);border-radius:50%;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-family:"Noto Sans TC",sans-serif}
+.grip:active{cursor:grabbing}
+body.clean .grip{display:none}
+.dragging{animation:none!important;transition:none!important;box-shadow:0 3vh 7vh rgba(36,26,16,.6)!important}
+body.hideText .card,body.hideText .plaque,body.hideText .bubble,body.hideText .bookmark{opacity:0!important;pointer-events:none!important}
+.card,.plaque,.bubble,.bookmark{transition:opacity .35s}
+#tools{position:absolute;right:1.6vw;bottom:11vh;z-index:45;display:flex;align-items:center;gap:.7vw;background:rgba(43,30,17,.72);color:#f7ecd7;border:1px solid rgba(201,151,63,.55);border-radius:999px;padding:.9vh 1.2vw;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:2vh;backdrop-filter:blur(4px)}
+#tools input[type=range]{width:9vw;accent-color:#e8b93e;cursor:pointer}
+#tools button{padding:.7vh 1.4vw;font-size:2vh}
+#voiceSel{font:inherit;font-size:1.9vh;max-width:24vw;padding:.6vh .8vw;border-radius:999px;border:1px solid rgba(201,151,63,.7);background:#f7ecd7;color:#5a3d1e;cursor:pointer}
+#toast{position:absolute;top:9vh;left:50%;transform:translateX(-50%);z-index:60;max-width:86vw;background:rgba(43,30,17,.92);color:#f7ecd7;border:1px solid rgba(201,151,63,.7);border-radius:1.6vh;padding:1.6vh 2.4vw;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;font-size:2.3vh;text-align:center;opacity:0;pointer-events:none;transition:opacity .35s}
+#toast.on{opacity:1}
+.mini,.bubble img{cursor:pointer;transition:width .3s,height .3s,opacity .3s}
+.mini.collapsed{width:3vh!important;height:3vh!important;opacity:.9}
+.bubble img.collapsed{width:4vh!important;height:4vh!important;opacity:.9}
+.card.lb{left:5vw;bottom:13vh}.card.rb{right:5vw;bottom:13vh}.card.lt{left:5vw;top:11vh}
+.card .t{font-size:3.7vh;font-weight:800;color:#5a3d1e;letter-spacing:.05em}
+.card .t::after{content:"";display:block;width:9vw;height:3px;margin-top:1.1vh;background:linear-gradient(90deg,#c9973f,transparent)}
+.card .x{font-size:3.55vh;line-height:1.85;margin-top:1.4vh;text-align:justify}
+.card .mini{position:absolute;right:-3.2vh;top:-3.2vh;width:9.5vh;height:9.5vh;object-fit:cover;border-radius:50%;border:.45vh solid #fff7e8;box-shadow:0 1vh 2.4vh rgba(36,26,16,.45)}
+.card.rb .mini{right:auto;left:-3.2vh}
+.plaque{position:absolute;z-index:15;left:50%;bottom:14vh;transform:translateX(-50%);text-align:center;background:linear-gradient(155deg,rgba(255,248,232,var(--a)),rgba(250,238,214,var(--a2)));border:2px solid rgba(201,151,63,.95);outline:1px solid rgba(255,248,232,.7);outline-offset:-8px;border-radius:2vh;padding:3.4vh 4.5vw;box-shadow:0 2.4vh 6vh rgba(36,26,16,.5);animation:riseC .8s .15s ease both;white-space:nowrap}
+.plaque,.bubble{text-shadow:0 1px 0 rgba(255,252,240,.9),0 0 1.2vh rgba(255,248,232,.85)}
+.kicker{font-size:2.7vh;color:#a33b2e;font-weight:700;letter-spacing:.42em}
+h1{font-size:8.6vh;margin:.12em 0;color:#4a3013;letter-spacing:.06em}
+h2{font-size:6.4vh;margin:.12em 0;color:#4a3013;letter-spacing:.05em}
+.sub{font-size:3.1vh;color:#7a5a33;margin:.4em 0}
+.chapter .plaque{bottom:auto;top:13vh}
+.chapter .bubble{position:absolute;z-index:15;left:50%;bottom:13.5vh;transform:translateX(-50%);display:flex;align-items:center;gap:2vw;max-width:82vw;background:linear-gradient(155deg,rgba(255,248,232,var(--a)),rgba(250,238,214,var(--a2)));border:1.5px solid rgba(201,151,63,.9);border-radius:2.4vh;padding:2.4vh 3vw;box-shadow:0 2vh 5vh rgba(36,26,16,.45);animation:riseC .8s .25s ease both}
+.chapter .bubble img{width:19vh;height:19vh;object-fit:cover;border-radius:50%;border:.6vh solid #fff7e8;box-shadow:0 1.2vh 3vh rgba(36,26,16,.4);flex:none}
+.chapter .bubble .say{font-size:3.7vh;line-height:1.75}
+.end .plaque{bottom:12vh}
+.end .plaque img{width:17vh;height:17vh;object-fit:cover;border-radius:50%;border:.6vh solid #fff7e8;margin-bottom:1vh}
+#bar{position:absolute;left:0;right:0;bottom:0;height:9.5vh;z-index:40;display:flex;align-items:center;gap:1.2vw;padding:0 2vw;background:rgba(43,30,17,.88);color:#f7ecd7;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;backdrop-filter:blur(4px)}
+button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:1.4vh 2.2vw;background:#f7ecd7;color:#5a3d1e;cursor:pointer;font-size:2.5vh}
+button:active{transform:scale(.96)}
+#star{background:#c9973f;color:#fff}
+#star.lit{background:#e8b93e;color:#5a3d1e;box-shadow:0 0 2.4vh #e8b93e}
+#prog{flex:1;text-align:center;font-size:2.5vh}
+#pbar{position:absolute;top:0;left:0;height:.8vh;background:#e8b93e;z-index:50;transition:width .4s}
+@media (max-aspect-ratio:1/1){.logoImg{height:30vh;top:8vh;max-width:84vw}.card.bc{width:92vw;max-width:92vw;bottom:11.5vh;padding:2.4vh 5vw}.card.bc .t{font-size:3.2vh}.card.bc .x{font-size:2.55vh;line-height:1.75}.card{max-width:86vw}.card .x{font-size:3vh}.card.lb,.card.rb{bottom:12vh}h1{font-size:6vh}.plaque{white-space:normal;width:88vw}button{font-size:2.1vh;padding:1.2vh 3vw}.chapter .bubble{flex-direction:column;text-align:center}}
+</style></head><body>
+<div id="stage"><div id="pbar"></div><div class="plane">✈️</div><div id="pages"></div><div id="toast"></div>
+<div id="tools"><span>語音</span><select id="voiceSel" title="選擇朗讀語音（優先臺灣男聲）"></select><span>透明</span><input id="alpha" type="range" min="30" max="95" value="75" title="文字框透明度"><button id="hideBtn">👁 隱藏文字</button></div>
+<div id="bar">
+<button id="prev">◀ 上一頁</button>
+<button id="speak">🔊 語音朗讀</button>
+<button id="star">☆ 換你唸</button>
+<div id="prog"></div>
+<button id="fs">⛶ 全螢幕</button>
+<button id="next">下一頁 ▶</button>
+</div></div>
+<script>
+const PAGES=[{"type": "cover", "img": "interactive-storybook-images/img-001.webp"}, {"type": "chapter", "kicker": "第一章", "title": "歲月啟航・溪海初章", "line": "小朋友，我們先把時光倒轉，回到七十年前，看看溪海小時候的模樣。", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-003.webp"}, {"type": "scene", "n": 1, "title": "從天空開始", "text": "在桃園大園，有一所陪伴孩子長大的學校。飛機從天空飛過，溪海的故事，也從這裡開始。", "pos": "lb", "chapter": "歲月啟航・溪海初章", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-003.webp"}, {"type": "scene", "n": 2, "title": "鳳凰木下的歲月", "text": "很久很久以前，校舍是平房，操場是泥土地。鳳凰木開花的時候，紅紅的花瓣像小小的雨，落在孩子們的肩膀上。", "pos": "rb", "chapter": "歲月啟航・溪海初章", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-004.webp"}, {"type": "scene", "n": 3, "title": "上學的路", "text": "從前的孩子背著簡單的書包，走過田邊的小路來上學。路不長，可是每一步，都走向一個新的夢想。", "pos": "lt", "chapter": "歲月啟航・溪海初章", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-005.webp"}, {"type": "scene", "n": 4, "title": "晨光中的升旗", "text": "早上，太陽剛剛醒來，孩子們整齊地站好，看著旗子慢慢升起。那一天的風，好像也在跟大家說早安。", "pos": "rb", "chapter": "歲月啟航・溪海初章", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-006.webp"}, {"type": "scene", "n": 5, "title": "童年的遊戲", "text": "下課了！跳橡皮筋、搓竹蜻蜓。雙手輕輕一搓，竹蜻蜓就轉啊轉，飛上天空，像一架小小的飛機。", "pos": "lb", "chapter": "歲月啟航・溪海初章", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-007.webp"}, {"type": "scene", "n": 6, "title": "操場上的奔跑", "text": "運動會到了，紅隊和藍隊在泥土操場上奮力奔跑。跑得快不快不重要，重要的是大家一起加油的聲音。", "pos": "rb", "chapter": "歲月啟航・溪海初章", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-008.webp"}, {"type": "scene", "n": 7, "title": "蒸籠裡的溫暖", "text": "中午，大蒸籠一打開，白白的蒸氣跑出來，番薯飯香香的。詹照南老師民國51年第一次來溪海任教，58年又回來，陪了孩子好多年。", "pos": "lt", "chapter": "歲月啟航・溪海初章", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-009.webp"}, {"type": "scene", "n": 8, "title": "一顆種子的開始", "text": "一顆小小的種子，睡在泥土裡。它不吵也不鬧，只是靜靜地等春天。溪海的故事，也像這樣慢慢長大。", "pos": "rb", "chapter": "歲月啟航・溪海初章", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-010.webp"}, {"type": "chapter", "kicker": "第二章", "title": "燈火與愛・一所學校的溫度", "line": "學校不只有教室和操場，還有老師們亮著的燈，和一直陪著我們的人。", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-011.webp"}, {"type": "scene", "n": 9, "title": "一棒接一棒的守護", "text": "一所學校的成長，來自一代又一代師長的接力。有人播種，有人耕耘，也有人繼續守護。", "pos": "lb", "chapter": "燈火與愛・一所學校的溫度", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-011.webp"}, {"type": "scene", "n": 10, "title": "深夜不熄的燈火", "text": "多少個夜晚，當校園安靜下來，辦公室裡仍有一盞燈亮著。老師在編校刊，也在為孩子們準備明天。", "pos": "rb", "chapter": "燈火與愛・一所學校的溫度", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-012.webp"}, {"type": "scene", "n": 11, "title": "放學後的陪伴", "text": "放學的鐘聲響起，不代表陪伴就此結束。老師彎下身，慢慢地說，孩子忽然懂了，眼睛亮了起來。", "pos": "lt", "chapter": "燈火與愛・一所學校的溫度", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-013.webp"}, {"type": "scene", "n": 12, "title": "一起工作的日子", "text": "一起備課，一起忙碌，也一起分享生活。因為有彼此，教育的路走得更有力量。", "pos": "rb", "chapter": "燈火與愛・一所學校的溫度", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-014.webp"}, {"type": "scene", "n": 13, "title": "歲月裡的美好時刻", "text": "這是曾經在溪海教書的老師們回來合影。照片會變舊，可是想念不會。", "pos": "lb", "chapter": "燈火與愛・一所學校的溫度", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-015.webp"}, {"type": "scene", "n": 14, "title": "離開校園，走向世界", "text": "從溪海出發，他們走向不同的人生。無論走得多遠，這裡始終是記憶裡溫暖的起點。", "pos": "rb", "chapter": "燈火與愛・一所學校的溫度", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-016.webp"}, {"type": "scene", "n": 15, "title": "帶著下一代回家", "text": "如今，他們牽著自己的孩子，再一次走進溪海。曾經在這裡長大的夢想，也在下一代心中悄悄延續。", "pos": "lt", "chapter": "燈火與愛・一所學校的溫度", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-017.webp"}, {"type": "scene", "n": 16, "title": "更多希望", "text": "學校慢慢長大。民國115學年度，溪海有16個班，包括2班幼兒園。每一間教室，都裝著一個家庭的希望。", "pos": "rb", "chapter": "燈火與愛・一所學校的溫度", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-018.webp"}, {"type": "chapter", "kicker": "第三章", "title": "食農與綠意・永續生態綠旗", "line": "這一章，我們要走出教室，去摸摸泥土，聞聞花香，聽聽土地說話。", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-018.webp"}, {"type": "scene", "n": 17, "title": "飛機掠過，綠意甦醒", "text": "飛機飛過去了，鏡頭回到校園。原來教育不只在教室裡，還在泥土裡、在花園裡、在風裡。", "pos": "lb", "chapter": "食農與綠意・永續生態綠旗", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-018.webp"}, {"type": "scene", "n": 18, "title": "環保成為習慣", "text": "回收、澆水、照顧植物。環保不是口號，是每天順手做的一件小事。", "pos": "rb", "chapter": "食農與綠意・永續生態綠旗", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-019.webp"}, {"type": "scene", "n": 19, "title": "珍惜每一滴水", "text": "雨水被收集起來，一滴也不浪費。水很安靜，卻養活了整片綠意。", "pos": "lt", "chapter": "食農與綠意・永續生態綠旗", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-020.webp"}, {"type": "scene", "n": 20, "title": "從一株花開始", "text": "香水百合和海芋開花了。認識家鄉的花，就是認識自己的家。", "pos": "rb", "chapter": "食農與綠意・永續生態綠旗", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-021.webp"}, {"type": "scene", "n": 21, "title": "親手栽種", "text": "小黃瓜是孩子們親手種的。播種、澆水、等待，收成的那一天，每一口都是自己的努力。", "pos": "lb", "chapter": "食農與綠意・永續生態綠旗", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-022.webp"}, {"type": "scene", "n": 22, "title": "珍愛食物，從產地到餐桌", "text": "甘王草莓、香米和在地的菜，從田裡來到餐桌。吃飯之前，先謝謝土地，也謝謝種田的人。", "pos": "rb", "chapter": "食農與綠意・永續生態綠旗", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-023.webp"}, {"type": "scene", "n": 23, "title": "走進田野", "text": "插秧的時候，腳踩進泥巴裡，涼涼的。一碗飯的背後，是好多人的辛勞。", "pos": "lt", "chapter": "食農與綠意・永續生態綠旗", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-024.webp"}, {"type": "scene", "n": 24, "title": "綠旗榮耀", "text": "民國112年，溪海得到臺美生態學校綠旗認證。珍愛食物吃在地，健康生活要堅持，一起減廢愛地球！", "pos": "rb", "chapter": "食農與綠意・永續生態綠旗", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-025.webp"}, {"type": "chapter", "kicker": "第四章", "title": "閱讀與展翼・讓世界看見溪海", "line": "書本會打開窗，英語會打開門。準備好，我們要飛向更遠的地方了。", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-026.webp"}, {"type": "scene", "n": 25, "title": "閱讀，打開世界的第一扇窗", "text": "玉山圖書館裡，書一本一本站好，等孩子來翻。翻開一頁，就打開一個世界。", "pos": "lb", "chapter": "閱讀與展翼・讓世界看見溪海", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-026.webp"}, {"type": "scene", "n": 26, "title": "努力被看見", "text": "民國101年5月23日，溪海得到教育部閱讀磐石獎。這張獎狀，是大家一起讀書讀出來的。", "pos": "rb", "chapter": "閱讀與展翼・讓世界看見溪海", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-027.webp", "fit": true}, {"type": "scene", "n": 27, "title": "開口說英語", "text": "跟著外師一起說英語，不怕說錯，勇敢開口。每一句英文，都是一次小小的飛行。", "pos": "lt", "chapter": "閱讀與展翼・讓世界看見溪海", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-028.webp"}, {"type": "scene", "n": 28, "title": "向世界分享家鄉", "text": "孩子用英語介紹溪海的花、稻米和綠旗。立足溪海，認識世界。", "pos": "rb", "chapter": "閱讀與展翼・讓世界看見溪海", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-029.webp"}, {"type": "scene", "n": 29, "title": "探索科技", "text": "科學、科技和藝術都在教室裡相遇。好奇心，是孩子最厲害的翅膀。", "pos": "lb", "chapter": "閱讀與展翼・讓世界看見溪海", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-030.webp"}, {"type": "scene", "n": 30, "title": "健康生活", "text": "好好吃飯，好好睡覺，天天運動。身體有力量，夢想才飛得遠。", "pos": "rb", "chapter": "閱讀與展翼・讓世界看見溪海", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-031.webp"}, {"type": "scene", "n": 31, "title": "小小行動家", "text": "改變不用等長大。澆一盆花，撿一片垃圾，世界就好一點點。", "pos": "lt", "chapter": "閱讀與展翼・讓世界看見溪海", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-032.webp"}, {"type": "scene", "n": 32, "title": "與飛機賽跑的孩子", "text": "看！飛機飛過去了，孩子們在操場上追著跑。飛機飛向遠方，孩子奔向未來。", "pos": "rb", "chapter": "閱讀與展翼・讓世界看見溪海", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-001.webp"}, {"type": "chapter", "kicker": "第五章", "title": "七十同行・展翼飛向未來", "line": "最後一章，是回家，也是出發。謝謝你們陪溪海一起長大。", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-033.webp"}, {"type": "scene", "n": 33, "title": "七十印記", "text": "金色的70，裝著老照片和新笑容。七十年，是一份歲月送給溪海的禮物。", "pos": "lb", "chapter": "七十同行・展翼飛向未來", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-033.webp"}, {"type": "scene", "n": 34, "title": "校友回家", "text": "爸爸牽著孩子站在校門口，指著裡面說：你看，這就是我小時候的學校。", "pos": "rb", "chapter": "七十同行・展翼飛向未來", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-034.webp"}, {"type": "scene", "n": 35, "title": "師恩難忘", "text": "老師把舊照片交給孩子，也把愛一起交過去。謝謝每一位陪我們長大的老師。", "pos": "lt", "chapter": "七十同行・展翼飛向未來", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-011.webp"}, {"type": "scene", "n": 36, "title": "薪火相傳", "text": "曾經在這裡長大的孩子，如今牽著自己的孩子，再一次走進溪海。七十年的教育，是希望的接力。", "pos": "rb", "chapter": "七十同行・展翼飛向未來", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-035.webp"}, {"type": "scene", "n": 37, "title": "七十同行", "text": "學生、老師、家長和校友，大家都在同一片操場上。每一個人，都是故事的一部分。", "pos": "lb", "chapter": "七十同行・展翼飛向未來", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-036.webp", "fit": true}, {"type": "scene", "n": 38, "title": "一棵樹的約定", "text": "還記得那顆小種子嗎？它長成了大樹。而新的種子，正握在孩子們的手中。", "pos": "rb", "chapter": "七十同行・展翼飛向未來", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-010.webp"}, {"type": "scene", "n": 39, "title": "展翼未來", "text": "飛機飛向遠方，孩子奔向未來。七十年，溪海一直在這裡；下一個七十年，夢想繼續起飛。", "pos": "lt", "chapter": "七十同行・展翼飛向未來", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-001.webp"}, {"type": "scene", "n": 40, "title": "溪海七十，感謝有你", "text": "溪海七十，感謝有你。讓我們繼續同行，陪伴每一個孩子，勇敢展翼，飛向更寬廣的未來。", "pos": "bc", "chapter": "七十同行・展翼飛向未來", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-037.webp", "logo": true}, {"type": "end", "avatar": "interactive-storybook-images/img-002.webp", "img": "interactive-storybook-images/img-001.webp"}];
+const _q=new URLSearchParams(location.search);
+let i=Math.min(PAGES.length-1,Math.max(0,(parseInt(_q.get('p'))||1)-1));const stars=new Set();
+if(_q.get('clean')){document.body.classList.add('clean');document.getElementById('bar').style.display='none';document.getElementById('tools').style.display='none';document.getElementById('pbar').style.display='none';document.querySelector('.plane').style.display='none';}
+/* ---- 語音導讀：臺灣男聲優先 + 發音修正（只改朗讀稿，不改顯示文字）---- */
+const voiceSel=document.getElementById('voiceSel');
+const speakBtn=document.getElementById('speak');
+let voices=[],chosenVoice=null,speaking=false,speakToken=0;
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');
+ clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),4600);}
+function voiceScore(v){
+ const name=v.name||'',lang=(v.lang||'').replace('_','-');let s=0;
+ if(/^zh-TW/i.test(lang))s+=100;
+ else if(/^zh-Hant/i.test(lang))s+=85;
+ else if(/^zh-HK/i.test(lang))s+=20;
+ else if(/^zh-CN/i.test(lang))s+=10;
+ else if(/^zh/i.test(lang))s+=40;
+ else return -1;
+ if(/Taiwan|臺灣|台灣|國語（臺灣）/.test(name))s+=25;
+ if(/YunJhe|Yun-Jhe|Yunyang|Zhiwei|Kangkang|Male|男聲|男/i.test(name))s+=60;
+ else if(/(^|[^a-z])Han([^a-z]|$)/i.test(name)&&!/HanHan/i.test(name))s+=60;
+ if(/Hsiao|Yating|Ya-Ting|Mei-Jia|MeiJia|Ting-Ting|TingTing|HanHan|Female|女聲|女/i.test(name))s-=35;
+ if(/Microsoft|Google|Natural|Neural|Online/i.test(name))s+=5;
+ return s;}
+function populateVoices(){
+ if(!('speechSynthesis' in window)){voiceSel.innerHTML='<option>⚠ 不支援語音</option>';voiceSel.disabled=true;return;}
+ const all=speechSynthesis.getVoices()||[];
+ voices=all.filter(v=>voiceScore(v)>=0).sort((a,b)=>voiceScore(b)-voiceScore(a));
+ voiceSel.innerHTML='';
+ if(!voices.length){const o=document.createElement('option');o.textContent='⚠ 無中文語音';voiceSel.appendChild(o);
+  voiceSel.disabled=true;chosenVoice=null;return;}
+ voiceSel.disabled=false;
+ voices.forEach(v=>{const o=document.createElement('option');
+  o.value=v.voiceURI||v.name;
+  o.textContent='🗣 '+v.name.replace(/^Microsoft |^Google /,'')+'（'+v.lang+'）';
+  voiceSel.appendChild(o);});
+ let saved=null;try{saved=localStorage.getItem('storybookVoice');}catch(e){}
+ const pick=voices.find(v=>(v.voiceURI||v.name)===saved)||voices[0];
+ chosenVoice=pick;voiceSel.value=pick.voiceURI||pick.name;}
+if('speechSynthesis' in window){populateVoices();speechSynthesis.onvoiceschanged=populateVoices;}
+else populateVoices();
+voiceSel.addEventListener('change',()=>{
+ chosenVoice=voices.find(v=>(v.voiceURI||v.name)===voiceSel.value)||null;
+ try{localStorage.setItem('storybookVoice',voiceSel.value);}catch(e){}
+ voiceSel.blur();
+ speakParts(pronounce('溪海國小七十週年，與飛機賽跑的孩子。'));});
+/* 數字轉國字讀法：115→一百一十五、101→一百零一、70→七十、16→十六 */
+function numZh(n){if(n===0)return '零';const D='零一二三四五六七八九',U=['','十','百','千'];
+ let s='',zero=false;const str=String(n);
+ for(let i=0;i<str.length;i++){const d=+str[i],pos=str.length-1-i;
+  if(d===0){zero=true;continue;}
+  if(zero){s+='零';zero=false;}
+  if(!(d===1&&pos===1&&i===0))s+=D[d];
+  s+=U[pos];}
+ return s;}
+/* 發音修正表：專有名詞斷詞、破音字同音校正、標點停頓 */
+const PRONOUNCE=[
+ [/HHES/gi,'H、H、E、S'],
+ [/臺美生態學校綠旗認證/g,'台美生態學校，綠旗認證'],
+ [/臺美/g,'台美'],
+ [/溪海國小/g,'溪海 國小'],
+ [/閱讀磐石獎/g,'閱讀 磐石獎'],
+ [/玉山圖書館/g,'玉山 圖書館'],
+ [/甘王草莓/g,'甘王 草莓'],
+ [/香水百合/g,'香水 百合'],
+ [/詹照南/g,'詹照南'],
+ [/鳳凰木/g,'鳳凰木'],
+ [/綠旗/g,'綠旗'],
+ [/長大/g,'漲大'],
+ [/校長/g,'校漲'],
+ [/同行/g,'同航'],
+ [/[・｜|：:]/g,'，'],
+ [/[「」『』]/g,'']
+];
+function pronounce(t){
+ t=t.replace(/2(?=[班個位])/g,'兩');
+ PRONOUNCE.forEach(([re,to])=>{t=t.replace(re,to);});
+ t=t.replace(/\d+/g,m=>numZh(parseInt(m,10)));
+ return t;}
+function stopSpeak(){speakToken++;speaking=false;
+ if('speechSynthesis' in window)speechSynthesis.cancel();
+ speakBtn.textContent='🔊 語音朗讀';}
+function speakParts(t){
+ if(!('speechSynthesis' in window)){toast('這台裝置不支援語音朗讀，請口頭帶讀。');return;}
+ stopSpeak();
+ if(!chosenVoice)toast('找不到中文語音，將用系統預設聲音；建議在裝置安裝臺灣中文語音（zh-TW）。');
+ const parts=(t.match(/[^。！？；]+[。！？；]?/g)||[t]).map(s=>s.trim()).filter(Boolean);
+ const token=++speakToken;speaking=true;speakBtn.textContent='⏹ 停止朗讀';
+ parts.forEach((part,idx)=>{
+  const u=new SpeechSynthesisUtterance(part);
+  u.lang='zh-TW';u.rate=.9;u.pitch=1;
+  if(chosenVoice)u.voice=chosenVoice;
+  if(idx===parts.length-1)u.onend=u.onerror=()=>{
+   if(token===speakToken){speaking=false;speakBtn.textContent='🔊 語音朗讀';}};
+  speechSynthesis.speak(u);});}
+const wrap=document.getElementById('pages');
+PAGES.forEach((p,idx)=>{
+ const d=document.createElement('section');d.className='page '+p.type+(p.logo?' logoPage':'');
+ let h;
+ if(p.logo)h='<img class="logoImg" src="'+p.img+'"><div class="trail"></div>';
+ else if(p.fit)h='<img class="bgblur" src="'+p.img+'"><img class="bg bgfit" src="'+p.img+'"><div class="trail"></div>';
+ else h='<img class="bg" src="'+p.img+'"><div class="shade"></div><div class="trail"></div>';
+ if(p.type==='cover')h+='<div class="plaque drag"><div class="grip" title="拖曳移動，雙擊還原">⠿</div><div class="kicker">溪海國小七十週年</div><h1>與飛機賽跑的孩子</h1><p class="sub">溪海七十・展翼未來｜校長說故事</p><p class="sub">點「下一頁」，我們一起出發！</p></div>';
+ if(p.type==='chapter')h+='<div class="bookmark">'+p.kicker+'</div><div class="plaque drag"><div class="grip" title="拖曳移動，雙擊還原">⠿</div><div class="kicker">'+p.kicker+'</div><h2>'+p.title+'</h2></div><div class="bubble drag"><div class="grip" title="拖曳移動，雙擊還原">⠿</div><img src="'+p.avatar+'"><div class="say">校長說：「'+p.line+'」</div></div>';
+ if(p.type==='scene')h+='<div class="bookmark">第'+p.n+'鏡</div><div class="card drag '+p.pos+'"><div class="grip" title="拖曳移動，雙擊還原">⠿</div><img class="mini" src="'+p.avatar+'"><div class="t">'+p.title+'</div><div class="x">'+p.text+'</div></div>';
+ if(p.type==='end')h+='<div class="plaque drag"><div class="grip" title="拖曳移動，雙擊還原">⠿</div><img src="'+p.avatar+'"><h2>故事說完了</h2><p class="sub">飛機飛向遠方，孩子奔向未來。<br>謝謝小朋友陪溪海一起長大！</p><p class="sub" id="score"></p></div>';
+ d.innerHTML=h;wrap.appendChild(d);
+});
+const els=[...wrap.children];
+function sceneLabel(){const p=PAGES[i];if(p.type==='scene')return '第 '+p.n+' / 40 鏡';if(p.type==='cover')return '封面';if(p.type==='end')return '結尾';return p.kicker;}
+function show(){els.forEach((e,k)=>e.classList.toggle('on',k===i));
+ document.getElementById('prog').textContent=sceneLabel()+'　★ '+stars.size+' / 40';
+ document.getElementById('pbar').style.width=((i+1)/PAGES.length*100)+'%';
+ const p=PAGES[i],st=document.getElementById('star');
+ st.style.visibility=p.type==='scene'?'visible':'hidden';
+ const lit=p.type==='scene'&&stars.has(p.n);
+ st.textContent=lit?'★ 唸得真好！':'☆ 換你唸';st.classList.toggle('lit',lit);
+ const sc=document.getElementById('score');if(sc)sc.textContent='我們一起收集了 '+stars.size+' 顆星星！';
+ stopSpeak();}
+function go(d){i=Math.min(PAGES.length-1,Math.max(0,i+d));show();}
+document.getElementById('next').onclick=()=>go(1);
+document.getElementById('prev').onclick=()=>go(-1);
+function toggleStar(){const p=PAGES[i];if(p.type!=='scene')return;stars.has(p.n)?stars.delete(p.n):stars.add(p.n);show();}
+document.getElementById('star').onclick=toggleStar;
+document.getElementById('fs').onclick=()=>{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();};
+speakBtn.onclick=()=>{
+ if(speaking){stopSpeak();speakBtn.blur();return;}
+ const p=PAGES[i];let t='';
+ if(p.type==='scene')t=p.title+'。'+p.text;
+ else if(p.type==='chapter')t=p.kicker+'，'+p.title+'。'+p.line;
+ else if(p.type==='cover')t='與飛機賽跑的孩子。溪海七十，展翼未來。';
+ else t='故事說完了。飛機飛向遠方，孩子奔向未來。';
+ speakParts(pronounce(t));speakBtn.blur();};
+document.querySelectorAll('#bar button').forEach(b=>b.addEventListener('click',()=>b.blur()));
+addEventListener('keydown',e=>{if(e.repeat)return;if(/SELECT|INPUT|TEXTAREA/.test(e.target.tagName))return;if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(1);}if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(-1);}});
+addEventListener('keyup',e=>{if(e.key===' ')e.preventDefault();});
+let tx=null;addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)go(dx<0?1:-1);tx=null;},{passive:true});
+/* ---- 文字框拖曳 / 透明度 / 隱藏 / 頭像收合 ---- */
+const posMap={};
+document.querySelectorAll('.page').forEach((pg,pi)=>{
+ pg.querySelectorAll('.drag').forEach((el,di)=>{
+  const key=pi+'-'+di;el.dataset.key=key;
+  const grip=el.querySelector('.grip');
+  grip.addEventListener('pointerdown',e=>{
+   e.preventDefault();e.stopPropagation();
+   const r=el.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;
+   el.classList.add('dragging');
+   el.style.animation='none';el.style.transform='none';
+   el.style.left=r.left+'px';el.style.top=r.top+'px';el.style.right='auto';el.style.bottom='auto';
+   grip.setPointerCapture(e.pointerId);
+   const mv=ev=>{
+    const w=el.offsetWidth,h=el.offsetHeight;
+    let nx=r.left+(ev.clientX-sx),ny=r.top+(ev.clientY-sy);
+    nx=Math.max(-w*.6,Math.min(innerWidth-w*.4,nx));
+    ny=Math.max(0,Math.min(innerHeight-h*.35,ny));
+    el.style.left=nx+'px';el.style.top=ny+'px';};
+   const up=()=>{grip.removeEventListener('pointermove',mv);grip.removeEventListener('pointerup',up);
+    el.classList.remove('dragging');posMap[key]={l:el.style.left,t:el.style.top};};
+   grip.addEventListener('pointermove',mv);grip.addEventListener('pointerup',up);
+  });
+  grip.addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+  el.addEventListener('dblclick',e=>{e.stopPropagation();delete posMap[key];
+   el.style.left=el.style.top=el.style.right=el.style.bottom=el.style.transform=el.style.animation='';});
+ });
+ pg.querySelectorAll('.mini,.bubble img').forEach(im=>{
+  im.title='點我收合／展開說書人';
+  im.addEventListener('click',e=>{e.stopPropagation();im.classList.toggle('collapsed');});
+ });
+});
+const alpha=document.getElementById('alpha');
+alpha.addEventListener('input',()=>{
+ const a=alpha.value/100;
+ document.documentElement.style.setProperty('--a',a);
+ document.documentElement.style.setProperty('--a2',Math.max(.2,a-.07));
+});
+const hideBtn=document.getElementById('hideBtn');
+function setHide(h){document.body.classList.toggle('hideText',h);
+ hideBtn.textContent=h?'👁 顯示文字':'👁 隱藏文字';hideBtn.blur();}
+hideBtn.onclick=e=>{e.stopPropagation();setHide(!document.body.classList.contains('hideText'));};
+document.getElementById('tools').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});
+document.getElementById('stage').addEventListener('click',()=>{
+ if(document.body.classList.contains('hideText'))setHide(false);});
+show();
+</script></body></html>

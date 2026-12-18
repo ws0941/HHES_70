@@ -1,0 +1,3840 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="溪海國小七十週年數位校史館：校史時間軸、詹照南校長口述專刊、甲子文存與歷任校長典藏。">
+  <meta name="theme-color" content="#060f1d">
+  <meta name="artifact-type" content="dashboard">
+  <meta name="design-style" content="aviation-sustainability">
+  <title>溪海國小七十週年數位校史館｜展翼未來・口述專刊・甲子文存</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Noto+Sans+TC:wght@400;500;700&family=Plus+Jakarta+Sans:wght@500;600&display=swap" rel="stylesheet">
+
+  <!-- Chart.js 已改為懶載入：只在圖表進入可視範圍 / 切到相關分頁時才動態載入，首屏不再被 200KB+ 的圖表庫阻塞 -->
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aviation Flight Path & Smart Sustainability Palette */
+      --background: #060f1d;
+      --surface-container-low: rgba(13, 27, 46, 0.80);
+      --surface-container: rgba(20, 41, 68, 0.86);
+      --surface-container-high: rgba(29, 57, 92, 0.92);
+
+      /* Starlight & Aerospace Silver Ink */
+      --on-surface: #e6f1ff;
+      --on-surface-variant: #94adc9;
+
+      /* Telemetry Rules */
+      --outline: rgba(56, 189, 248, 0.48);
+      --outline-variant: rgba(148, 173, 201, 0.20);
+
+      /* Accents: Flight-Path Sky Cyan, Eco-Flag Mint Emerald, Runway Beacon Amber */
+      --primary: #38bdf8;
+      --on-primary: #04101f;
+      --secondary: #10b981;
+      --on-secondary: #031710;
+      --secondary-wash: rgba(16, 185, 129, 0.14);
+      --tertiary: #f59e0b;
+      --tertiary-wash: rgba(245, 158, 11, 0.14);
+      --error: #f87171;
+
+      /* Data series (Chart.js) */
+      --data-1: #10b981;
+      --data-2: #f59e0b;
+      --data-3: #38bdf8;
+      --data-4: #818cf8;
+      --data-4-wash: rgba(129, 140, 248, 0.16);
+      
+
+      /* Fonts (Futuristic Geometric Sans & Monospace Telemetry) */
+      --font-headline: 'Plus Jakarta Sans', 'Noto Sans TC', sans-serif;
+      --font-body: 'Noto Sans TC', 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', 'Noto Sans TC', monospace;
+
+      /* Shape (Aerospace Glassmorphism) */
+      --rounded: 0.625rem;
+      --rounded-lg: 0.875rem;
+
+      /* Style effects */
+      --rule-sumi-left: 3px solid var(--primary);
+      --rule-moss-left: 3px solid var(--secondary);
+      --rule-cinnabar-left: 3px solid var(--tertiary);
+      --rule-sumi: 1px solid var(--outline);
+      --rule-linen: 1px solid var(--outline-variant);
+      --label-tracking: 0.1em;
+      --glass-blur: blur(12px);
+      --glass-shadow: 0 8px 28px rgba(2, 8, 20, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+
+      /* 2. Shared semantic & focus tokens */
+      --focus: #38bdf8;
+
+      /* Type scale (Dashboard / Explorer ratio) */
+      --display-size: clamp(1.85rem, 1.35rem + 1.8vw, 2.75rem);
+      --headline-size: clamp(1.3rem, 1.1rem + 0.7vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 0.98rem + 0.35vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.025rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.09), transparent 36%),
+        radial-gradient(circle at 88% 18%, rgba(16, 185, 129, 0.08), transparent 40%),
+        linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    header { position: static !important; }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-xl);
+      padding: var(--space-lg) var(--space-lg) var(--space-2xl);
+      max-width: 1220px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Masthead */
+    .museum-header {
+      border-bottom: var(--rule-sumi);
+      padding-bottom: var(--space-lg);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .kicker {
+      font-family: var(--font-label);
+      font-weight: 500;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      letter-spacing: var(--label-tracking);
+      margin: 0 0 var(--space-xs);
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .display-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .subhead-moss {
+      font-family: var(--font-headline);
+      font-weight: 500;
+      font-size: var(--subhead-size);
+      line-height: 1.45;
+      color: var(--secondary);
+      margin: var(--space-sm) 0 0;
+      max-width: 62ch;
+    }
+
+    .header-lede {
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+      max-width: 65ch;
+    }
+
+    /* Kiln vertical cinnabar seal stamp (merged: was defined twice, second copy removed below) */
+    .seal-stamp {
+      border: 1px solid var(--tertiary);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      padding: var(--space-sm) var(--space-xs);
+      writing-mode: vertical-rl;
+      background: rgba(245, 158, 11, 0.10);
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.22), inset 0 0 8px rgba(245, 158, 11, 0.10);
+      border-radius: var(--rounded);
+      user-select: none;
+      line-height: 1.4;
+    }
+
+    /* Portal Tab Switcher */
+    .portal-nav-wrap {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .portal-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+    }
+
+    .portal-tab-btn {
+      appearance: none;
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-bottom: 2px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      text-align: left;
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: var(--space-xs);
+      transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out);
+    }
+
+    .portal-tab-btn:hover {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      box-shadow: 0 10px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .portal-tab-btn[aria-selected="true"] {
+      background: var(--surface-container);
+      border-color: var(--primary);
+      border-bottom: 3px solid var(--tertiary);
+      box-shadow: 0 0 22px rgba(56, 189, 248, 0.18);
+    }
+
+    .portal-tab-index {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+      font-weight: 500;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .portal-tab-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+      line-height: 1.3;
+    }
+
+    .portal-tab-desc {
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      line-height: 1.4;
+    }
+
+    /* Tab Panels */
+    .tab-panel {
+      display: none;
+      gap: var(--space-2xl);
+      animation: fadePanel var(--dur-long) var(--ease-out);
+    }
+    .tab-panel.is-active {
+      display: grid;
+    }
+
+    @keyframes fadePanel {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Jump Strip inside Tabs */
+    .subnav-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+    }
+
+    .subnav-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-sm);
+      min-height: 36px;
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .subnav-btn:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border-color: var(--outline-variant);
+    }
+
+    /* Section Anatomy */
+    .museum-section {
+      display: grid;
+      gap: var(--space-lg);
+      padding-top: var(--space-lg);
+      border-top: var(--rule-linen);
+    }
+    .museum-section:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+
+    .section-head {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      line-height: 1.25;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .section-lede {
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      margin: 0;
+    }
+
+    /* Washi Cards (Kiln signature) */
+    .washi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .washi-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+      align-content: start;
+    }
+
+    .washi-card.is-moss {
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-card.is-cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .washi-card.is-highlight {
+      background: var(--secondary-wash);
+      border-left: var(--rule-moss-left);
+    }
+
+    .washi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--secondary);
+      letter-spacing: 0.04em;
+    }
+
+    .washi-value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.85rem);
+      color: var(--on-surface);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.2;
+    }
+
+    .washi-note {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Asymmetric 2-column split */
+    .split-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .split-layout.is-reverse {
+      grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    }
+
+    /* Tags & Badges */
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      color: var(--secondary);
+      line-height: 1.2;
+    }
+
+    .tag.is-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+      background: var(--tertiary-wash);
+    }
+
+    .tag.is-moss {
+      border-color: var(--secondary);
+      color: var(--secondary);
+      background: var(--secondary-wash);
+    }
+
+    /* Buttons & Controls */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.875rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .btn.is-primary {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn.is-primary:hover {
+      background: var(--secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn.is-moss {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+    }
+
+    .btn.is-cinnabar {
+      background: var(--tertiary);
+      color: var(--on-primary);
+      border-color: var(--tertiary);
+    }
+
+    .btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn[aria-pressed="true"] {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      font-size: 0.8125rem;
+    }
+
+    /* Form Controls */
+    .field-group {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .field-label {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--on-surface);
+      display: block;
+    }
+
+    .input-control, .select-control, .textarea-control {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--background);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-control {
+      padding-right: var(--space-xl);
+    }
+
+    .textarea-control {
+      min-height: 108px;
+      resize: vertical;
+      line-height: 1.6;
+    }
+
+    .input-control:focus, .select-control:focus, .textarea-control:focus {
+      outline: 2px solid var(--focus);
+      outline-offset: 1px;
+    }
+
+    .filter-toolbar {
+      display: grid;
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background: var(--surface-container-low);
+      border: var(--rule-linen);
+      border-radius: var(--rounded);
+    }
+
+    .filter-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      align-items: end;
+    }
+
+    /* Tables */
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+    }
+
+    table.archival-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.92rem;
+    }
+
+    table.archival-table thead th {
+      font-family: var(--font-label);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--secondary);
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-sumi);
+      background: var(--surface-container-low);
+      white-space: nowrap;
+    }
+
+    table.archival-table tbody td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--rule-linen);
+      vertical-align: top;
+      color: var(--on-surface);
+    }
+
+    table.archival-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.archival-table tbody tr.is-featured-row td {
+      background: var(--tertiary-wash);
+    }
+
+    /* Phenology 12-Month Strip */
+    .season-strip {
+      background: var(--surface-container);
+      border-left: var(--rule-moss-left);
+      border-radius: var(--rounded);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+    }
+
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .season-cell {
+      font-family: var(--font-label);
+      font-size: 0.75rem;
+      width: 28px;
+      height: 28px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .season-cell.is-prep {
+      background: var(--data-4-wash);
+      color: var(--on-surface);
+      border-color: var(--data-4);
+      font-weight: 600;
+    }
+
+    .season-cell.is-peak {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border-color: var(--secondary);
+      font-weight: 600;
+    }
+
+    /* IoT Simulator */
+    .iot-panel {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .iot-status-banner {
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: 1px solid var(--secondary);
+      background: var(--secondary-wash);
+      color: var(--on-surface);
+      font-weight: 500;
+    }
+
+    .iot-status-banner.is-standby {
+      border-color: var(--outline-variant);
+      background: var(--surface-container);
+      color: var(--on-surface-variant);
+    }
+
+    .slider-pair {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 84px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    /* Timeline Cards */
+    .year-track {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    .year-pill {
+      appearance: none;
+      min-height: 36px;
+      padding: var(--space-xs) var(--space-sm);
+      border: 1px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      border-radius: var(--rounded);
+      font-family: var(--font-label);
+      font-size: 0.78rem;
+      color: var(--on-surface);
+      cursor: pointer;
+    }
+
+    .year-pill:hover {
+      background: var(--surface-container-high);
+      border-color: var(--outline);
+    }
+
+    .year-pill.is-cinnabar {
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+
+    .timeline-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .timeline-stage-banner {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: var(--rule-cinnabar-left);
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.05rem;
+      color: var(--on-surface);
+    }
+
+    .timeline-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .timeline-card.is-cinnabar {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .timeline-card-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: start;
+      gap: var(--space-sm);
+    }
+
+    .timeline-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.12rem;
+      margin: 0;
+      color: var(--on-surface);
+    }
+
+    .timeline-details {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .timeline-details[hidden] {
+      display: none;
+    }
+
+    .bullet-list {
+      margin: 0;
+      padding-left: var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    /* Oral History Interactive Selector & Filing Desk */
+    .selector-stack {
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .selector-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-left: 3px solid transparent;
+      border-radius: var(--rounded);
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: 2px;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .selector-item:hover {
+      background: var(--surface-container);
+    }
+
+    .selector-item[aria-selected="true"] {
+      background: var(--surface-container);
+      border-color: var(--outline);
+      border-left: 3px solid var(--tertiary);
+    }
+
+    .selector-item-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--on-surface);
+    }
+
+    .selector-item-sub {
+      font-size: 0.82rem;
+      color: var(--on-surface-variant);
+    }
+
+    .detail-folio {
+      background: var(--surface-container-low);
+      border-left: var(--rule-cinnabar-left);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .pull-quote {
+      margin: 0;
+      padding: var(--space-md);
+      background: var(--background);
+      border-top: var(--rule-sumi);
+      border-bottom: var(--rule-sumi);
+      font-family: var(--font-headline);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      color: var(--on-surface);
+    }
+
+    /* Tribute Cards Grid */
+    .tribute-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(330px, 100%), 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    .tribute-card {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      border-radius: var(--rounded);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .tribute-card.is-principal {
+      border-left: var(--rule-cinnabar-left);
+    }
+
+    .tribute-author {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.2rem;
+      margin: 0;
+    }
+
+    .tribute-article-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.02rem;
+      color: var(--secondary);
+      margin: 0;
+    }
+
+    .tribute-echo-box {
+      background: var(--background);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-sm) var(--space-md);
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+    }
+
+    .tribute-fulltext {
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+      display: grid;
+      gap: var(--space-sm);
+      font-size: 0.94rem;
+    }
+
+    .tribute-fulltext[hidden] {
+      display: none;
+    }
+
+    .tribute-fulltext p {
+      margin: 0;
+    }
+
+    /* Commemorative Card Preview (Tab 2 & Guestbook Cards Tab 3) */
+    .keepsake-card {
+      background: var(--background);
+      border: 1px solid var(--outline);
+      outline: 4px solid var(--surface-container);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .keepsake-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: var(--rule-linen);
+      padding-bottom: var(--space-sm);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--tertiary);
+    }
+
+    .keepsake-body {
+      font-family: var(--font-headline);
+      font-size: 1.12rem;
+      line-height: 1.75;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    .keepsake-foot {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      border-top: var(--rule-linen);
+      padding-top: var(--space-sm);
+    }
+
+    /* Guestbook List */
+    .guestbook-list {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .guestbook-item {
+      background: var(--surface-container-low);
+      border-left: var(--rule-moss-left);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-xs);
+    }
+
+    .empty-state {
+      background: var(--surface-container-low);
+      border: 1px dashed var(--outline-variant);
+      padding: var(--space-xl);
+      text-align: center;
+      color: var(--on-surface-variant);
+      display: grid;
+      gap: var(--space-sm);
+      justify-items: center;
+    }
+
+    .inline-feedback {
+      font-size: 0.875rem;
+      min-height: 1.4em;
+      color: var(--secondary);
+      font-weight: 500;
+    }
+
+    .inline-feedback.is-error {
+      color: var(--error);
+    }
+
+    /* Chart Wrapper */
+    .chart-box {
+      background: var(--surface-container-low);
+      border-left: var(--rule-sumi-left);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .chart-canvas-wrap {
+      position: relative;
+      min-height: 280px;
+      width: 100%;
+    }
+
+    /* Footer */
+    .museum-footer {
+      border-top: var(--rule-sumi);
+      padding-top: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+      color: var(--on-surface-variant);
+      font-size: 0.875rem;
+    }
+
+    /* Long-page rendering: skip off-screen sections until scrolled to */
+    .museum-section, .timeline-card, .tribute-card { content-visibility: auto; contain-intrinsic-size: auto 480px; }
+    @media (max-width: 640px) {
+      .portal-tab-btn, .washi-card, .timeline-card, .tribute-card, .iot-panel, .detail-folio, .chart-box { backdrop-filter: none; -webkit-backdrop-filter: none; }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 1024px) {
+      .portal-tabs {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 860px) {
+      .split-layout,
+      .split-layout.is-reverse {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .portal-tabs {
+        grid-template-columns: 1fr;
+      }
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-lg);
+      }
+      .museum-header {
+        grid-template-columns: 1fr;
+      }
+      .seal-stamp {
+        writing-mode: horizontal-tb;
+        justify-self: start;
+        padding: var(--space-xs) var(--space-sm);
+      }
+      .slider-pair {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  
+    /* Aerospace Telemetry Badge & Glassmorphism Overrides */
+    select option {
+      background-color: #0d1b2e;
+      color: #e6f1ff;
+    }
+
+    .portal-tab-btn,
+    .washi-card,
+    .filter-toolbar,
+    .iot-panel,
+    .timeline-card,
+    .selector-item,
+    .detail-folio,
+    .tribute-card,
+    .keepsake-card,
+    .guestbook-item,
+    .chart-box,
+    .subnav-strip {
+      backdrop-filter: var(--glass-blur);
+      -webkit-backdrop-filter: var(--glass-blur);
+      box-shadow: var(--glass-shadow);
+    }
+
+    .washi-card {
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .timeline-card,
+    .tribute-card,
+    .iot-panel,
+    .detail-folio,
+    .chart-box,
+    .guestbook-item {
+      border-top: 1px solid var(--outline-variant);
+      border-right: 1px solid var(--outline-variant);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .keepsake-card {
+      background: rgba(10, 22, 38, 0.90);
+      border: 1px solid var(--outline);
+      outline: 3px solid rgba(56, 189, 248, 0.14);
+      border-radius: var(--rounded-lg);
+    }
+
+    .pull-quote,
+    .tribute-echo-box {
+      background: rgba(6, 15, 29, 0.72);
+      border-radius: var(--rounded);
+    }
+
+    input[type="range"] {
+      accent-color: var(--secondary);
+    }
+
+  </style>
+</head>
+<body>
+  <div class="page-grid">
+    <header class="museum-header">
+      <div>
+        <p class="kicker">
+          <span>HHES · TAOYUAN DAYUAN</span>
+          <span>·</span>
+          <span>1950 分校起源 · 1957 獨立設校 · 2027 七十週年</span>
+        </p>
+        <h1 class="display-title">溪海國小七十週年數位校史館</h1>
+        <p class="subhead-moss">與飛機賽跑的孩子——從泥土操場與蒸飯箱出發，迎向閱讀磐石、生態綠旗與雙語智慧的下一甲子</p>
+        <p class="header-lede">桃園市大園區溪海國民小學數位典藏總館：整合校史互動時間軸、第五任校長黃添城完整任期文獻、詹照南校長口述校史專刊，以及甲子十篇感言牆與七十週年迴響紀念空間。</p>
+      </div>
+      <div class="seal-stamp" aria-hidden="true">溪海柒拾・校史典藏</div>
+    </header>
+
+    <div class="portal-nav-wrap">
+      <div class="portal-tabs" role="tablist" aria-label="數位校史館四大主題分頁">
+        <button
+          type="button"
+          class="portal-tab-btn"
+          id="tab-btn-museum"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-museum"
+          data-action="switch-tab" data-tab="museum">
+          <span class="portal-tab-index"><span>分頁 01 · ARCHIVE CHRONICLE</span><span>1950–2027</span></span>
+          <span class="portal-tab-title">溪海七十・展翼未來數位校史館</span>
+          <span class="portal-tab-desc">林文勝校長與綠旗榮譽、四大辦學核心、智慧農業模擬、24 節點時間軸暨歷任校長芳名錄</span>
+        </button>
+
+        <button
+          type="button"
+          class="portal-tab-btn"
+          id="tab-btn-zhan"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-zhan"
+          data-action="switch-tab" data-tab="zhan">
+          <span class="portal-tab-index"><span>分頁 02 · ORAL MONOGRAPH</span><span>民國 51 年初任 · 58 年返校</span></span>
+          <span class="portal-tab-title">詹照南校長訪談與校史風華專刊</span>
+          <span class="portal-tab-desc">二部制平房、大蒸籠番薯記憶、今昔七項對照、公文四大分類桌與七秩紀念箋印製</span>
+        </button>
+
+        <button
+          type="button"
+          class="portal-tab-btn"
+          id="tab-btn-tribute"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-tribute"
+          data-action="switch-tab" data-tab="tribute">
+          <span class="portal-tab-index"><span>分頁 03 · TRIBUTE &amp; CORRIDOR</span><span>10 篇手澤典藏</span></span>
+          <span class="portal-tab-title">溪海甲子文存暨七十週年感言牆</span>
+          <span class="portal-tab-desc">七十載記憶廊道、黃添城校長暨十篇甲子原典全文、校園四大精神地標與七秩迴響牆</span>
+        </button>
+
+        <button
+          type="button"
+          class="portal-tab-btn"
+          id="tab-btn-principals"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-principals"
+          data-action="switch-tab" data-tab="principals">
+          <span class="portal-tab-index"><span>分頁 04 · LEADERSHIP GALLERY</span><span>1957–2027</span></span>
+          <span class="portal-tab-title">歷任校長互動典藏館・十載薪傳</span>
+          <span class="portal-tab-desc">校園地景演變舞台、玉照與手澤雙面翻轉卡、校友畢業年份對照器與校史室語音導覽</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ============================================================
+         TAB 1: 溪海七十・展翼未來數位校史館
+         ============================================================ -->
+    <section id="panel-museum" class="tab-panel is-active" role="tabpanel" aria-labelledby="tab-btn-museum">
+      <nav class="subnav-strip" aria-label="數位校史館段落快速跳轉">
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-m-hero">校史概覽與綠旗榮譽</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-m-heritage">在地文史與願景</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-m-pillars">四大辦學特色與智慧農藝</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-m-timeline">互動式校史時間軸 (24 節點)</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-m-principals">歷任校長與黃添城校長專欄</button>
+      </nav>
+
+      <!-- 1.1 Overview & Green Flag -->
+      <section id="sec-m-hero" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">SCHOOL MILESTONE · 1957–2027 · LEADERSHIP &amp; ECO-SCHOOLS</p>
+          <h2 class="section-title">以永續為行動：七十載展翼向前，讓土地成為孩子最真實的教室</h2>
+          <p class="section-lede">溪海的故事，從民國 39 年（1950）設立「大園國校和平分校」開始，並於民國 46 年（1957）6 月 20 日獨立設校。校園位於飛機航道下，飛機劃過天際，孩子在操場奔跑——一個飛向遠方，一個朝向未來。</p>
+        </div>
+
+        <div class="washi-grid">
+          <article class="washi-card is-cinnabar">
+            <span class="washi-label">SCHOOL MILESTONE · 1957–2027</span>
+            <span class="washi-value">70 年展翼向前</span>
+            <p class="washi-note">1950 年設立和平分校；1957 年 6 月 20 日正式獨立設校定名溪海國民學校。</p>
+          </article>
+          <article class="washi-card is-highlight">
+            <span class="washi-label">ECO-SCHOOLS AWARD · 2023</span>
+            <span class="washi-value">台美生態綠旗</span>
+            <p class="washi-note">歷經 108 銅牌、109 銀牌，於民國 112 年 9 月取得台美生態學校綠旗最高認證。</p>
+          </article>
+          <article class="washi-card is-moss">
+            <span class="washi-label">READING &amp; EXCELLENCE</span>
+            <span class="washi-value">閱讀磐石 × 卓銀</span>
+            <p class="washi-note">民國 101 年教育部閱讀磐石獎、100 年閱讀亮點學校、103 年教育部教學卓越獎銀質獎。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">GLOBAL &amp; SMART AG</span>
+            <span class="washi-value">雙語 × 智慧農藝</span>
+            <p class="washi-note">締結韓國梁山市新明初等學校姊妹校，推動 IoT 滴灌、食米學園與創客程式。</p>
+          </article>
+        </div>
+
+        <div class="split-layout">
+          <div class="washi-card is-moss">
+            <span class="washi-label">現任校長 · 林文勝｜民國 112 年（2023）起任職</span>
+            <h3 class="timeline-title">台美生態學校綠旗認證與三大永續行動</h3>
+            <p class="washi-note">林文勝校長自民國 112 年起帶領溪海國小深化生態教育，以「創意生活」為校訂課程實踐方向，讓校園成為觀察、提問、實作與反思的學習場域。</p>
+            <div class="tag-row">
+              <span class="tag is-moss">目標一｜珍愛食物吃在地</span>
+              <span class="tag is-moss">目標二｜健康生活要堅持</span>
+              <span class="tag is-moss">目標三｜一起減廢愛地球</span>
+            </div>
+            <p class="washi-note">從校園栽種到食米學園，認識大園在地農業與「桃園 3 號」香米、地瓜等物產，縮短食物里程；透過「小小美食味鑑定師」評鑑品質並親手製作地瓜蒸糕與壽司，建立完整「從產地到餐桌」飲食素養。</p>
+          </div>
+
+          <div class="washi-card">
+            <span class="washi-label">SCHOOL PROFILE · 基本校務檔案</span>
+            <h3 class="timeline-title">桃園市大園區溪海國民小學（HHES）</h3>
+            <ul class="bullet-list">
+              <li><strong>校址：</strong>桃園市大園區溪海里和平西路一段 420 號（郵遞區號 337）</li>
+              <li><strong>學制：</strong>公立國民小學（一至六年級，並設有附設幼兒園）</li>
+              <li><strong>教育主軸：</strong>閱讀為核心 · 生態為場域 · 雙語拓視野 · 科技促探究</li>
+              <li><strong>校園願景：</strong>愛閱溪海 · 健康活力 · 感恩關懷 · 創新卓越</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.2 Local Geography & Heritage -->
+      <section id="sec-m-heritage" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">LOCAL GEOGRAPHY &amp; HERITAGE · 在地文史根基</p>
+          <h2 class="section-title">溪海的地方記憶與和平里聚落文史</h2>
+        </div>
+
+        <div class="washi-grid">
+          <article class="washi-card">
+            <span class="washi-label">「溪海」校名的地理記憶</span>
+            <p>學校位於大園溪海地區，處於農田聚落與航空發展交會的生活場域，校園也正位於桃園國際機場飛機航道下。面對航空城與周邊環境變遷，溪海始終以地方自然、埤塘生態與農村文化作為校本課程起點。</p>
+          </article>
+          <article class="washi-card is-moss">
+            <span class="washi-label">和平分校與梁屋（梁厝）的早年淵源</span>
+            <p>日治時期地方學童需遠赴大園公學校就讀，和平里梁屋（梁厝）夥房右橫屋旁亦曾設漢學堂。民國 39 年設立「大園國校和平分校」、民國 40 年易名「溪海分校」後，鄰近聚落子弟遂改至溪海就學，延續百年耕讀文風。</p>
+          </article>
+          <article class="washi-card is-cinnabar">
+            <span class="washi-label">機場航道下的教室演化</span>
+            <p>從早期平房與泥地操場，到民國 80 年第五任黃添城校長任內全面完成防制機場噪音的「隔音空調教室」改裝，再到民國 86 年擴建教室防音工程，溪海克服航道噪音挑戰，守護孩子專注學習的寧靜空間。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 1.3 Four Core Pillars + Interactive Crop & IoT -->
+      <section id="sec-m-pillars" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">FOUR CORE PILLARS · READING FIRST</p>
+          <h2 class="section-title">四大辦學核心特色：以閱讀為核心，從土地出發、向世界展翼</h2>
+          <p class="section-lede">閱讀是溪海教育的起點。孩子讀懂土地，才能珍惜生態；讀懂世界，才能進行雙語交流；讀懂問題，才能善用科技探索解方。</p>
+        </div>
+
+        <div class="washi-grid">
+          <article class="washi-card is-moss">
+            <span class="washi-label">特色 01 · 食農教育與可食地景</span>
+            <h3 class="timeline-title">花期落幕後的土壤重生</h3>
+            <p>引入大園在地<strong>香水百合與海芋</strong>營造亮點花田；花期結束後不棄置盆栽，由學生轉植無農藥有機蔬果——「起點是觀賞，終點是食物」。民國 97 年啟動種稻體驗，111 年 7 月與大賀良質米農場青農陳士賢夫婦合作，帶領五十餘位親子手工割稻與認識桃園 3 號香米。</p>
+          </article>
+
+          <article class="washi-card">
+            <span class="washi-label">特色 02 · 科技融入與智慧農業</span>
+            <h3 class="timeline-title">傳統農耕遇見 IoT 感測</h3>
+            <p>導入智慧農業系統遠端監測土壤濕度與自動精準滴灌；中年級種植「甘王草莓」更以溫濕度計長期記錄，發現寒流低溫反而催生更紅潤甘甜的果實。硬體從 102 年未來教室、107 年智慧學堂、108 年數位情境教室一路演進至 110 年創客機器人與程式設備。</p>
+          </article>
+
+          <article class="washi-card">
+            <span class="washi-label">特色 03 · 雙語教學與國際視野</span>
+            <h3 class="timeline-title">把家鄉故事說給世界聽</h3>
+            <p>以「扎根本土，眺望國際，培養世界公民」為方向：106 年 6 月與韓國梁山市新明初等學校（Yangsan Sinmyeong Elementary School）締結姊妹校，107 年 12 月 18–23 日赴韓深化交流，並以雙語介紹「Xihai — Where river meets the sea」校史特色。</p>
+          </article>
+
+          <article class="washi-card is-cinnabar">
+            <span class="washi-label">特色 04 · 愛閱溪海閱讀教育</span>
+            <h3 class="timeline-title">從圖書館 e 化到全國閱讀大滿貫</h3>
+            <p>96 年 4 月圖書館 e 化、97 年全面推展讀報教育、99 年 6 月玉山圖書館落成；隨即於 100 年獲「閱讀亮點學校」、101 年 5 月 23 日獲教育部「閱讀磐石獎」（部長蔣偉寧頒授）、102 年親子天下「樂讀學校」、103 年教育部「教學卓越獎銀質獎」。</p>
+          </article>
+        </div>
+
+        <div class="split-layout">
+          <!-- Interactive Crop & Phenology -->
+          <div class="iot-panel">
+            <div class="field-group">
+              <span class="washi-label">互動探索｜適齡有機農藝與季節物候循環</span>
+              <h3 class="timeline-title" id="crop-title">在地花卉接力轉植：香水百合與海芋 → 有機小黃瓜</h3>
+            </div>
+            <div class="btn-row" role="group" aria-label="選擇適齡農藝主題">
+              <button type="button" class="btn btn-sm is-active" data-crop-key="lily" data-action="crop" data-key="lily">花卉土壤循環</button>
+              <button type="button" class="btn btn-sm" data-crop-key="herb" data-action="crop" data-key="herb">低年級｜香草</button>
+              <button type="button" class="btn btn-sm" data-crop-key="strawberry" data-action="crop" data-key="strawberry">中年級｜草莓蘿蔔</button>
+              <button type="button" class="btn btn-sm" data-crop-key="tomato" data-action="crop" data-key="tomato">高年級｜番茄黃瓜</button>
+            </div>
+            <p id="crop-desc" class="washi-note">春季香水百合與海芋綻放美化校園後，四年級學生接手再利用花盆與富含有機質的土壤，以無農藥有機方式改種小黃瓜；操場旁黃色花朵吸引蜜蜂與蝴蝶飛舞，孩子親手採摘沾梅子粉現吃，體會「起點是觀賞，終點是食物」的土地循環。</p>
+            <div class="season-strip">
+              <span class="washi-label">年度物候節律（褐黃：準備／培育 · 深綠：採收／盛開）</span>
+              <div class="season-cells" id="phenology-cells" aria-label="一月至十二月物候分布"></div>
+            </div>
+          </div>
+
+          <!-- Interactive IoT Irrigation Simulator -->
+          <div class="iot-panel">
+            <div class="field-group">
+              <span class="washi-label">教學模擬｜IoT 土壤濕度感測與精準滴灌</span>
+              <h3 class="timeline-title">溪海智慧農藝中控模擬面板</h3>
+            </div>
+
+            <div class="field-group">
+              <label for="slider-moisture" class="field-label">模擬土壤濕度數值（%｜低於 40% 自動啟動滴灌）</label>
+              <div class="slider-pair">
+                <input type="range" id="slider-moisture" min="10" max="90" value="34" data-iot="moisture-slider">
+                <input type="number" id="input-moisture" class="input-control" min="10" max="90" value="34" data-iot="moisture-number">
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="slider-temp" class="field-label">模擬氣溫變化（°C｜觀察甘王草莓甜度與防寒）</label>
+              <div class="slider-pair">
+                <input type="range" id="slider-temp" min="5" max="36" value="11" data-iot="temp-slider">
+                <input type="number" id="input-temp" class="input-control" min="5" max="36" value="11" data-iot="temp-number">
+              </div>
+            </div>
+
+            <div id="iot-status-box" class="iot-status-banner">
+              模擬灌溉已啟動 ON（土壤濕度 34% 低於 40% 門檻）· 氣溫 11°C：寒流低溫有助甘王草莓累積糖分，呈現紅潤甘甜果實。
+            </div>
+            <p class="washi-note">註：此面板依校本 IoT 滴灌邏輯設計，實際田間給水仍須配合師生現場觀察與天候微調。</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1.4 Interactive 24-Node Timeline -->
+      <section id="sec-m-timeline" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">INTERACTIVE CHRONICLE · 1950–2026</p>
+          <h2 class="section-title">溪海國小互動式校史時間軸（含第五任黃添城校長完整紀錄）</h2>
+          <p class="section-lede">自民國 39 年（1950）和平分校起源，經歷民國 46 年（1957）獨立設校、民國 66 年與 80 年黃添城校長兩度服務及隔音空調防音工程，延續至民國 115 年（2026）校史室修繕落成。</p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-row">
+            <div class="field-group">
+              <label for="tl-era-select" class="field-label">一、依年代分期篩選（三大發展階段）</label>
+              <select id="tl-era-select" class="select-control" data-filter="timeline">
+                <option value="all">全部時期（民國 39–115 年 / 1950–2026）</option>
+                <option value="stage1">草創籌備期（39–45 年 / 1950–1956）</option>
+                <option value="stage2">獨立設校與紮根期（46–102 年 / 1957–2013）</option>
+                <option value="stage3">直轄市改制與現代發展期（103–115 年 / 2014–2026）</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="tl-cat-select" class="field-label">二、依主題分類篩選</label>
+              <select id="tl-cat-select" class="select-control" data-filter="timeline">
+                <option value="all">全部類別</option>
+                <option value="沿革">設校與校名沿革</option>
+                <option value="校長">歷任校長任期</option>
+                <option value="建設">校舍與空間建設</option>
+                <option value="特色">特色課程與榮譽</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="tl-search" class="field-label">三、關鍵字搜尋史料（例：黃添城、防音、圖書館、綠旗）</label>
+              <input type="text" id="tl-search" class="input-control" placeholder="輸入年份、人名或關鍵字…" data-search="timeline">
+            </div>
+          </div>
+
+          <div class="btn-row" style="justify-content: space-between;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" data-action="toggle-all-timeline" data-open="true">展開目前所有卡片</button>
+              <button type="button" class="btn btn-sm" data-action="toggle-all-timeline" data-open="false">全部收合</button>
+              <button type="button" class="btn btn-sm" data-action="reset-timeline">重設所有篩選條件</button>
+            </div>
+            <span id="tl-count-label" class="washi-label">共顯示 24 個校史節點</span>
+          </div>
+
+          <div class="field-group">
+            <span class="washi-label">年份軌道導覽（點擊關鍵年份立即定位並展開；紅框標註含黃添城校長重要節點）</span>
+            <div class="year-track" id="tl-year-track"></div>
+          </div>
+        </div>
+
+        <div id="tl-list-container" class="timeline-list"></div>
+      </section>
+
+      <!-- 1.5 Principals & Huang Tiancheng Dedicated Record + Chart -->
+      <section id="sec-m-principals" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">LEADERSHIP CHRONICLE &amp; DATA OVERVIEW</p>
+          <h2 class="section-title">歷任校長接棒與第五任黃添城校長校史補遺</h2>
+          <p class="section-lede">依最新校史文獻與黃添城校長六十週年手澤筆記，正式補足第五任校長服務歷程（民國 66 年初任訓導主任 6 年、80 年返校出任校長 3 年，合計 9 年）與全校隔音空調防音工程紀錄。</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="washi-card is-cinnabar">
+            <span class="washi-label">ARCHIVAL RECOVERY · 第五任校長校史補實</span>
+            <h3 class="timeline-title">黃添城校長：兩進兩出九載歲月與全校防音空調變革</h3>
+            <ul class="bullet-list">
+              <li><strong>首次赴任（民國 66 年 8 月 – 72 年暑假，6 年）：</strong>擔任訓導主任，歷經李清木校長與王偉校長。因農村人口流向都市與工廠，班級數由 18 班逐年減至 12 班，行政從三處縮編為教導、總務兩處，因超額奉令他調。</li>
+              <li><strong>重返掌舵（民國 80 年 – 83 年 8 月，3 年）：</strong>事隔八年奉令重返溪海出任第五任校長。適逢台灣經濟起飛、經費較充裕，大幅充實教學設備與更新校舍。</li>
+              <li><strong>重大變革：</strong>主導防制國際機場飛機起降噪音的<strong>防音工程</strong>，將全校教室全面改裝為<strong>隔音空調教室</strong>，並於 80 年 11 月開辦中央廚房營養午餐。</li>
+              <li><strong>教育期勉：</strong>勉勵溪海因應 21 世紀數位化與大數據時代，結合社區環境與生活知識教育，培育好國民、好公民、好人才。</li>
+            </ul>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm is-cinnabar" data-action="open-tribute-huang">前往分頁 03 閱讀黃添城校長完整感言</button>
+              <button type="button" class="btn btn-sm is-moss" data-action="open-principals">進入分頁 04｜開啟歷任校長互動典藏館 →</button>
+            </div>
+          </div>
+
+          <div class="chart-box">
+            <span class="washi-label">校史資料整理概況 · 各年代已整理校史節點數</span>
+            <div class="chart-canvas-wrap">
+              <canvas id="chart-timeline-density" aria-label="各年代校史節點統計長條圖"></canvas>
+            </div>
+            <p class="washi-note">註：圖表依本館時間軸 24 個已整理節點（含民國 66 年與 80 年黃添城校長節點）自動統計，反映目前史料編排分布。</p>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table class="archival-table">
+            <thead>
+              <tr>
+                <th>任別</th>
+                <th>校長姓名</th>
+                <th>接任／任期年份</th>
+                <th>任內重要里程碑與校務建樹</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>第一任</td>
+                <td><strong>林宏亮</strong></td>
+                <td>46.06 (1957)</td>
+                <td>獨立設校定名「溪海國民學校」，大規模增建十餘間教室、廁所與校長宿舍。</td>
+              </tr>
+              <tr>
+                <td>第二任</td>
+                <td><strong>李清木</strong></td>
+                <td>56.09 (1967)</td>
+                <td>奉命改制為「溪海國民小學」，興建自來水塔、標準廚房、水泥球場與汰換教室。</td>
+              </tr>
+              <tr>
+                <td>第三任</td>
+                <td><strong>王偉</strong></td>
+                <td>67.09 (1978)</td>
+                <td>廁所改為沖水式、整修操場、建 70 公尺圍牆、司令台，並於 74 年改設充實圖書室。</td>
+              </tr>
+              <tr>
+                <td>第四任</td>
+                <td><strong>謝秋雄</strong></td>
+                <td>76.08 (1987)</td>
+                <td>充實音樂與自然專科教室、鼓號樂隊資源挹注，奠定藝文與科學專科基礎。</td>
+              </tr>
+              <tr class="is-featured-row">
+                <td>第五任</td>
+                <td><strong>黃添城</strong></td>
+                <td>80.08–83.07 (1991–1994)</td>
+                <td><strong>【史料補實】</strong>曾於 66.08–72 任訓導主任（合計服務溪海 9 年）；任校長期間推動國際機場防音工程，全校全面改裝隔音空調教室，開辦中央廚房營養午餐、完成操場排水護坡與給水改善。</td>
+              </tr>
+              <tr>
+                <td>第六任</td>
+                <td><strong>李玉林</strong></td>
+                <td>83.08 (1994)</td>
+                <td>警衛室興建、運動場整建、增建普通及專科教室與後續擴建教室防音空調工程。</td>
+              </tr>
+              <tr>
+                <td>第七任</td>
+                <td><strong>謝逢章</strong></td>
+                <td>87.08 (1998)</td>
+                <td>因應降低班級人數增班建教室、水生植物池、電腦與自然 e 化教室、慶祝 50 週年校慶。</td>
+              </tr>
+              <tr>
+                <td>第八任</td>
+                <td><strong>鄭惠欽</strong></td>
+                <td>98.08 (2009)</td>
+                <td>玉山圖書館落成、創立附設幼兒園、教育部閱讀磐石獎、教學卓越銀質獎、直轄市改制更名。</td>
+              </tr>
+              <tr>
+                <td>第九任</td>
+                <td><strong>蔡淑華</strong></td>
+                <td>104.08 (2015)</td>
+                <td>三樓風雨教室、韓國姊妹校締結、60 週年校慶、智慧數位學堂、半戶外球場、食米學園與生態綠旗築基。</td>
+              </tr>
+              <tr>
+                <td>現任</td>
+                <td><strong>林文勝</strong></td>
+                <td>112 (2023)–現今</td>
+                <td>取得台美生態學校「綠旗」認證、推動「創意生活」三大永續目標、花田循環農藝、智慧農業與校史室修繕。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         TAB 2: 詹照南校長訪談與校史風華專刊
+         ============================================================ -->
+    <section id="panel-zhan" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-zhan">
+      <nav class="subnav-strip" aria-label="詹照南校長專刊段落跳轉">
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-z-numbers">01 時代數字與二部制</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-z-daily">02 溪海日常四切片</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-z-compare">03 今昔一甲子對照</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-z-landmarks">04 精神地標與地方共榮</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-z-craft">05 公文四大分類桌</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-z-card">06 七秩獻詞紀念箋</button>
+      </nav>
+
+      <!-- 2.1 Intro & Metrics -->
+      <section id="sec-z-numbers" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">ORAL HISTORY MONOGRAPH · 人物口述校史專刊</p>
+          <h2 class="section-title">從泥土操場到多元殿堂：詹照南校長訪談錄與七十載風華</h2>
+          <p class="section-lede">民國五十一年詹照南老師初到溪海短暫任教（51 年 4 月 10 日至 7 月 19 日），民國五十八年 9 月 6 日再返校任教，至七十五年 2 月 24 日。彼時校門僅有兩根簡樸柱子，門外盡是農田，九個平房教室裡擠滿每班五十五名學子。這位曾任溪海總務主任、後榮任山東國小校長並退休於和平里的教育前輩，拼回一段用蒸籠熱番薯、在泥地跳橡皮筋卻師道尊嚴的黃金歲月。</p>
+        </div>
+
+        <div class="washi-grid">
+          <article class="washi-card is-cinnabar">
+            <span class="washi-label">ARRIVAL YEAR · 初任溪海</span>
+            <span class="washi-value">民國 51 年初任 · 58 年返校</span>
+            <p class="washi-note">第一次任教：民國 51 年 4 月 10 日至 51 年 7 月 19 日；第二次：民國 58 年 9 月 6 日至 75 年 2 月 24 日。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">CLASS SCALE · 班級規模</span>
+            <span class="washi-value">9 班 · 55 人</span>
+            <p class="washi-note">全校約四百至五百位學童，教室不足而採行「二部制」輪流上課。</p>
+          </article>
+          <article class="washi-card is-moss">
+            <span class="washi-label">MILESTONE · 創校里程</span>
+            <span class="washi-value">70 週年</span>
+            <p class="washi-note">民國 45 年創校至 115 年慶典，從無二樓平房蛻變為雙層校舍與 PU 跑道。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">ALUMNI SUPPORT · 社團贊助</span>
+            <span class="washi-value">50+ 萬／年</span>
+            <p class="washi-note">第一屆傑出校友麥寬成董事長常年贊助多元社團，並獨資捐建美化校門。</p>
+          </article>
+        </div>
+
+        <div class="washi-card is-moss">
+          <span class="washi-label">空間調度圖解 · 詹照南老師任教時期教室不足下的「二部制」輪課現場</span>
+          <div class="washi-grid">
+            <div class="keepsake-card" style="outline: none;">
+              <div class="keepsake-head"><span>上午輪班時段（晨間至中午）</span><span>A 組班級入室上課</span></div>
+              <p class="washi-note">每間平房教室容納約 55 名學生，統一使用國立編譯館課本，中午共用學校公用大蒸籠蒸熱飯包與番薯。</p>
+            </div>
+            <div class="keepsake-card" style="outline: none;">
+              <div class="keepsake-head"><span>下午輪班時段（午後至放學）</span><span>B 組班級接替輪用</span></div>
+              <p class="washi-note">同一批課桌椅與平房教室接續使用；當時全校完全沒有二樓校舍，直至教育改革時期始拆舊改建。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.2 Daily Life Slices -->
+      <section id="sec-z-daily" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">02 · CAMPUS LIFE · 溪海日常切面</p>
+          <h2 class="section-title">沒有營養午餐的歲月，全校共用一只蒸飯箱</h2>
+          <p class="section-lede">點選左側任一生活切片，即可在右側細讀詹照南校長的口述回憶與當時農村校園的真實光景。</p>
+        </div>
+
+        <div class="split-layout is-reverse">
+          <div class="selector-stack" role="tablist" aria-label="詹照南老師任教時期校園日常切片">
+            <button type="button" class="selector-item" role="tab" aria-selected="true" data-action="daily" data-key="lunch">
+              <span class="selector-item-title">切片 01 · 飲食記憶｜蒸籠裡的番薯與飯包</span>
+              <span class="selector-item-sub">沒有廚房與營養午餐，師生自帶飯包；清寒家庭帶番薯，寬裕些才有肉。</span>
+            </button>
+            <button type="button" class="selector-item" role="tab" aria-selected="false" data-action="daily" data-key="play">
+              <span class="selector-item-title">切片 02 · 課間童玩｜泥土操場與竹蜻蜓</span>
+              <span class="selector-item-sub">操場全是泥土地，沒有現代遊樂設施；孩子跳橡皮筋、玩紙牌、放竹蜻蜓。</span>
+            </button>
+            <button type="button" class="selector-item" role="tab" aria-selected="false" data-action="daily" data-key="teachers">
+              <span class="selector-item-title">切片 03 · 師長生活｜外地租屋與熬夜編刊</span>
+              <span class="selector-item-sub">僅有一間校長宿舍，外地老師全在旁租屋；為了編印校刊常一起熬夜不回家。</span>
+            </button>
+            <button type="button" class="selector-item" role="tab" aria-selected="false" data-action="daily" data-key="ethos">
+              <span class="selector-item-title">切片 04 · 親師學風｜國立編譯館與尊師重道</span>
+              <span class="selector-item-sub">教材全為國立編譯館編印；老師管教嚴格，家長極為信任且從不抗議。</span>
+            </button>
+          </div>
+
+          <article class="detail-folio" id="zhan-daily-folio">
+            <span class="washi-label" id="zhan-daily-kicker">口述現場 · 切片 01｜任教時期校園日常</span>
+            <h3 class="timeline-title" id="zhan-daily-title">蒸籠裡的番薯與飯包</h3>
+            <blockquote class="pull-quote" id="zhan-daily-quote">「那時候完全沒有營養午餐，也沒有廚房。學生和老師都一樣，自己帶飯包來學校，學校有蒸籠幫忙蒸飯包。家裡比較清寒的就帶番薯（台語稱蕃薯）來蒸，家境比較好的孩子，飯包裡才吃得到肉。」</blockquote>
+            <p id="zhan-daily-note" class="washi-note">訪談中師長亦分享自身在雲林鄉下求學的對比記憶：當年雲林學童中午甚至還得走回家吃飽再走回學校上課；而溪海學子則透過學校設置的大蒸籠，在淡淡的米飯與番薯蒸氣中度過純樸的午間時光。</p>
+            <div class="tag-row" id="zhan-daily-tags">
+              <span class="tag">自備飯包</span>
+              <span class="tag">公用蒸籠</span>
+              <span class="tag">蕃薯記憶</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2.3 60 Years Comparison -->
+      <section id="sec-z-compare" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">03 · SIXTY YEARS OF CHANGE · 今昔一甲子對照</p>
+          <h2 class="section-title">從一望無際農田到現代化校園的七項變遷</h2>
+          <p class="section-lede">詹照南老師任教時期的溪海是質樸的平房與泥巴草地，民國一一五年的溪海則已煥然一新。透過分類篩選，逐項檢視數十年來的具體蛻變。</p>
+        </div>
+
+        <div class="btn-row" role="group" aria-label="今昔對照分類篩選">
+          <button type="button" class="btn btn-sm is-active" data-action="compare" data-cat="all">全部維度 (7)</button>
+          <button type="button" class="btn btn-sm" data-action="compare" data-cat="校園硬體">校園硬體 (3)</button>
+          <button type="button" class="btn btn-sm" data-action="compare" data-cat="教學與飲食">教學與飲食 (2)</button>
+          <button type="button" class="btn btn-sm" data-action="compare" data-cat="周邊與交通">周邊與交通 (2)</button>
+        </div>
+
+        <div class="table-scroll">
+          <table class="archival-table">
+            <thead>
+              <tr>
+                <th>比較維度</th>
+                <th>任教時期（民國 58–75 年）</th>
+                <th>民國 115 年（2026 年七十週年）</th>
+              </tr>
+            </thead>
+            <tbody id="zhan-compare-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 2.4 Landmarks & Community -->
+      <section id="sec-z-landmarks" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">04–05 · CAMPUS LANDMARKS &amp; COMMUNITY ECOSYSTEM</p>
+          <h2 class="section-title">雙鳳凰木、感恩羊與孔子像：校園記憶與地方共榮</h2>
+          <p class="section-lede">詹校長在訪談中再三強調：「學校的進步、學校的發展，還是要地方人士來配合，才能夠完成到最理想的進步。」</p>
+        </div>
+
+        <div class="washi-grid">
+          <article class="washi-card is-moss">
+            <span class="washi-label">地標 壹 · 失而復得</span>
+            <h3 class="timeline-title">校園雙鳳凰木</h3>
+            <p>昔日原植有兩棵陪伴無數屆畢業的大鳳凰木，曾砍除其一；如今校方用心重新補植，再度恢復雙鳳凰木佇立校園，以成雙綠蔭迎接七十週年。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">地標 貳 · 吳正牧校長／校友會時期</span>
+            <h3 class="timeline-title">庭院感恩羊（「跪乳反哺」）</h3>
+            <p>由師範大學教授協助製作並安立於校園庭院中，以「羊有跪乳之恩」期勉校友飲水思源，感念母校師長栽培。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">地標 參 · 林聰文會長捐贈</span>
+            <h3 class="timeline-title">至聖先師孔子像</h3>
+            <p>延續昔日農村社會對教師的無比敬重，靜靜守望學子在知識與品格上並重精進，見證有教無類精神。</p>
+          </article>
+          <article class="washi-card is-cinnabar">
+            <span class="washi-label">地標 肆 · 麥寬成校友 · 國家五年計畫</span>
+            <h3 class="timeline-title">校友捐建校門與新司令台</h3>
+            <p>由早年僅兩根簡樸柱子的校門，蛻變為第一屆校友麥寬成董事長獨資捐建美化的門面；司令台則依國家五年計畫興建並美化。</p>
+          </article>
+        </div>
+
+        <div class="washi-grid">
+          <article class="washi-card">
+            <span class="washi-label">傑出校友領航 · ALUMNI PATRONAGE</span>
+            <h3 class="timeline-title">麥寬成董事長</h3>
+            <p class="washi-note">獨資捐建溪海國小現代化校門並每年持續贊助約 <strong>50 多萬元</strong> 經費，全力支持多元社團，讓溪海孩子在校內即可習得豐富才藝。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">周邊企業相挺 · LOCAL ENTERPRISES</span>
+            <h3 class="timeline-title">在地產業與導護志工</h3>
+            <p class="washi-note"><strong>佳格食品、台富製藥</strong>見證校外農田轉型；<strong>科德寶、正隆紙廠</strong>提供實質資源；熱心<strong>導護志工</strong>每日於拓寬路口守護學童安全。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">公益團體匯流 · CIVIC ORGANIZATIONS</span>
+            <h3 class="timeline-title">扶輪社、獅子會與校友群</h3>
+            <p class="washi-note">長期捐助急難救助金，延續創校以來「自由樂捐、絕不強迫」的樸實互助精神，為需要幫助的家庭及時送暖。</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2.5 Administrative Craft & 4-Dept Desk -->
+      <section id="sec-z-craft" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">06 · ADMINISTRATIVE CRAFT · 行政練功哲學</p>
+          <h2 class="section-title">「把多做事當作練功」：一張公文桌磨出的校長之路</h2>
+          <p class="section-lede">從在溪海被李主任「丟了一大堆公文在桌上」開始自我摸索，到後來榮升山東國小校長，詹照南校長證明眼前多承擔的庶務，正是日後登高望遠的基石。</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="detail-folio">
+            <span class="washi-label">生涯五階段里程碑（點選切換閱覽）</span>
+            <div class="btn-row" role="tablist" aria-label="詹照南校長生涯里程碑">
+              <button type="button" class="btn btn-sm is-active" data-action="career" data-idx="0">01 民國51年初任·58年返校</button>
+              <button type="button" class="btn btn-sm" data-action="career" data-idx="1">02 溪海練功期</button>
+              <button type="button" class="btn btn-sm" data-action="career" data-idx="2">03 轉調山東國小</button>
+              <button type="button" class="btn btn-sm" data-action="career" data-idx="3">04 研習升遷趣聞</button>
+              <button type="button" class="btn btn-sm" data-action="career" data-idx="4">05 榮任校長退休</button>
+            </div>
+            <h3 class="timeline-title" id="zhan-career-title">里程碑 01｜民國 51 年初任、58 年返校（至 75 年）：溪海國小班導師與總務主任</h3>
+            <p id="zhan-career-desc" class="washi-note">詹照南老師民國五十一年 4 月 10 日初到溪海短暫任教至同年 7 月 19 日，民國五十八年 9 月 6 日再返校任教至七十五年 2 月 24 日，擔任班導師（班上即有五十五名學生），後來肩負總務主任行政重任。在平房校舍與泥地操場間，他與同仁相處融洽，為溪海的校務建設打下紮實基礎。</p>
+            <div class="tribute-echo-box" id="zhan-career-lesson">核心心法：初入校園便不計較繁簡，與同事並肩熬夜編刊、照顧五十五位學子，建立深厚教育初心。</div>
+          </div>
+
+          <div class="iot-panel">
+            <span class="washi-label">互動體驗：詹校長的「公文四大分類桌」</span>
+            <p class="washi-note">當年李教導主任把所有公文擺上他辦公桌，他親手歸為四大類逐一簽辦。點選處室公文匣體驗：</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm is-active" data-action="drawer" data-key="ed">壹 · 教導處</button>
+              <button type="button" class="btn btn-sm" data-action="drawer" data-key="st">貳 · 訓導處</button>
+              <button type="button" class="btn btn-sm" data-action="drawer" data-key="hr">參 · 人事室</button>
+              <button type="button" class="btn btn-sm" data-action="drawer" data-key="ga">肆 · 總務處</button>
+            </div>
+            <div class="washi-card is-cinnabar" id="zhan-drawer-note">
+              <span class="washi-label">【教導類公文簽辦筆記】</span>
+              <p class="washi-note">面對如山般堆上桌的公文，詹校長將國立編譯館教材領發、校刊編印與校務評鑑文件統一歸入「教導」匣中，擬妥簽稿後再分發給各承辦老師接手。因為事必躬親、條理分明，連最繁複的公文擬稿與校務評鑑也能迎刃而解。</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2.6 70th Anniversary Blessing Card Generator -->
+      <section id="sec-z-card" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">07 · 70TH ANNIVERSARY BLESSINGS · 七秩獻詞與紀念箋</p>
+          <h2 class="section-title">相約七十週年切蛋糕：給溪海師生的深情祝福與紀念箋預覽</h2>
+          <p class="section-lede">訪談尾聲，詹照南校長應允於七十週年校慶回到溪海與大家同慶切蛋糕，並留下給教師與學弟妹的真摯祝福。</p>
+        </div>
+
+        <div class="washi-grid">
+          <article class="washi-card is-moss">
+            <span class="washi-label">TO TEACHERS · 祝福溪海教師同仁</span>
+            <h3 class="timeline-title">「祝福大家身心平安喜樂。」</h3>
+            <p class="washi-note">經歷過無宿舍租屋與熬夜編刊的歲月，詹校長深知教育工作辛勞，最盼望每位師長都能常保健康與喜樂心境。</p>
+          </article>
+          <article class="washi-card is-cinnabar">
+            <span class="washi-label">TO STUDENTS · 期勉溪海學弟妹</span>
+            <h3 class="timeline-title">「各展長才，成就自己，回饋社會。」</h3>
+            <p class="washi-note">在多元社團與地方資源的豐沛滋養下，願每位溪海孩子都能發揮天賦、踏實成長，將來成為奉獻社會的良善力量。</p>
+          </article>
+        </div>
+
+        <div class="split-layout">
+          <div class="filter-toolbar">
+            <div class="field-group">
+              <label for="card-role" class="field-label">選擇您的校慶參與身分</label>
+              <select id="card-role" class="select-control" data-keepsake="role">
+                <option value="溪海國小校友">溪海國小校友</option>
+                <option value="現任／退休師長">現任／退休師長</option>
+                <option value="在校學弟妹">在校學弟妹</option>
+                <option value="和平里與地方鄉親">和平里與地方鄉親</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="card-name" class="field-label">署名（留白則以身分顯示）</label>
+              <input type="text" id="card-name" class="input-control" placeholder="例如：第 35 屆校友 陳○○" data-keepsake="text">
+            </div>
+            <div class="field-group">
+              <label for="card-msg" class="field-label">寫下給溪海國小七十週年的祝福語</label>
+              <textarea id="card-msg" class="textarea-control" data-keepsake="text">祝溪海國小七十週年校慶快樂！感謝師長如燈火般的春風化雨，願雙鳳凰木下的學弟妹各展長才、飲水思源。</textarea>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn is-primary" data-action="cycle-quote">換一則校慶祝詞</button>
+              <button type="button" class="btn" data-action="copy-keepsake">轉貼至分頁 03 七十週年迴響牆</button>
+            </div>
+          </div>
+
+          <div class="keepsake-card" aria-live="polite">
+            <div class="keepsake-head">
+              <span>溪海國小七十週年校慶 · 紀念祝詞箋</span>
+              <span id="preview-role">溪海國小校友</span>
+            </div>
+            <p class="keepsake-body" id="preview-msg">祝溪海國小七十週年校慶快樂！感謝師長如燈火般的春風化雨，願雙鳳凰木下的學弟妹各展長才、飲水思源。</p>
+            <div class="keepsake-foot">
+              <span id="preview-author">敬賀人：溪海國小校友</span>
+              <span>民國 115–116 年 · 桃園大園溪海</span>
+            </div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         TAB 3: 溪海甲子文存暨七十週年數位感言牆與歷史記憶廊道
+         ============================================================ -->
+    <section id="panel-tribute" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-tribute">
+      <nav class="subnav-strip" aria-label="甲子文存與記憶廊道跳轉">
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-t-corridor">一、七十載記憶廊道與規模軌跡</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-t-wall">二、甲子數位感言牆 (10 篇原典)</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-t-landmarks">三、四大精神地標與七秩印證</button>
+        <button type="button" class="subnav-btn" data-action="scroll-to" data-target="sec-t-guestbook">四、寫下七十週年迴響箋 (可匯出)</button>
+      </nav>
+
+      <!-- 3.1 Metrics + Memory Corridor + Class Scale Chart -->
+      <section id="sec-t-corridor" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">01 · HISTORICAL MEMORY CORRIDOR · 1956–2026</p>
+          <h2 class="section-title">從蒸飯箱的香氣到智慧生態校園：七十載記憶廊道</h2>
+          <p class="section-lede">彙整六十週年校友、歷任校長（含最新補實第五任黃添城校長完整手澤）與師長十篇珍貴文字，對照七十年間六個關鍵年代切片與班級規模演變。</p>
+        </div>
+
+        <div class="washi-grid">
+          <article class="washi-card is-cinnabar">
+            <span class="washi-label">1956—2026 · 創校里程</span>
+            <span class="washi-value">70 週年</span>
+            <p class="washi-note">民國 45 年創校／46 年獨立設校至民國 115–116 年七秩慶典，橫跨三代溪海人。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">60TH ARCHIVE · 甲子手澤</span>
+            <span class="washi-value">10 篇原典</span>
+            <p class="washi-note">完整收錄第五任黃添城校長、麥寬成主委、張明侃校長、劉慧貞主任等感言全文。</p>
+          </article>
+          <article class="washi-card is-moss">
+            <span class="washi-label">ECO-SCHOOLS · 永續實踐</span>
+            <span class="washi-value">綠旗認證</span>
+            <p class="washi-note">108 銅牌、109 銀牌至 110–111 學年／112 年綠旗，實踐守成與創新。</p>
+          </article>
+          <article class="washi-card">
+            <span class="washi-label">ALUMNI SUPPORT · 校友反哺</span>
+            <span class="washi-value">50+ 萬／年</span>
+            <p class="washi-note">第一屆麥寬成校友捐建校門並常年贊助多元社團與人才培育。</p>
+          </article>
+        </div>
+
+        <div class="split-layout is-reverse">
+          <div class="selector-stack" role="tablist" aria-label="七十載記憶廊道年代切片">
+            <button type="button" class="selector-item" role="tab" aria-selected="true" data-action="corridor" data-key="e1">
+              <span class="selector-item-title">民國 45–55 年｜創校草創與蒸籠歲月</span>
+              <span class="selector-item-sub">9 班平房 · 二部制輪流上課 · 大蒸籠熱飯包</span>
+            </button>
+            <button type="button" class="selector-item" role="tab" aria-selected="false" data-action="corridor" data-key="e2">
+              <span class="selector-item-title">民國 66–72 年｜竹竿棒球、18 班盛況與人口外流轉折</span>
+              <span class="selector-item-sub">甲乙丙三班 · 黃添城主任任內從 18 班減至 12 班</span>
+            </button>
+            <button type="button" class="selector-item" role="tab" aria-selected="false" data-action="corridor" data-key="e3">
+              <span class="selector-item-title">民國 80–83 年｜黃添城校長返校掌舵與隔音空調變革</span>
+              <span class="selector-item-sub">經濟起飛充實建設 · 機場防音工程 · 中央廚房開辦</span>
+            </button>
+            <button type="button" class="selector-item" role="tab" aria-selected="false" data-action="corridor" data-key="e4">
+              <span class="selector-item-title">民國 81–87 年｜十二班小而美的革命情感</span>
+              <span class="selector-item-sub">橘藍對抗運動會 · 手工編刊 · 全縣特優營養午餐</span>
+            </button>
+            <button type="button" class="selector-item" role="tab" aria-selected="false" data-action="corridor" data-key="e5">
+              <span class="selector-item-title">民國 96–106 年｜半百聚首至甲子榮耀綻放</span>
+              <span class="selector-item-sub">玉山圖書館 · 閱讀磐石 · 教學卓越銀質 · 17 班 60 週年</span>
+            </button>
+            <button type="button" class="selector-item" role="tab" aria-selected="false" data-action="corridor" data-key="e6">
+              <span class="selector-item-title">民國 108–115 年｜生態綠旗與雙鳳凰木重現</span>
+              <span class="selector-item-sub">銅→銀→綠旗認證 · 智慧澆灌 · 校史室修繕迎七秩</span>
+            </button>
+          </div>
+
+          <article class="detail-folio" id="corridor-detail">
+            <span class="washi-label" id="corridor-era-label">民國 45–55 年 · 泥土地操場與二部制平房</span>
+            <h3 class="timeline-title" id="corridor-title">創校草創與蒸籠歲月</h3>
+            <div class="tag-row" id="corridor-tags">
+              <span class="tag">全校 9 班 · 每班 55 人</span>
+              <span class="tag">教室不足採二部制</span>
+              <span class="tag">雙柱簡樸校門</span>
+            </div>
+            <p id="corridor-text">民國 45 年創校後，民國 51 年初任 · 58 年返校任教的詹照南老師記憶最深的，是校門外一望無際的稻田與全校僅有的九間平房。那時沒有廚房也沒有營養午餐，師生自帶飯包由學校大蒸籠統一蒸熱；清寒孩子帶番薯，寬裕些的飯包裡才看得到肉。下課時操場全是泥土地，孩子們在上面跳橡皮筋、玩紙牌、放竹蜻蜓。</p>
+            <blockquote class="pull-quote" id="corridor-quote">「學校僅有一間校長宿舍，外地老師都在校旁租屋；為了編印校刊，大家常一起熬夜不回家，那時的師生與同仁感情非常單純濃厚。」—— 詹照南校長</blockquote>
+          </article>
+        </div>
+
+        <div class="chart-box">
+          <span class="washi-label">溪海國小班級規模演進軌跡（民國 55 年至 106 年文獻紀錄）</span>
+          <div class="chart-canvas-wrap">
+            <canvas id="chart-class-scale" aria-label="溪海國小歷年班級規模折線圖"></canvas>
+          </div>
+          <p class="washi-note">資料來源：詹照南校長口述（55 年 9 班）、黃添城校長文獻（66 年 18 班減至 72 年 12 班）、張明侃與莊錦欣校長（85–87 年 12 班）、劉慧貞主任（106 年擴展至 17 班）。</p>
+        </div>
+      </section>
+
+      <!-- 3.2 60th Anniversary 10-Piece Tribute Wall -->
+      <section id="sec-t-wall" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">02 · 60TH ANNIVERSARY TRIBUTE WALL · 甲子文存十篇全錄</p>
+          <h2 class="section-title">六十週年數位感言牆：黃添城校長暨校友師長十篇珍貴回憶</h2>
+          <p class="section-lede">完整典藏一〇六年六十週年校慶時來自第五任黃添城校長、籌備會校友與歷任師長的十篇深情手澤。可依身分、記憶主題或關鍵字篩選，並展開全文閱覽。</p>
+        </div>
+
+        <div class="filter-toolbar">
+          <div class="filter-row">
+            <div class="field-group">
+              <label for="trib-role-select" class="field-label">依撰稿者身分篩選</label>
+              <select id="trib-role-select" class="select-control" data-filter="tributes">
+                <option value="all">全部典藏 (10 篇)</option>
+                <option value="歷任校長與師長轉任校長">歷任校長與師長轉任校長 (3 篇：黃添城、張明侃、莊錦欣)</option>
+                <option value="校友與籌備會">校友與籌備會 (4 篇：麥寬成、吳建清、賴振輝、劉健勳)</option>
+                <option value="溪海教師與主任群">溪海教師與主任群 (3 篇：劉慧貞、鄒嵐、陳欣禮)</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="trib-theme-select" class="field-label">記憶主題分類</label>
+              <select id="trib-theme-select" class="select-control" data-filter="tributes">
+                <option value="all">全部主題</option>
+                <option value="童年風景與校園記憶">童年風景與校園記憶</option>
+                <option value="教學熱忱與革命情感">教學熱忱與革命情感</option>
+                <option value="辦學績效與未來期許">辦學績效與未來期許</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="trib-search" class="field-label">搜尋關鍵字（例：黃添城、防音、大數據、鳳凰木、水餃）</label>
+              <input type="text" id="trib-search" class="input-control" placeholder="輸入人名、景物或關鍵字…" data-search="tributes">
+            </div>
+          </div>
+
+          <div class="btn-row" style="justify-content: space-between;">
+            <div class="btn-row">
+              <button type="button" class="btn btn-sm" data-action="toggle-all-tributes" data-open="true">展開全部全文</button>
+              <button type="button" class="btn btn-sm" data-action="toggle-all-tributes" data-open="false">全部收合</button>
+              <button type="button" class="btn btn-sm" data-action="reset-tributes">重設篩選</button>
+            </div>
+            <span id="trib-count-label" class="washi-label">目前顯示全部 10 篇甲子感言</span>
+          </div>
+        </div>
+
+        <div id="trib-grid" class="tribute-grid"></div>
+      </section>
+
+      <!-- 3.3 Continuity Matrix -->
+      <section id="sec-t-landmarks" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">03 · CONTINUITY &amp; VISION · 甲子期許與七秩印證</p>
+          <h2 class="section-title">從六十週年期許到七十週年的具體實現</h2>
+          <p class="section-lede">十年前師長與校友寫下的祝福與建言，在七十週年之際已逐一在生態綠旗、數位科技與校友反哺中印證成果。</p>
+        </div>
+
+        <div class="table-scroll">
+          <table class="archival-table">
+            <thead>
+              <tr>
+                <th>六十週年（106 年）感言期許</th>
+                <th>七十週年（108–115 年）具體印證與成果</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="is-featured-row">
+                <td><strong>第五任黃添城校長：</strong>「21 世紀是全方位數位化、重視大數據的時代，學校必須因應時代變遷與社區資源提供最佳學習情境。」</td>
+                <td>建置智慧學校數位學堂、數位專科情境教室、創客機器人程式學習、班級智慧設備與 IoT 智慧農業澆灌系統，實現大數據科學探究。</td>
+              </tr>
+              <tr>
+                <td><strong>麥寬成主委：</strong>「希望每一顆由溪海傳遞出去的種子，都會在台灣社會上茁壯。」</td>
+                <td>每年持續贊助 50+ 萬元支持多元社團，搭配佳格、台富、科德寶、正隆紙廠與扶輪社、獅子會及導護志工，打造地方共榮育才搖籃。</td>
+              </tr>
+              <tr>
+                <td><strong>賴振輝總幹事：</strong>「以更穩健的步伐，更創新的思維，邁向另一個 60 年。」</td>
+                <td>108 學年度獲臺美生態學校銅牌、109 銀牌、110–111 學年度／112 年摘下最高榮譽「綠旗認證」，並落實於校訂創意生活與食農課程。</td>
+              </tr>
+              <tr>
+                <td><strong>劉健勳里長：</strong>難忘「掃不完落葉的高大鳳凰木」與校園老樹記憶。</td>
+                <td>曾砍除其一的校園鳳凰木已用心補植完成，再次恢復「雙鳳凰木」相伴校園迎向七十週年。</td>
+              </tr>
+              <tr>
+                <td><strong>陳欣禮主任：</strong>「提醒自己如何守成及創新，再創溪海另一六十風華。」</td>
+                <td>推動「溪旺小農」屋頂種菜、魚菜共生、香草導覽與科技農業智慧澆灌，並攜手大賀米陳士賢會長夫婦深化食米學園。</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 3.4 70th Anniversary Echo Guestbook (Persistent via notebookAppApi) -->
+      <section id="sec-t-guestbook" class="museum-section">
+        <div class="section-head">
+          <p class="kicker">04 · 70TH ANNIVERSARY ECHO WALL · 七十週年共創留言</p>
+          <h2 class="section-title">寫下您的溪海迴響箋：接力書寫下一個十年故事</h2>
+          <p class="section-lede">劉慧貞主任在六十週年寫下：「因為這個故事，還要繼續寫下去。」歡迎留下您給溪海國小七十週年的祝福或校園記憶，資料將保存於本數位校史館空間並可匯出校刊編校稿（.txt）。</p>
+        </div>
+
+        <div class="split-layout">
+          <div class="filter-toolbar">
+            <div class="field-group">
+              <label for="gb-role" class="field-label">您的校慶參與身分</label>
+              <select id="gb-role" class="select-control">
+                <option value="溪海國小校友">溪海國小校友</option>
+                <option value="現任／退休師長">現任／退休師長</option>
+                <option value="在校學弟妹與家長">在校學弟妹與家長</option>
+                <option value="溪海里與地方鄉親">溪海里與地方鄉親</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="gb-author" class="field-label">署名／屆別或職稱（例：第 21 屆校友 劉健勳）</label>
+              <input type="text" id="gb-author" class="input-control" placeholder="請輸入您的稱呼或屆別">
+            </div>
+
+            <div class="field-group">
+              <label for="gb-coord" class="field-label">共鳴記憶座標</label>
+              <select id="gb-coord" class="select-control">
+                <option value="雙鳳凰木與校園記憶">雙鳳凰木與校園記憶</option>
+                <option value="師恩與同窗情誼">師恩與同窗情誼</option>
+                <option value="生態綠旗與食農體驗">生態綠旗與食農體驗</option>
+                <option value="七十週年校慶祝福">七十週年校慶祝福</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label for="gb-message" class="field-label">給溪海七十週年的回憶或祝福感言（至少 8 個字）</label>
+              <textarea id="gb-message" class="textarea-control" placeholder="寫下您在飛機航道下、雙鳳凰木旁或教室裡的溪海記憶…"></textarea>
+            </div>
+
+            <div class="btn-row">
+              <button type="button" class="btn is-moss" data-action="post-guestbook">張貼至七十週年迴響牆</button>
+              <button type="button" class="btn" data-action="fill-sample">換一則參考祝詞</button>
+            </div>
+            <div id="gb-feedback" class="inline-feedback" aria-live="polite"></div>
+          </div>
+
+          <div style="display: grid; gap: var(--space-md); align-content: start;">
+            <div class="btn-row" style="justify-content: space-between; border-bottom: var(--rule-linen); padding-bottom: var(--space-sm);">
+              <span id="gb-count-label" class="washi-label">已收錄 0 則七十週年新撰迴響箋</span>
+              <div class="btn-row">
+                <button type="button" class="btn btn-sm" data-action="export-guestbook">匯出刊物編校稿 (.txt)</button>
+                <button type="button" class="btn btn-sm" id="gb-clear-btn" data-action="clear-guestbook">清空自訂留言</button>
+              </div>
+            </div>
+
+            <div id="gb-list" class="guestbook-list"></div>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ============================================================
+         TAB 4: 歷任校長互動式典藏館 (1957–2027)
+         ============================================================ -->
+    <section id="panel-principals" class="tab-panel" role="tabpanel" aria-labelledby="tab-btn-principals">
+      <div class="subnav-strip" style="justify-content: space-between; align-items: center;">
+        <span style="font-size: 0.875rem; color: var(--on-surface-variant);">
+          支援點選上方校園地景演變、翻轉玉照與手澤卡，以及輸入畢業年份查詢當年校長。
+        </span>
+        <a href="principals-archive.html" target="_blank" rel="noopener" class="btn btn-sm is-moss" style="text-decoration: none;">
+          在新視窗開啟全螢幕典藏館 ↗
+        </a>
+      </div>
+
+      <div style="border: var(--rule-sumi); border-radius: var(--rounded); overflow: hidden; background: var(--background);">
+        <iframe
+          id="principals-iframe"
+          src="principals-archive.html"
+          title="桃園市大園區溪海國小歷任校長互動式典藏館 (1957–2027)"
+          loading="lazy"
+          style="width: 100%; min-height: 90vh; height: 2650px; border: none; display: block;">
+        </iframe>
+      </div>
+    </section>
+
+    <footer class="museum-footer">
+      <div>
+        <strong>史料與文獻來源（純文字引用，未設外部連結）</strong>
+        <ul class="bullet-list" style="margin-top: var(--space-xs);">
+          <li>桃園市大園區溪海國民小學歷年校史大事紀整理筆記（民國 39 年 9 月至民國 115 年 8 月）暨第五任校長黃添城先生六十週年校慶感言原典</li>
+          <li>溪海國小七十週年校慶專刊——詹照南校長口述校史訪談錄音紀錄（受訪者：前溪海國小總務主任、山東國小退休校長詹照南先生）</li>
+          <li>溪海甲子文存——六十週年校慶紀念感言原稿（麥寬成主委、吳建清副主委、賴振輝總幹事、劉健勳里長、中原國小張明侃校長、上湖國小莊錦欣校長、劉慧貞主任、鄒嵐輔導主任、陳欣禮學務主任）</li>
+          <li>Taiwan Bilingual Hub 臺灣雙語資源網（Xihai Elementary School）、客家文化資產數位網（林冠廷撰《和平里梁屋（梁厝）》）、桃園市政府教育局 107 年赴韓姊妹校公務出國報告</li>
+          <li>農業部農糧署北區分署《食米學園》新聞資訊（111 年 7 月）、臺美生態學校綠旗認證審查簡報及林文勝校長〈走入田野的教育詩篇〉訪談整理</li>
+        </ul>
+      </div>
+      <div>桃園市大園區溪海國民小學七十週年數位校史館整合典藏 · 民國 115 年（2026）製作</div>
+    </footer>
+  </div>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* ============================================================
+       DATA SOURCES (All strings in backtick template literals)
+       ============================================================ */
+
+    const CROP_CYCLES = {
+      lily: {
+        title: `在地花卉接力轉植：香水百合與海芋 → 有機小黃瓜`,
+        desc: `春季香水百合與海芋綻放美化校園後，四年級學生接手再利用花盆與富含有機質的土壤，以無農藥有機方式改種小黃瓜；操場旁黃色花朵吸引蜜蜂與蝴蝶飛舞，孩子親手採摘沾梅子粉現吃，體會「起點是觀賞，終點是食物」的土地循環。`,
+        prep: [1, 2, 3, 6, 7, 8],
+        peak: [4, 5, 9, 10]
+      },
+      herb: {
+        title: `低年級適齡農藝：香草植物觀察與校園導覽`,
+        desc: `低年級學童從認識薄荷、迷迭香與芳香萬壽菊等香草入手，透過五感體驗葉片氣味與觸感，並練習擔任小小導覽員，向來賓與同學介紹校園可食地景。`,
+        prep: [1, 2, 11, 12],
+        peak: [3, 4, 5, 6, 9, 10]
+      },
+      strawberry: {
+        title: `中年級科學探究：甘王草莓與蘿蔔溫濕度觀察`,
+        desc: `中年級種植「甘王草莓」與白蘿蔔，並結合溫濕度計長期紀錄，發現寒流低溫非但沒有凍傷草莓，反而催生出更紅潤甘甜的果實，將田野耕作轉化為跨領域科學素養。`,
+        prep: [9, 10, 11],
+        peak: [12, 1, 2, 3, 4]
+      },
+      tomato: {
+        title: `高年級食農循環：有機番茄、黃瓜與食米學園`,
+        desc: `高年級結合堆肥與土壤循環經驗，栽種小番茄與小黃瓜，並參與農糧署「食米學園」插秧、手工割稻、比較現代割稻機效率與研發創意飯糰料理。`,
+        prep: [2, 3, 7, 8],
+        peak: [4, 5, 6, 10, 11]
+      }
+    };
+
+    const TIMELINE_DATA = [
+      {
+        id: `y1950`,
+        era: `stage1`,
+        eraLabel: `第一階段｜草創籌備期（民國 39–45 年 / 1950–1956）`,
+        roc: `民國 39 年 9 月（1950.09）`,
+        shortRoc: `民39`,
+        year: `1950`,
+        decade: `39–55年`,
+        cats: [`沿革`],
+        title: `設立「大園國校和平分校」，開啟溪海教育火種`,
+        summary: `在地方殷切期盼下於大園鄉設立分校，初名為「大園國校和平分校」，讓鄰近和平里（含梁屋聚落）與溪海地區學童免於長途跋涉至大園公學校就學。`,
+        items: [`39.09 設立分校，初名為「大園國校和平分校」。`],
+        meaning: `早年和平里梁屋夥房曾設漢學堂，學童日治時期需遠赴大園公學校，民國 39 年設立分校標誌著地方現代初等教育的落地。`,
+        openDefault: true
+      },
+      {
+        id: `y1951`,
+        era: `stage1`,
+        eraLabel: `第一階段｜草創籌備期（民國 39–45 年 / 1950–1956）`,
+        roc: `民國 40 年 11 月 7 日（1951.11）`,
+        shortRoc: `民40`,
+        year: `1951`,
+        decade: `39–55年`,
+        cats: [`沿革`, `建設`],
+        title: `易名「大園國校溪海分校」並築起首批正式教室`,
+        summary: `分校正式改稱「大園國校溪海分校」（亦載為「大園國民學校溪海分班」），並於 41 至 44 年間陸續落成正式教室四間與中廊，奠定校舍雛形。`,
+        items: [
+          `40.11.07 易名為「大園國校溪海分校」（大園國民學校溪海分班）。`,
+          `41.09 正式教室二間落成。`,
+          `44.08 增建教室二間、中廊一間。`
+        ],
+        meaning: `從借址與簡易教學點邁向擁有固定教室與中廊的校園空間，反映戰後農村人口成長與基礎教育需求快速擴張。`
+      },
+      {
+        id: `y1957`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 46 年 6 月 20 日（1957.06）`,
+        shortRoc: `民46`,
+        year: `1957`,
+        decade: `39–55年`,
+        cats: [`沿革`, `校長`, `建設`],
+        title: `正式獨立設校定名「溪海國民學校」，林宏亮出任首任校長`,
+        summary: `增建教室與廁所完備後，於 6 月 20 日正式獨立為「溪海國民學校」，由林宏亮先生擔任第一任校長，並陸續擴建十餘間教室及校長宿舍。`,
+        items: [
+          `46.05 增建教室三間及廁所一棟。`,
+          `46.06.20 獨立為「溪海國民學校」，首任校長林宏亮先生就任。`,
+          `47.07 增建教室六間。`,
+          `52.06 增建教室四間。`,
+          `55.05 增建教室乙間，校長宿舍乙棟（全校 9 班採二部制）。`
+        ],
+        meaning: `民國 46 年的獨立設校是溪海教育史上最重要的轉折點，此後校慶紀念亦以 1957 年獨立設校或 45 年創校作為重要基準。`,
+        openDefault: true
+      },
+      {
+        id: `y1967`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 56 年 9 月（1967.09）`,
+        shortRoc: `民56`,
+        year: `1967`,
+        decade: `56–75年`,
+        cats: [`校長`, `建設`],
+        title: `第二任校長李清木接任，擴建廁所開啟新局`,
+        summary: `民國 56 年 9 月增建廁所乙棟，同時由李清木先生接任本校第二任校長，承接校務並迎來九年國教改制時代。`,
+        items: [`56.09 增建廁所乙棟；李清木先生接任本校第二任校長。`],
+        meaning: `李清木校長任內橫跨民國 57 年全國實施九年國民義務教育的制度轉型期，校舍基礎設施亦隨之現代化。`
+      },
+      {
+        id: `y1968`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 57 年 7 月（1968.07）`,
+        shortRoc: `民57`,
+        year: `1968`,
+        decade: `56–75年`,
+        cats: [`沿革`, `建設`],
+        title: `奉命改制為「溪海國民小學」，興建自來水塔與水泥球場`,
+        summary: `配合九年國民義務教育實施，學校奉命改名為「溪海國民小學」，並同步改善衛生飲水與體育空間，興建自來水塔、綜合水泥球場與標準廚房。`,
+        items: [
+          `57.07 奉命改為「溪海國民小學」；配合基層建設經費興建綜合水泥球場。`,
+          `57.08 新建自來水塔乙座，改善師生飲水衛生。`,
+          `58.05 增建教室兩間；59.01 增建教室乙間，鋪設水泥球場乙座；59.06 增建廁所乙棟。`,
+          `60.10 修建教室四間及川堂乙間；62.07 增建標準廚房乙棟。`,
+          `63–64 年 連續兩年於 7 月各改建教室兩間，汰換老舊校舍。`,
+          `66.08 黃添城先生首度來到溪海國小擔任訓導主任（全校規模曾達 18 班）。`
+        ],
+        meaning: `從自來水塔、標準廚房到水泥球場與教室改建，民國 57 至 66 年見證鄉村小學從草創走向規範化與規模高峰。`
+      },
+      {
+        id: `y1978`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 67 年 9 月（1978.09）`,
+        shortRoc: `民67`,
+        year: `1978`,
+        decade: `56–75年`,
+        cats: [`校長`, `建設`],
+        title: `第三任校長王偉接任，改造沖水式廁所並開闢圖書室`,
+        summary: `王偉先生接任第三任校長後升級校園衛生與安全；此時受農村人口外流至都市與工廠影響，至 72 年暑假全校由 18 班減至 12 班、行政縮編為兩處。`,
+        items: [
+          `67.09 王偉先生接任第三任校長；修建教室四間半、廁所改沖水式乙座並增建圍牆。`,
+          `69.06 整修操場；69.11 興建圍牆七十公尺及普通廚房B種乙間。`,
+          `72 年暑假 因人口外流，班級由 18 班減至 12 班，行政由三處縮編為教導、總務兩處，黃添城訓導主任成超額主任他調。`,
+          `73.06 興建司令台、升旗台各乙座；74.10 改設並充實圖書室一間，播下閱讀種子。`,
+          `75.10 設置體育循環遊戲器材。`
+        ],
+        meaning: `72 年的減班與縮編反映台灣工業化城鄉人口移動的時代印記；而 74 年首間圖書室的改設，則播下溪海閱讀教育的起點。`
+      },
+      {
+        id: `y1987`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 76 年 8 月（1987.08）`,
+        shortRoc: `民76`,
+        year: `1987`,
+        decade: `76–95年`,
+        cats: [`校長`, `特色`, `建設`],
+        title: `第四任校長謝秋雄接任，拓展音樂與自然專科教室`,
+        summary: `民國 76 年鄉公所贈樂器、縣府補助鼓號樂器，謝秋雄先生於 8 月接任第四任校長，並改設充實音樂與自然專科教室，開啟藝文與科學專科教學。`,
+        items: [
+          `76.05 鄉公所贈送樂器乙批。`,
+          `76.08 謝秋雄先生接任本校第四任校長。`,
+          `76.10 改設並充實音樂專科教室、自然科教室設備。`,
+          `76.11 縣府專款補助鼓號樂器設備。`
+        ],
+        meaning: `地方公所與縣府共同挹注鼓號與音樂資源，搭配自然科專科教室成立，奠定了溪海日後音樂與自然觀察的優良傳統。`
+      },
+      {
+        id: `y1991_principal`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 80 年 8 月（1991.08）`,
+        shortRoc: `民80·黃`,
+        year: `1991`,
+        decade: `76–95年`,
+        cats: [`校長`, `建設`],
+        highlight: true,
+        title: `第五任校長黃添城重返掌舵，推動全校隔音空調防音工程`,
+        summary: `事隔八年，曾任本校訓導主任的黃添城先生於民國 80 年奉令重返溪海接任第五任校長（前後兩次服務合計九年）。任內適逢經濟奇蹟經費充裕，全面改裝全校為隔音空調教室以防制機場噪音。`,
+        items: [
+          `80.08 黃添城先生重返溪海擔任第五任校長（任期至 83 年 7 月，含前任訓導主任合計九年）。`,
+          `80–83 年 大幅充實教學設備、更新校舍及多項硬體工程。`,
+          `全校教室防音工程：針對鄰近國際機場飛機起降噪音，將全校教室全面改裝為隔音空調教室，締造極大變革。`
+        ],
+        meaning: `黃添城校長見證溪海從經費拮据到經濟起飛的轉折，全校隔音空調防音工程讓航空航道下的溪海學子得以在安靜舒適的環境中專心學習。`,
+        openDefault: true
+      },
+      {
+        id: `y1991`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 80 年 11 月（1991.11）`,
+        shortRoc: `民80·廚`,
+        year: `1991`,
+        decade: `76–95年`,
+        cats: [`建設`, `特色`],
+        title: `中央廚房午餐開辦與操場排水護坡全面完工`,
+        summary: `民國 80 年是校園民生與運動環境大幅躍進的一年：8 月至 10 月完成給水設備、操場排水填土護坡、校門柵欄與沙坑工程，11 月中央廚房正式供應營養午餐。`,
+        items: [
+          `80.08 改善校園給水設備。`,
+          `80.09 操場排水、填土、護坡及校門柵欄工程完工。`,
+          `80.10 新設沙坑乙座。`,
+          `80.11 中央廚房午餐開始供應，照護學童每日營養健康。`,
+          `82.02–06 充實音樂教學器材、綜合球場整建與圖書館護欄完工；83.06 校園綠化美化工程完工。`
+        ],
+        meaning: `中央廚房不僅改善大園學童的營養照護，更成為日後民國 110 年擴充為「集中式供應他校廚房」的深厚根基。`
+      },
+      {
+        id: `y1994`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 83 年 8 月（1994.08）`,
+        shortRoc: `民83`,
+        year: `1994`,
+        decade: `76–95年`,
+        cats: [`校長`, `建設`],
+        title: `第六任校長李玉林接任，推動警衛室興建與擴建教室防音空調`,
+        summary: `李玉林校長於民國 83 年 8 月接任第六任校長，完成警衛室、公共廣播、運動場整建，並為增建普通及專科教室接續導入噪音防制與空調工程。`,
+        items: [
+          `83.08 李玉林先生接任第六任校長。`,
+          `84.06 改善公共廣播系統及辦公室設備，警衛室興建完成。`,
+          `85.11 運動場整建完工。`,
+          `86.01 增建普通教室、專科教室各兩間及廁所一間。`,
+          `86.12 改建普通、專科教室噪音防制工程及水電空調工程。`
+        ],
+        meaning: `延續黃添城校長任內建立的防音基礎，李玉林校長讓新增建的普通與專科教室同步享有隔音空調與友善校園管理。`
+      },
+      {
+        id: `y1998`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 87 年 8 月（1998.08）`,
+        shortRoc: `民87`,
+        year: `1998`,
+        decade: `76–95年`,
+        cats: [`校長`, `建設`],
+        title: `第七任校長謝逢章接任，小班制增班並啟動教室 e 化更新`,
+        summary: `謝逢章校長任內長達十一年，因應降低班級人數政策增建教室，持續更新飲水、配電、水生植物池、電腦教室及自然科 e 化與圖書館 e 化設備。`,
+        items: [
+          `87.08 謝逢章先生接任第七任校長。`,
+          `88.05–10 配合降低班級人數增班增建教室、防音空調與廁所改建工程；89.09 午餐貨梯完工。`,
+          `91–93 年 更新飲水設備、修復圍牆、川堂樓梯與排水溝改善，建置視聽廣播系統。`,
+          `94.03–09 充實自然音樂設備（含水生植物池）、C棟隔熱屋頂、電腦教室設備更新。`,
+          `95.05–07 新設綜合遊戲器材、A棟及廚房防水隔熱屋頂、自然科教室 e 化設備。`
+        ],
+        meaning: `從 94 年的水生植物池與電腦更新，到 95 年自然科教室 e 化，溪海國小在千禧年後穩步結合生態觀察與資訊數位教學。`
+      },
+      {
+        id: `y2007`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 96 年 10 月（2007.10）`,
+        shortRoc: `民96`,
+        year: `2007`,
+        decade: `96–105年`,
+        cats: [`沿革`, `特色`, `建設`],
+        title: `50 週年校慶暨圖書館 e 化，啟動種稻體驗與讀報教育`,
+        summary: `96 年 4 月完成圖書館 e 化與 B 棟防水隔熱，10 月隆重慶祝創校 50 週年；緊接著於 97 年展開「種稻體驗」與「讀報教育」雙軌特色活動，奠定今日食農與閱讀雙核心。`,
+        items: [
+          `96.04 前庭柏油路面更新、B棟防水隔熱屋頂、空調主機改善、圖書館 e 化設備。`,
+          `96.10 溪海國小 50 週年校慶（吳建清校友擔任籌備會主任委員）。`,
+          `97 年 啟動「種稻體驗活動」、「讀報教育活動」與廁所整建工程。`
+        ],
+        meaning: `民國 97 年的種稻與讀報活動意義非凡，象徵溪海國小正式將在地農事文化與閱讀素養融入校本課程。`
+      },
+      {
+        id: `y2009`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 98 年 8 月（2009.08）`,
+        shortRoc: `民98`,
+        year: `2009`,
+        decade: `96–105年`,
+        cats: [`校長`, `建設`],
+        title: `第八任校長鄭惠欽接任，更新教室多媒體與運動球場`,
+        summary: `鄭惠欽女士接任第八任校長，任內推動辦公室與綜合球場整建，並全面更新教室多媒體教學設備，為後續閱讀大獎與多元展能鋪路。`,
+        items: [
+          `98.08 鄭惠欽女士接任第八任校長。`,
+          `98 年 完成辦公室整建、綜合球場整建及教室多媒體設備更新。`
+        ],
+        meaning: `鄭惠欽校長任內（98–104 年）是溪海國小品牌形塑與全國性教育大獎爆發的黃金六年。`
+      },
+      {
+        id: `y2010`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 99 年 6 月（2010.06）`,
+        shortRoc: `民99`,
+        year: `2010`,
+        decade: `96–105年`,
+        cats: [`特色`, `建設`],
+        title: `玉山圖書館落成，「愛閱溪海」心臟空間誕生`,
+        summary: `民國 99 年 6 月玉山圖書館正式落成啟用，溫馨明亮的閱讀空間大幅提升孩子閱讀動機，成為「愛閱溪海」特色品牌最堅實的基地。`,
+        items: [`99.06 玉山圖書館落成啟用。`],
+        meaning: `玉山圖書館的落成直接帶動隔年民國 100 年閱讀亮點學校、101 年教育部閱讀磐石獎等全套全國級榮譽。`
+      },
+      {
+        id: `y2011`,
+        era: `stage2`,
+        eraLabel: `第二階段｜獨立設校與紮根期（民國 46–102 年 / 1957–2013）`,
+        roc: `民國 100 年 1 月－102 年（2011–2013）`,
+        shortRoc: `民100`,
+        year: `2011`,
+        decade: `96–105年`,
+        cats: [`特色`, `建設`, `沿革`],
+        title: `創設附設幼兒園、榮獲教育部閱讀磐石獎並建置未來教室`,
+        summary: `民國 100 年成立附設幼兒園、完成 PU 跑道與三樓禮堂興建，並獲閱讀亮點學校、桃園縣閱讀特色學校，101 年 5 月 23 日榮獲教育部閱讀磐石獎（部長蔣偉寧頒授）；102 年再獲親子天下樂讀學校並建置多功能未來教室。`,
+        items: [
+          `100.01 PU 跑道整建完工；正式成立溪海國小附設幼兒園。`,
+          `100.03 三樓禮堂興建；榮獲「教育部閱讀亮點學校」。`,
+          `101.05.23 榮獲「教育部閱讀磐石獎」（部長蔣偉寧頒授）。`,
+          `100.10 會議室完工；獲選桃園縣閱讀特色學校。`,
+          `102 年 獲選「親子天下樂讀學校」，並建置「多功能未來教室」。`
+        ],
+        meaning: `附設幼兒園的成立將教育照顧向下延伸，而閱讀磐石獎與未來教室則展現小校「閱讀為本、科技賦能」的雙翼飛躍。`
+      },
+      {
+        id: `y2014`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 103 年 6 月－12 月（2014）`,
+        shortRoc: `民103`,
+        year: `2014`,
+        decade: `96–105年`,
+        cats: [`沿革`, `特色`, `建設`],
+        title: `榮獲教育部教學卓越獎銀質獎，改制更名為「桃園市大園區溪海國民小學」`,
+        summary: `103 年 6 月榮獲教育部教學卓越獎銀質獎肯定；同年 12 月 25 日配合桃園縣升格直轄市，學校正式更名為「桃園市大園區溪海國民小學」。`,
+        items: [
+          `103.06 榮獲「教育部教學卓越獎銀質獎」。`,
+          `103 年 完成幼兒園室內遊樂設施建置。`,
+          `103.12.25 桃園縣升格直轄市，學校正式更名為「桃園市大園區溪海國民小學」。`
+        ],
+        meaning: `教學卓越銀質獎肯定教師團隊的深耕創新，而直轄市改制更名則宣告溪海邁入結合國際交流、數位學堂與生態永續的現代發展新紀元。`
+      },
+      {
+        id: `y2015`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 104 年 8 月－105 年（2015–2016）`,
+        shortRoc: `民104`,
+        year: `2015`,
+        decade: `96–105年`,
+        cats: [`校長`, `建設`],
+        title: `第九任校長蔡淑華接任，三樓風雨教室完工與校園無障礙升級`,
+        summary: `104 年 8 月三樓風雨教室完工，蔡淑華女士接任第九任校長；隨即全面推動無障礙校園環境、校門整修美化、未來教室軟體充實、多媒體伺服系統及節奏樂隊擴充。`,
+        items: [
+          `104.08 三樓風雨教室完工；蔡淑華女士接任第九任校長。`,
+          `104.12 充實未來教室軟體及設備。`,
+          `105.06–08 校門整修暨環境美化、活動中心內部設施與運動場周邊舖面整平。`,
+          `105.09 校園多媒體管理伺服系統建置、午餐廚房設備更新、老舊廁所整建、改善無障礙校園環境、幼兒園遊戲室整修。`,
+          `105.11 節奏樂隊設備擴充。`
+        ],
+        meaning: `風雨教室與無障礙環境讓大園多風多雨的沿海氣候下，學童依然擁有安全的活動與展演空間。`
+      },
+      {
+        id: `y2017`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 106 年 6 月－10 月（2017）`,
+        shortRoc: `民106`,
+        year: `2017`,
+        decade: `106–115年`,
+        cats: [`特色`, `沿革`, `建設`],
+        title: `與韓國新明初等學校締結姊妹校，歡慶創校 60 週年校慶`,
+        summary: `106 年 6 月跨越國界與韓國梁山市新明初等學校締結姊妹校；10 月新跑道落成啟用並於 10 月 21 日舉辦 60 週年校慶（全校擴展至 17 班）。`,
+        items: [
+          `106.05 建置資訊融入教學設備。`,
+          `106.06 與韓國梁山市新明初等學校締結姊妹校。`,
+          `106.09–10 辦公室整建完工；運動場跑道整建工程落成啟用。`,
+          `106.10.21 盛大舉辦溪海國小 60 週年校慶（麥寬成主委、吳建清副主委、賴振輝總幹事籌辦，並留下珍貴甲子感言）。`
+        ],
+        meaning: `60 週年校慶不僅是跨世代校友的團聚，同年締約的台韓姊妹校更讓溪海的國際教育走向實質互訪與文化共學。`
+      },
+      {
+        id: `y2018`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 107 年 4 月－12 月（2018）`,
+        shortRoc: `民107`,
+        year: `2018`,
+        decade: `106–115年`,
+        cats: [`特色`, `建設`],
+        title: `智慧學校數位學堂啟用，再度赴韓深化姊妹校交流`,
+        summary: `107 年 4 月完成附設幼兒園增班整修，7 月添購「智慧學校數位學堂」教學設備；12 月 18 日至 23 日師生再赴韓國梁山市新明初等學校進行深化國際文化交流。`,
+        items: [
+          `107.04 附設幼兒園增班整修工程完工。`,
+          `107.07 智慧學校數位學堂教學設備添購。`,
+          `107.12 出訪韓國姊妹校深化跨文化交流（12 月 18 日至 23 日）。`
+        ],
+        meaning: `幼兒園增班顯示在地家長對溪海辦學口碑的信任，而數位學堂與赴韓報告則見證軟硬體並進。`
+      },
+      {
+        id: `y2019`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 108 年 1 月－109 年（2019–2020）`,
+        shortRoc: `民108`,
+        year: `2019`,
+        decade: `106–115年`,
+        cats: [`建設`, `特色`],
+        title: `視聽中心災後迅速復原，建置數位專科情境教室並獲生態銅銀牌`,
+        summary: `108 年 1 月視聽中心失火所幸無人傷亡，全校於 2 月迅速復原並強化消防安全；8 月完成數位專科情境教室；108–109 學年接連獲臺美生態學校銅牌與銀牌。`,
+        items: [
+          `108.01 視聽中心失火，所幸全體人員平安無人傷亡。`,
+          `108.02–06 完成災後復原整修工程與消防安全設備改善工程。`,
+          `108.08–10 建置數位專科情境教室設備，並完成教學大樓屋頂防水工程。`,
+          `109.02–06 兒童樂隊設備擴充、辦公室資訊設備建置更新；109.11 添購班級智慧教學設備。`
+        ],
+        meaning: `一場考驗化為校園安全與數位專科全面升級的契機，展現溪海團隊極高的危機應變與復原韌性。`
+      },
+      {
+        id: `y2021`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 110 年 2 月－12 月（2021）`,
+        shortRoc: `民110`,
+        year: `2021`,
+        decade: `106–115年`,
+        cats: [`建設`, `特色`],
+        title: `半戶外球場、無障礙電梯與「創客機器人與程式學習」齊備`,
+        summary: `民國 110 年迎來校園硬體大建設：集中式供應他校廚房設備、正門停車場與遊戲場改善、半戶外球場設置、新增無障礙電梯，並於 11 月增置創客機器人與程式學習設備。`,
+        items: [
+          `110.02 集中式供應他校廚房設備增置、電源改善工程。`,
+          `110.08 正門停車場地坪整建、兒童遊戲場改善工程。`,
+          `110.09 半戶外球場設置工程完工。`,
+          `110.11 創客機器人與程式學習設備增置；110.12 新增無障礙電梯工程。`
+        ],
+        meaning: `溪海廚房躍升為跨校集中式供餐樞紐，同時兼具創客程式教室與無障礙電梯，現代化校園機能臻於完備。`
+      },
+      {
+        id: `y2022`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 111 年 3 月－10 月（2022）`,
+        shortRoc: `民111`,
+        year: `2022`,
+        decade: `106–115年`,
+        cats: [`特色`, `建設`],
+        title: `食米學園青農割稻體驗與冷氣電力、直播廣播系統建置`,
+        summary: `111 年完成班班有冷氣電力改善、直播系統與半戶外球場擴充；7 月 22 日結合農糧署北區分署與青農陳士賢辦理食米學園割稻體驗，五十多位親子在稻浪中體會農夫辛勞。`,
+        items: [
+          `111.03 國家冷氣隊電力改善工程完工；111.06 直播系統暨校園廣播設備建置。`,
+          `111.07.22 結合農糧署北區分署與大賀良質米農場青農陳士賢，辦理「食米學園割稻體驗活動」。`,
+          `111.10 半戶外球場設施擴充工程完工。`
+        ],
+        meaning: `此場食米學園活動不僅讓學童認識桃園 3 號香米，更開啟學校與在地專業青農團隊長期共學的典範模式。`
+      },
+      {
+        id: `y2023`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 112 年（2023）`,
+        shortRoc: `民112`,
+        year: `2023`,
+        decade: `106–115年`,
+        cats: [`校長`, `特色`],
+        title: `林文勝校長履新，榮獲台美生態學校「綠旗」認證`,
+        summary: `民國 112 年現任校長林文勝先生就任，同年 9 月溪海國小取得台美生態學校「綠旗」認證，推動三大永續目標、可食地景轉植與智慧農業滴灌系統。`,
+        items: [
+          `112 年 林文勝校長就任現任校長，提出「走入田野的教育詩篇」與三大永續行動目標。`,
+          `112.09 取得台美生態學校「綠旗」認證，校園全面推動花田循環農藝與智慧農業感測。`
+        ],
+        meaning: `綠旗認證提醒師生持續實踐環境行動，也將「珍愛食物吃在地、健康生活要堅持、一起減廢愛地球」深植於各年級每日課程中。`,
+        openDefault: true
+      },
+      {
+        id: `y2024`,
+        era: `stage3`,
+        eraLabel: `第三階段｜直轄市改制與現代特色發展期（民國 103–115 年 / 2014–2026）`,
+        roc: `民國 113 年 7 月－115 年 8 月（2024–2026）`,
+        shortRoc: `民113–115`,
+        year: `2024`,
+        decade: `106–115年`,
+        cats: [`建設`, `沿革`],
+        title: `側門警衛室、多功能教室與「校史室修繕」延續七秩根基`,
+        summary: `113 至 115 年間持續精進校園空間：建置側門停車場與警衛室、整修操場周邊地坪、移除舊冷卻水塔並完成防水，並於 115 年 8 月修繕多功能球場與「校史室」，為七十週年留下珍貴見證。`,
+        items: [
+          `113.07 側門停車場暨校門警衛室工程完工。`,
+          `114.05–07 運動操場周邊地坪整修、中央空調冷卻水塔移除暨防水工程、多功能教室改善工程。`,
+          `115.07 老舊廁所改建工程；115.08 多功能球場修繕工程暨「校史室修繕工程」完工，典藏溪海校史文獻。`
+        ],
+        meaning: `從民國 39 年簡陋分校走到民國 115 年煥然一新的校史室與智慧生態校園，溪海國小在時代變遷中依然紮根鄉土、面向未來。`
+      }
+    ];
+
+    const ZHAN_DAILY = {
+      lunch: {
+        kicker: `口述現場 · 切片 01｜任教時期校園日常`,
+        title: `蒸籠裡的番薯與飯包`,
+        quote: `「那時候完全沒有營養午餐，也沒有廚房。學生和老師都一樣，自己帶飯包來學校，學校有蒸籠幫忙蒸飯包。家裡比較清寒的就帶番薯（台語稱蕃薯）來蒸，家境比較好的孩子，飯包裡才吃得到肉。」`,
+        note: `訪談中師長亦分享自身在雲林鄉下求學的對比記憶：當年雲林學童中午甚至還得走回家吃飽再走回學校上課；而溪海學子則透過學校設置的大蒸籠，在淡淡的米飯與番薯蒸氣中度過純樸的午間時光。`,
+        tags: [`自備飯包`, `公用蒸籠`, `蕃薯記憶`]
+      },
+      play: {
+        kicker: `口述現場 · 切片 02｜任教時期校園日常`,
+        title: `泥土操場與竹蜻蜓`,
+        quote: `「以前運動場全部都是泥土地，完全沒有現在看到的遊樂設施或 PU 跑道。下課的時候，小朋友就在泥土地上跳橡皮筋、玩紙牌、放竹蜻蜓，雖然簡樸卻玩得非常開心。」`,
+        note: `約莫一至兩年才舉辦一次全校運動會，經費募集全由地方自由樂捐，展現純樸農村相互成全的校風。`,
+        tags: [`泥土地操場`, `跳橡皮筋`, `竹蜻蜓`, `自由樂捐`]
+      },
+      teachers: {
+        kicker: `口述現場 · 切片 03｜任教時期校園日常`,
+        title: `外地租屋與熬夜編刊`,
+        quote: `「學校只有一間校長宿舍，外地來的老師全部都在學校旁邊租房子住。那時老師們感情很好，為了編印校刊，大家常常一起熬夜不回家。」`,
+        note: `在還沒有電腦排版的年代，老師們挑燈手工排版、校對與繪製插圖，也成為跨世代溪海教師最珍貴的革命情感。`,
+        tags: [`校長宿舍`, `校旁租屋`, `手工編刊`]
+      },
+      ethos: {
+        kicker: `口述現場 · 切片 04｜任教時期校園日常`,
+        title: `國立編譯館與尊師重道`,
+        quote: `「教材全部統一是國立編譯館編印的。當年老師管教嚴格，但家長對老師極為信任，從來不會為了管教來學校抗議，師生關係充滿敬意與溫暖。」`,
+        note: `這份農村社會尊師重道的底蘊，也成為校園敬立「至聖先師孔子像」與「感恩羊」雕塑的深層精神土壤。`,
+        tags: [`國立編譯館`, `親師信任`, `尊師重道`]
+      }
+    };
+
+    const ZHAN_COMPARE = [
+      { cat: `校園硬體`, dim: `校舍建築`, past: `昔｜平房聚落：全校皆為平房，完全沒有二樓建築；學校僅一間校長宿舍，外地教師須於校旁租屋。`, now: `今｜二層樓新校舍：教育改革時期拆除舊有平房教室，重新興建二層樓校舍，並歷經防音隔音空調與數位學堂全面升級。` },
+      { cat: `校園硬體`, dim: `操場與運動會`, past: `昔｜泥巴草地：運動場全是泥土地，無現代遊樂設施；約一至兩年才辦一次運動會，募款皆為自由樂捐。`, now: `今｜PU 跑道與半戶外球場：跑道全面翻新為現代化 PU 跑道，另有風雨教室與半戶外球場，晴雨皆宜。` },
+      { cat: `校園硬體`, dim: `校門與司令台`, past: `昔｜雙柱簡樸入口：早期校門僅為中央兩根柱子，構造十分簡單；舊式司令台亦頗為陽春。`, now: `今｜捐建美化門面：校門由第一屆校友麥寬成先生獨資捐建並美化；司令台依國家五年計畫興建主體並再行美化。` },
+      { cat: `教學與飲食`, dim: `上課制度與班級`, past: `昔｜二部制大班：教室嚴重不足，實施上午與下午輪流上課的「二部制」；全校 9 班，每班高達 55 人。`, now: `今｜正常全日制：教室量能充足，全面正常作息上課，並設有附設幼兒園，師生得以進行精緻化與雙語數位指導。` },
+      { cat: `教學與飲食`, dim: `午餐供應方式`, past: `昔｜蒸籠熱飯包：全校無廚房、無營養午餐，師生皆須自帶飯包或番薯交由學校蒸籠統一蒸熱。`, now: `今｜校園中央營養午餐：具備集中式跨校營養午餐供應與「食米學園」食農教育，照護學童健康與飲食素養。` },
+      { cat: `周邊與交通`, dim: `校外周邊環境`, past: `昔｜一望無際農田：校門口前沒有佳格食品，也沒有台富製藥，放眼望去整片都是耕作的稻田與農地。`, now: `今｜企業社區共榮：周邊工廠林立、地方轉型繁榮，包含佳格、科德寶、正隆紙廠等企業皆成為學校有力後盾。` },
+      { cat: `周邊與交通`, dim: `道路寬度與導護`, past: `昔｜窄路校內導護：門前馬路狹窄、車輛稀少，過去「導護只在學校裡面」，並無校外交通執勤需求。`, now: `今｜拓寬馬路與志工守護：馬路拓寬後車流量大且車速極快，每日仰賴熱心的校外導護志工堅守路口守護學童安全。` }
+    ];
+
+    const ZHAN_CAREER = [
+      {
+        title: `里程碑 01｜民國 51 年初任、58 年返校（至 75 年）：溪海國小班導師與總務主任`,
+        desc: `詹照南老師民國五十一年 4 月 10 日初到溪海短暫任教至同年 7 月 19 日，民國五十八年 9 月 6 日再返校任教至七十五年 2 月 24 日，擔任班導師（班上即有五十五名學生），後來也肩負起總務主任的行政重任。在平房校舍與泥地操場之間，他與同仁相處融洽，為溪海校務打下紮實基礎。`,
+        lesson: `核心心法：初入校園便不計較繁簡，與同事並肩熬夜編刊、照顧五十五位學子，建立深厚教育初心。`
+      },
+      {
+        title: `里程碑 02｜溪海練功期：李主任託付公文，獨創四大分類法`,
+        desc: `當年李教導主任直接將一大疊公文放在他桌上。他沒有推辭，而是自行摸索將公文分為「教導、訓導、人事、總務」四大類逐一擬稿簽辦，培養出扎實的行政判斷力與統籌能力。`,
+        lesson: `核心心法：「把多做事當作練功」，繁瑣公文反而是磨練格局的最佳教材。`
+      },
+      {
+        title: `里程碑 03｜轉調山東國小：梁漢民主任讚譽有加的公文功底`,
+        desc: `後來轉調山東國小服務時，憑藉在溪海磨出的公文分類與簽辦實力，讓山東國小梁漢民主任讚嘆連連，成為校務推動的重要支柱。`,
+        lesson: `核心心法：在第一線基層學校練就的基本功，走到任何學校都能立刻派上用場。`
+      },
+      {
+        title: `里程碑 04｜研習升遷趣聞：誤以為成「無業遊民」的開缺驚魂`,
+        desc: `參加校長儲訓研習結業之際，曾有過看榜單時誤以為自己沒有被派任、險些變成「無業遊民」的趣味插曲，隨後順利迎來開缺派任，至今談起仍令人莞爾。`,
+        lesson: `核心心法：懷抱平常心與幽默感面對職涯關卡，機會總會在準備好的人面前展開。`
+      },
+      {
+        title: `里程碑 05｜榮任校長與退休：64 歲提前一年退休，仍心繫溪海`,
+        desc: `榮任山東國小校長後致力辦學，64 歲選擇提前一年退休，安居和平里。走過一甲子依然關心溪海國小發展，應允七十週年校慶回校與師生切蛋糕同慶。`,
+        lesson: `核心心法：一朝溪海人，一生教育情；祝福同仁身心平安喜樂，期勉學弟妹各展長才回饋社會。`
+      }
+    ];
+
+    const ZHAN_DRAWERS = {
+      ed: {
+        label: `【教導類公文簽辦筆記】`,
+        text: `面對如山般堆上桌的公文，詹校長將國立編譯館教材領發、校刊編印與校務評鑑文件統一歸入「教導」匣中，擬妥簽稿後再分發給各承辦老師接手。因為事必躬親、條理分明，連最繁複的公文擬稿與校務評鑑也能迎刃而解。`
+      },
+      st: {
+        label: `【訓導類公文簽辦筆記】`,
+        text: `涵蓋校內導護秩序、學生生活常規、衛生整潔與運動會籌辦。當年馬路狹窄車少，導護只在校園內執勤；公文歸類清晰，讓各項校園活動與安全規範順利推動。`
+      },
+      hr: {
+        label: `【人事類公文簽辦筆記】`,
+        text: `處理教師研習進修、考績調升、外地教師報到與教育局貼榜事宜。從初任教師到校長儲訓開缺，每一份人事公文都見證了教育前輩踏實守法的風範。`
+      },
+      ga: {
+        label: `【總務類公文簽辦筆記】`,
+        text: `掌理校舍平房修繕、公用大蒸飯箱維護、自由樂捐運動會經費及校產管理。這些實務歷練讓他在總務主任任內練就全方位行政眼界，成為日後掌舵一校的穩固基石。`
+      }
+    };
+
+    const KEEPSAKE_QUOTES = [
+      `祝溪海國小七十週年校慶快樂！感謝師長如燈火般的春風化雨，願雙鳳凰木下的學弟妹各展長才、飲水思源。`,
+      `七十年來從平房蒸籠到生態綠旗與雙語智慧，溪海始終是大園最溫暖的育才搖籃。生日快樂！`,
+      `與飛機賽跑的孩子正展翼高飛！祝福溪海全體師生身心平安喜樂，繼續寫下下一個精彩的百年校史。`,
+      `感恩歷任校長與師長一甲子的守成與創新，祝賀溪海國小七十週年校運昌隆、桃李滿天下！`
+    ];
+
+    const CORRIDOR_ERAS = {
+      e1: {
+        label: `民國 45–55 年 · 泥土地操場與二部制平房`,
+        title: `創校草創與蒸籠歲月`,
+        tags: [`全校 9 班 · 每班 55 人`, `教室不足採二部制`, `雙柱簡樸校門`],
+        text: `民國 45 年創校（46 年獨立設校）後，民國 51 年初任 · 58 年返校任教的詹照南老師記憶最深的，是校門外一望無際的稻田與全校僅有的九間平房。那時沒有廚房也沒有營養午餐，師生自帶飯包由學校大蒸籠統一蒸熱；清寒孩子帶番薯，寬裕些的飯包裡才看得到肉。下課時操場全是泥土地，孩子們在上面跳橡皮筋、玩紙牌、放竹蜻蜓。`,
+        quote: `「學校僅有一間校長宿舍，外地老師都在校旁租屋；為了編印校刊，大家常一起熬夜不回家，那時的師生與同仁感情非常單純濃厚。」—— 詹照南校長`
+      },
+      e2: {
+        label: `民國 66–72 年 · 甲乙丙三班制與城鄉人口流向轉折`,
+        title: `竹竿棒球、18 班盛況與人口外流`,
+        tags: [`甲乙丙 3 班 50 餘人`, `竹竿打棒球與行軍遠足`, `黃添城主任初任見證 18→12 班`],
+        text: `第 21 屆劉健勳里長難忘當年甲、乙、丙三班每班 50 餘位同學，竹竿打棒球、紅藍隊騎馬打仗、海邊遠足與需四人抬的厚重蒸籠。同時民國 66 年 8 月黃添城主任初抵溪海任訓導主任，見證台灣經濟起飛、農村人口流向都市及工廠，至 72 年暑假學校由 18 班減至 12 班、行政縮編為兩處。`,
+        quote: `「日式的老校舍，掃不完落葉的高大鳳凰木，兩指敬禮升旗唱國歌……前樹後蔭，啟蒙受教時的母校景物，記憶猶新。」—— 第 21 屆校友 劉健勳里長`
+      },
+      e3: {
+        label: `民國 80–83 年 · 第五任黃添城校長掌舵時期`,
+        title: `經濟起飛建設與全校隔音空調防音工程`,
+        tags: [`黃添城第五任校長`, `全校防音空調教室`, `中央廚房午餐開辦`],
+        text: `事隔八年後，黃添城先生於民國 80 年奉令重返溪海擔任第五任校長（兩度服務合計九年）。適逢台灣經濟奇蹟經費充裕，學校全面充實設備、更新校舍、整建操場排水護坡並於 80 年 11 月開辦中央廚房營養午餐；最重大變革則是防制國際機場起降噪音的防音工程，全校全面改裝為隔音空調教室。`,
+        quote: `「當收穫與成就降臨的時候，流下的汗水嘗在嘴裡都是甜的。」—— 第五任校長 黃添城`
+      },
+      e4: {
+        label: `民國 81–87 年 · 省教育廳小而美時期`,
+        title: `十二班小而美的革命情感`,
+        tags: [`全校 12 班 · 350+ 人`, `全縣特優營養午餐`, `橘藍對抗運動會`],
+        text: `花木扶疏搭配白色教室建築，全校 12 班人情味濃厚。李玉林校長信任授權、張明侃主任與梅芳姐成就連年全縣「特優」營養午餐；莊錦欣等年輕教師挑燈手工編印校刊，運動會橘藍甲乙聯隊吶喊跳躍；劉慧貞主任與鄒嵐主任更從此落地生根二十餘載，下班一起包水餃聯誼如大家庭。`,
+        quote: `「教育之道無他，唯愛與榜樣而已。夜幕中一間間燈火通明的教室，大家在乎的是對教育的熱忱與投入。」—— 張明侃校長／鄒嵐主任`
+      },
+      e5: {
+        label: `民國 96–106 年 · 半百聚首至甲子榮耀綻放`,
+        title: `玉山圖書館、閱讀磐石與 17 班甲子校慶`,
+        tags: [`全校 17 班 · 490+ 人`, `閱讀磐石 × 教學卓越銀質`, `台韓姊妹校締結`],
+        text: `96 年 50 週年校慶後，97 年啟動種稻與讀報教育，99 年玉山圖書館落成，100 年成立幼兒園並獲閱讀亮點學校，101 年榮獲教育部閱讀磐石獎，103 年再獲教學卓越獎銀質獎並更名桃園市大園區溪海國小；106 年更跨越國界締結韓國新明初等學校姊妹校，歡慶 60 週年大慶。`,
+        quote: `「許多學生長大成家立業，小孩又一一進入溪海就讀，成就教育百年樹人，因為這個故事，還要繼續寫下去。」—— 劉慧貞主任`
+      },
+      e6: {
+        label: `民國 108–115 年 · 永續綠旗與校史室修繕`,
+        title: `臺美生態綠旗與雙鳳凰木重現迎七秩`,
+        tags: [`108銅→109銀→112綠旗`, `智慧農業 IoT 澆灌`, `雙鳳凰木重現 · 校史室修繕`],
+        text: `歷經 108 視聽中心火警迅速復原，溪海於 108 學年獲臺美生態學校銅牌、109 銀牌、110–111 學年及 112 年林文勝校長任內取得綠旗認證。校園推動花田循環農藝、「溪旺小農」魚菜共生、智慧澆灌與食米學園；曾失去一株的鳳凰木亦補植重現雙蔭，並於 115 年 8 月完成校史室修繕迎向七秩。`,
+        quote: `「以創意生活與三大永續行動，讓土地成為孩子最真實的教室，扎根本土、眺望國際。」—— 林文勝校長`
+      }
+    };
+
+    const TRIBUTES_DATA = [
+      {
+        id: `t-huang`,
+        author: `黃添城 校長`,
+        subtitle: `溪海國小第五任校長（66–72 年訓導主任，80–83 年校長，合計服務 9 年）`,
+        role: `歷任校長與師長轉任校長`,
+        theme: `辦學績效與未來期許`,
+        isPrincipal: true,
+        badge: `第五任校長｜兩度進出溪海共九年 · 推動全校防音空調工程`,
+        title: `〈六十週年感言：九年溪海歲月與一甲子新猷〉`,
+        excerpt: `回顧過去，在我一生服務教育的生涯中，服務溪海國小算是第二長的歲月，前後兩次進出，合計九年（僅次於服務新街國小十一年）。`,
+        echo: `黃校長特別憶及民國 66 年與 80 年兩度服務溪海的歷史轉折，並期許因應 21 世紀數位化與大數據時代；此後溪海建置智慧學堂、創客程式與 IoT 智慧澆灌系統，正印證這份前瞻視野。`,
+        paragraphs: [
+          `時光飛逝，記得 50 週年校慶才過沒多久，溪海國小又要迎接 60 週年校慶，十年蛻變，經過歷任校長、老師、家長、志工、校友、學生及社會賢達人士的努力，溪海國小又一次展現全新的風貌，讓人刮目相看，可喜可賀！`,
+          `回顧過去，在我一生服務教育的生涯中，服務溪海國小算是第二長的歲月，前後兩次進出，合計九年（僅次於服務新街國小十一年）。因此，印象也至為深刻。`,
+          `第一次來溪海是民國 66 年 8 月，擔任訓導主任，第一年校長是李清木校長，次年李校長他調，由王偉校長接任。因當時台灣經濟剛在起飛，農村人口流向都市及工廠，學生數逐年減少，學校班級數也因而每年減一班，至民國 72 年暑假，已由 18 班減至 12 班，學校行政組織由三處（教務、訓導、總務）縮編為兩處（教導、總務），我因此成為超額主任，不得不奉令他調。當時因經費拮据，學校可謂慘淡經營。`,
+          `事隔八年，第二次又奉令於民國 80 年再回溪海任校長職務，此時台灣經濟突飛猛進，社會上呈現一片欣欣向榮的景象，被譽為經濟奇蹟，學校也因為經費較充裕，進而充實設備、更新校舍及諸多硬體工程，其中尤以防制國際機場飛機起降的防音工程，全校教室全面改裝為隔音空調教室為最大改變。`,
+          `合計九年的溪海生涯，由於有同仁的勠力同心及團隊合作，學生的努力學習及各方熱心協助，雖然有辛酸、有困難，但更有歡欣鼓舞的時刻，當收穫與成就降臨的時候，流下的汗水嘗在嘴裡都是甜的。`,
+          `六十年一甲子，剛好是人生中的壯年巔峰期，代表溪海現在是教育卓然有成的極盛時期。遙想當年自初創時的慘淡經營，到之後的一段成長過程，至今日的茁壯而開花結果，這中間，不知經過多少教師的奉獻，多少熱心教育的家長、校友、地方仕紳的努力協助，以及教育主管官員的支持，才有今日輝煌成果，才有一批批優秀的學生從這裡培養出來。到今天畢業的校友何止萬千，他們每一個都是國家社會的好人才，像種子般撒播在世界的每個角落，成為推動社會進步的一份子。這些都是溪海人的驕傲，校友無不以溪海為榮。`,
+          `值此溪海 60 大慶這個歡慶的時刻，我衷心期盼，溪海再次向前邁開大步，開創新局，展現新猷。我們知道世界局勢不斷在變，21 世紀是全方位的數位化、重視大數據的時代，學校經營必須因應時代的變遷、社會的需要、社區的環境與資源，提供學生最佳的學習情境；教師也需要與時俱進，對學生因勢利導，因才施教，不只重視一般知識的學習，更要注重生活知識的吸收、良好習慣的養成，以培育出國家社會未來的好國民、好公民、好人才。`,
+          `最後，祝福溪海國小校運昌隆，六十大壽生日快樂，全校師生健康快樂，教育有成，學業進步。`
+        ]
+      },
+      {
+        id: `t-mai`,
+        author: `麥寬成`,
+        subtitle: `第一屆校友 · 60 週年校慶籌備會主任委員`,
+        role: `校友與籌備會`,
+        theme: `辦學績效與未來期許`,
+        isPrincipal: false,
+        badge: `第一屆校友 · 常年獨資捐建校門並年贊助 50+ 萬社團經費`,
+        title: `〈甲子風華 薪火相傳〉`,
+        excerpt: `一艘船之所以能如此穩當的航行六十個年頭，當然必須要有很好的掌舵者，也要有一群最佳的水手共同配合。`,
+        echo: `六十週年期許「每一顆種子都能成為支撐台灣的大樹」；七十週年麥董事長仍持續每年贊助逾五十萬元支持多元社團，並獨資美化校門。`,
+        paragraphs: [
+          `欣逢母校溪海國小創校 60 年校慶，我身為第一屆校友，又擔任校慶活動主任委員，責任重大，幸而有賴全體師生通力合作，歷屆校友及全體家長一起動員，地方各界共襄盛舉，得以順利展開一系列的慶祝活動，至為感激。`,
+          `母校創校 60 周年，本人和全校師生、全體家長以及畢業校友一樣，都感到無比的興奮。60 年來物換星移，溪海國小薪火相傳，不論是在硬體方面的校區建築、教學設備或是在軟體方面的師資、教育理念上，都不斷充實與擴充，使得溪海成為大園地區小朋友最快樂學習成長的園地，同時也從這裡培育出無數的畢業校友，大家在各行各業中發展，成為社會上的優秀人才。`,
+          `一艘船之所以能如此穩當的航行六十個年頭，當然必須要有很好的掌舵者，也要有一群最佳的水手共同配合，正如本校創立六十年，感謝歷任校長的精心擘劃，師生們共同的辛勤耕耘，地方鄉里的熱誠支持，才能呈現出今日的面貌。`,
+          `一甲子 60 年是一個里程碑，也是一個蓄勢待發的新起點。期許溪海國小有著更美好的將來，希望每一顆由溪海傳遞出去的種子，都會在台灣社會上茁壯，成為支撐台灣的大樹。冀望各級長官，地方賢達，歷屆校友，本著關懷教育的初衷，繼續給予溪海國小支持。`,
+          `最後，誠摯地祝福母校校運昌隆，生日快樂，也祝福所有與會貴賓們與溪海的校友、師生們身體健康、萬事如意。`
+        ]
+      },
+      {
+        id: `t-wu`,
+        author: `吳建清`,
+        subtitle: `校友 · 50 週年主委暨 60 週年校慶籌備會副主任委員`,
+        role: `校友與籌備會`,
+        theme: `童年風景與校園記憶`,
+        isPrincipal: false,
+        badge: `民國 96 年 50 週年籌備主委 · 民國 106 年 60 週年副主委`,
+        title: `〈母校點滴在心頭 溪海六十現風華〉`,
+        excerpt: `小時候打著赤腳走在碎石田埂的上學路，和同學嬉鬧的情景歷歷在目，幾十年的溪海同窗至今都成了至交老友。`,
+        echo: `從 50 週年到 60 週年「連結起彼此溪海人的感情線」，成為 70 週年校友會與地方鄉親跨越世代緊密相挺的根基。`,
+        paragraphs: [
+          `106 年是我們母校邁入第 60 的一個重要時刻，106 年 10 月 21 日，母校即將要歡度 60 週年大慶，在這個屬於我們溪海的大日子，所有溪海學子，不管是在校生或校友，都應回校團聚慶賀的日子。`,
+          `溪海六十年對我個人來說也是感情深厚，意義長遠。小時候打著赤腳走在碎石田埂的上學路，和同學嬉鬧的情景歷歷在目，畢業後各自按部就班的升學或工作就業，和同班同學幾十年來保持聯絡互動，在那資訊軟硬體均未完善的年代，實屬難得，而幾十年的溪海同窗至今都成了至交老友。`,
+          `民國 96 年，經大家推舉擔任了 50 週年紀念校慶的籌備會主任委員，在籌辦的過程中連結了更多校友的感情，也找回了更多的友誼，此時此刻身為 60 週年校慶籌備會副主任委員的我更是要誠摯的邀請大家，一定要回母校參加 60 週年校慶，看看滋養我們的學校、教誨我們的師長和親愛的學弟妹們，更藉著這次的機會連結起彼此溪海人的感情線，凝聚溪海的向心力。`,
+          `人生難得，珍惜一切。記得大家相互邀約我們 10 月 21 日溪海國小見！`
+        ]
+      },
+      {
+        id: `t-lai`,
+        author: `賴振輝`,
+        subtitle: `校友 · 家長會長暨 60 週年校慶籌備會總幹事`,
+        role: `校友與籌備會`,
+        theme: `辦學績效與未來期許`,
+        isPrincipal: false,
+        badge: `畢業近 30 年校友 · 104 年起任家長會長後接任 60 週年總幹事`,
+        title: `〈溪海六十 築夢踏實〉`,
+        excerpt: `在系列活動及校友連繫的過程中，我發現了許多傑出的校友，世界上都有許多的溪海人在努力耕耘、服務的足跡。`,
+        echo: `文中讚許「閱讀磐石獎與教學卓越獎」，更期許「更創新的思維」；隨後溪海接連推動智慧食農與臺美生態學校綠旗認證，正印證這份創新。`,
+        paragraphs: [
+          `歲月悠悠，溪海一甲子了。因為有歷任校長的深耕及領導，加上教學團隊認真且無私的付出，學校奠定了紥實的根基，也讓溪海不斷的茁壯，造就健康活力、感恩關懷及創新卓越的校園。學校也在歷任校長帶領及教師團隊的努力之下，陸續獲得了閱讀磐石獎及教學卓越獎的肯定，近來在音樂教育、科學教育及國際教育更是倍受矚目。`,
+          `時光匆匆，轉眼間，我也畢業近 30 年。非常感謝母校師長於就學期間的諄諄教誨，時時的關心叮嚀。同學們流連於校園各角落的身影猶歷歷在目，溪海國小對我而言，就是一個充滿回憶及情感的地方。`,
+          `承蒙大家厚愛，在 104 年起我也擔任學校家長會會長，2 年期滿後也接任 60 週年校慶籌備會總幹事，為我們的母校 60 歲生日貢獻一己之力。在系列活動及校友連繫的過程中，我發現了許多傑出的校友，他們在社會各界發光、發熱，讓溪海國小也以他們為榮。如今，世界上都有許多的溪海人在努力耕耘、服務的足跡，讓我們把大家都找回來，來參加這一甲子的生日派對，見見師長，見見同學，讓大家在喜悅中話當年。`,
+          `在母校 60 週年校慶之際，謹祝母校以更穩健的步伐，更創新的思維，邁向另一個 60 年。甲子溪海 卓爾不凡。`
+        ]
+      },
+      {
+        id: `t-liu-jx`,
+        author: `劉健勳`,
+        subtitle: `第 21 屆（民國 67 年）校友 · 溪海里里長`,
+        role: `校友與籌備會`,
+        theme: `童年風景與校園記憶`,
+        isPrincipal: false,
+        badge: `第 21 屆畢業校友 · 地方里長見證校園百年樹人`,
+        title: `〈溪海甲子展風華〉`,
+        excerpt: `日式的老校舍，掃不完落葉的高大鳳凰木，兩指敬禮升旗唱國歌……前樹後蔭，啟蒙受教時的母校景物，記憶猶新。`,
+        echo: `文中念念不忘的高大鳳凰木，曾在校史更迭間失去一株；迎向七十週年時校方用心補植，再次恢復「雙鳳凰木」相伴校園的畫面。`,
+        paragraphs: [
+          `欣逢溪海母校 60 週年盛大校慶，榮幸參與，內心充滿感恩與懷念，喜悅興奮不已。`,
+          `我是第 21 屆，民國 67 年畢業校友。回想童年的溪海求學，甲、乙、丙 3 班每班多達 50 餘位同學，清晨揹書包帶便當走路到學校，不准講方言（閩南語），用竹竿打棒球，橡皮筋跳繩，運動會的紅隊、藍隊騎馬打仗對抗，期盼行軍式的海邊遠足，學校旁溪流豐盛的地瓜、蔬菜、雞蛋野餐，需四人抬的厚重蒸籠，撿拾共匪傳單交給老師（不准偷看內容）。日式的老校舍，掃不完落葉的高大鳳凰木，兩指敬禮升旗唱國歌……前樹後蔭，啟蒙受教時的母校景物，師長的教誨身影，記憶猶新，歷歷在目。`,
+          `甲子傳承，感謝溪海國小歷任師長們的認真教學，培育眾多各行業的菁英傑出校友，見證現今舒適的上課環境，完備一流的教學設施，豐富多元的學習，亮麗整潔的校園。母校不斷的茁壯及精緻進步，真是令人高興感動。`,
+          `特別感謝蔡淑華校長帶領的辛苦籌備慶典團隊與眾多校友的熱烈支持，讓溪海國小 60 週年校慶得以展現璀燦風華，再創巔峰。`,
+          `祝願：溪海母校 生日快樂！校運昌隆！師長、學長、學弟妹，所有「溪海人」平安、健康、幸福、喜樂。`
+        ]
+      },
+      {
+        id: `t-chang`,
+        author: `張明侃 校長`,
+        subtitle: `中原國小校長 · 民國 86–87 年溪海國小總務主任`,
+        role: `歷任校長與師長轉任校長`,
+        theme: `教學熱忱與革命情感`,
+        isPrincipal: true,
+        badge: `民國 86–87 年省教育廳時期總務主任（當時全校 12 班）`,
+        title: `〈美好的記憶、無限的感懷〉`,
+        excerpt: `「教育之道無他，唯愛與榜樣而已。」在這群姐姐妹妹們的身上（當然還有兩位帥哥），我看見如此動人的光彩。`,
+        echo: `當年李玉林校長信任授權、嬌妹阿姨與護姨梅芳姐成就全縣「特優」午餐，以及點名麗禎、慧貞、秀梅、吟青、嵐妹等夥伴的情誼，成為溪海師長世代口耳相傳的佳話。`,
+        paragraphs: [
+          `一甲子的歲月久不久？六十年的光陰長不長？我們溪海國小佇立在桃園市的西北隅，長久以來，為地方樹德育才、樂群惠眾，培養優秀的下一代，如今一轉眼也邁向建校六十週年的紀念大日，在此緬懷所有過去為這塊土地辛苦耕耘、默默付出的教育先進、地方父老、師生家長，因為您們的識見宏卓、認真經營，才能為學校奠定良好的基礎；同時也感謝淑華校長、嘉彬會長，因為你們的帶領，讓學校承先啟後、發光發亮。今日的溪海國小無論是在硬體環境的建設、或者在教學效能的展現、或是師生優異的表現…都拿出一張漂亮的成績單，讓曾經身為這裡一份子的我感動不已，謝謝您們的辛勞，讓我們溪海國小如此不同！`,
+          `我是在民國 86 年至 87 年間奉派至這裡擔任總務主任，當時還是台灣省教育廳的時代，學校校長、主任都是由縣市政府直接作業，派令指派到校就任。或許是緣份、或許是命中註定，我就這樣與溪海結緣，記得當時全校才 12 班，全校上上下下從校長、主任、到老師、工友都是以女性居多，我就這樣和一群很棒的姐姐妹妹們渡過兩年快樂的時光，如今雖已事隔廿年了，但許多事還歷歷在目，感謝校長李玉林的充份授權與信任指導，讓我能快速的成長；感謝嬌妹阿姨的協助，讓總務工作能很快的就緒；感謝護姨梅芳姐的幫忙，那幾年我們學校的午餐，可都是全縣評鑑為「特優」的佳績；感謝優秀的教師群：麗禎、慧貞、秀梅、吟青、嵐妹、阿本、昭勇…，因為大家的認真投入，展現溪海優異的辦學績效，讓我在多年之後，還深深以曾經身為這裡一份子為榮，「教育之道無他，唯愛與榜樣而已。」在這群姐姐妹妹們的身上（當然還有兩位帥哥），我看見如此動人的光彩，時光或許會流逝、記憶或許會淡忘，但是溪海校園中每一個身影，讓我深刻的銘印在心…`,
+          `欣逢溪海國小建校六十週年校慶，在此以感恩的心，謝謝曾經與我一同打拼工作夥伴，共同回味過去的美好，同時也以無限歡欣的心情，祝福我們溪海國小校運昌隆、祝福所有老朋友、新朋友家庭和樂幸福美滿。衷心的期盼所有的師生、家長、校友，勿忘前人篳路藍縷的辛勞、勿忘我們曾經擁有的夢想，掌握人生方向、堅持目標、秉持校訓，做一個頂天立地的溪海人，為自己、為母校再創造一個光榮的世紀。`
+        ]
+      },
+      {
+        id: `t-chuang`,
+        author: `莊錦欣 校長`,
+        subtitle: `上湖國小校長 · 民國 85 年初任溪海教師`,
+        role: `歷任校長與師長轉任校長`,
+        theme: `教學熱忱與革命情感`,
+        isPrincipal: true,
+        badge: `民國 85 年暑假分發初任教師（四年級導師）· 蔡淑華校長師傅傳承`,
+        title: `〈回首來時路，感恩溪海情〉`,
+        excerpt: `幾位年輕教師負責編輯校刊，未時興電腦排版，必須手工編輯及繪製插圖。經過不知多少夜晚的挑燈夜戰，培養出深厚的革命情感。`,
+        echo: `莊校長特別提及「蔡淑華校長是我校長培育班的師傅校長」，見證師傅領進門與溪海特色課程結合社區發展、邁向卓越的跨校教育情緣。`,
+        paragraphs: [
+          `民國八十五年暑假，剛踏出師範學院校門，因從中台灣改分發回桃園，原抱定到山之巔抑是海之角的學校服務。上天眷顧，因緣際會分發至溪海國小，開啟我教學生涯的首頁。`,
+          `猶記當時溪海國小是座落於大園郊區的十二班學校，校內花木扶疏，綠意盎然，搭配白色的教室建築，著實是一所小而美、小而精緻的學校。初任教師的我，雖然略顯青澀，但帶著滿腔的豪情壯志與滿腹的教育信念，面對一群四年級純樸天真的孩子，就此擺開架式、大展身手。每天迎面而來的是不同的挑戰與體驗，確實戰戰兢兢且具新鮮感。當時非常感謝能與志同道合的溪海夥伴們一起打拼、一起努力，大家相處有如兄弟姊妹，溫馨和諧的校風及濃厚的人情味，讓我的初任教師生活顯得既充實又愉快！`,
+          `印象深刻的是，我們幾位年輕教師負責編輯校刊，當時未時興電腦排版，必須手工編輯及繪製插圖。經過不知多少夜晚的挑燈夜戰，終於將校刊付梓，順利完成使命，除個人能力成長外，也因而培養出深厚的革命情感。`,
+          `另一件讓我難忘的事，運動會時採橘藍分組大對抗，一到六年級甲班聯隊對抗將帽子反戴的乙班聯隊，雖然平時同事及孩子間的情感都不錯，當同場競技時，舉凡大隊接力、拔河及趣味競賽，無不使出渾身解數，當仁不讓！教師則顯得比孩子更加興奮及緊張，在場邊又叫又跳，吶喊到聲嘶力竭……。當聯隊獲勝時，老師及學生們都高興到騰空跳躍起來！`,
+          `當時年輕氣盛，下課時常與學生一同在籃球場上競技，揮灑青春。有一次因耍帥帶球上籃，學生因防守被我撞飛出去，造成瘀青受傷，讓我深感愧疚及心疼不已！此情此景，仍令我印象深刻，難以忘懷！`,
+          `凡走過必留下美好回憶，雖在溪海服務的時間不長，兵役結束後就調回離家較近的國小，不過非常感恩在溪海服務期間的李玉林校長、謝逢章校長、鍾自妹主任（山東國小退休校長）及張明侃主任（中原國小校長）等長官的提攜與鼓勵，讓我在教育的路途中更堅定自己的步伐；感謝為孩子教育犧牲奉獻的溪海夥伴一路扶持、攜手偕行，讓我在教學之路不覺孤單；另要謝謝我在溪海所教過的學生，謝謝你們陪老師一同歡樂、一同成長！`,
+          `蔡淑華校長是我校長培育班的師傅校長，經由她及歷任校長的勠力經營，溪海國小逐漸從優質邁向卓越，學校特色課程結合社區發展，成為孩子的學習樂園！`,
+          `最後，要誠摯的祝福溪海國小校運昌隆，六十週年生日快樂！`
+        ]
+      },
+      {
+        id: `t-liu-hz`,
+        author: `劉慧貞 主任`,
+        subtitle: `溪海國小資深教師（實習生入校服務滿 24 年）`,
+        role: `溪海教師與主任群`,
+        theme: `教學熱忱與革命情感`,
+        isPrincipal: false,
+        badge: `60 週年時已歷經第三個逢十年校慶 · 見證 12 班增至 17 班`,
+        title: `〈溪海我的家〉`,
+        excerpt: `許多學生慢慢長大成人，一個個成家立業，小孩又一一進入溪海就讀，成就教育百年樹人，一代接一代。`,
+        echo: `一句「因為這個故事，還要繼續寫下去」，正是十年後籌備七十週年校慶與數位典藏牆最溫柔的註腳。`,
+        paragraphs: [
+          `時光荏苒，在溪海迎來了第三個逢十年校慶。還記得當年自己從師範學院畢業，以實習生的身份分發進入溪海擔任教職，彷彿才是昨天的事情，一轉眼竟已邁入第二十四個年頭了！`,
+          `常在工作之餘聊起過去的點滴，除了懷念過去一同努力過的同事，想念一個個調皮搗蛋的小蘿蔔頭之外，每每體悟到，這個陪我走過半個人生的學校，不但可以說是我生活的重心，更是我生命記憶中最美的篇章。`,
+          `回想初到溪海，從十二班三百五十幾個學生，逐年增加到十七班四百九十多個學生。從九年一貫的示範學校，一路歷經數任校長，到閱讀磐石學校、教育部閱讀亮點學校，在當時資深的老師帶領下，培養出革命的情感，在教學上資源分享、互通有無，辦活動時相互支援；課餘包水餃啖美食、打球辦聯誼，宛如一個大家庭，所有過往，至今都是甜蜜的回憶。`,
+          `在溪海的日子，我經歷了生命中最重要的結婚、生子階段，都在溪海的好同事陪伴下，伴我一一走過。我家的孩子也進入這樣美好的讀書環境求學，感謝受到優秀的老師啟蒙教導，有健全的身心發展，凡事不用我們操心。在人生的旅途中，有真性情的好友同仁分享喜怒哀樂，一起為教育貢獻自己的心力，共同教學相長。也見許多學生慢慢長大成人，個個事業有成，成為社會棟樑，一個個成家立業，小孩又一一進入溪海就讀，成就教育百年樹人，一代接一代。`,
+          `在我心中認定，溪海就是我的家，下一次的逢十校慶，也許已成為退休的溪海人。此時此刻，溪海的六十校慶，有幸見證溪海一甲子的風華，想藉簡短的文字，說出我的感謝，謝謝溪海的過去到現在的一切，也祝溪海的未來，在所有師生的努力下，繼續寫下屬於你我的故事，因為這個故事，還要繼續寫下去。`
+        ]
+      },
+      {
+        id: `t-zou`,
+        author: `鄒嵐 主任`,
+        subtitle: `溪海國小輔導主任（民國 81 年起服務逾 25 載）`,
+        role: `溪海教師與主任群`,
+        theme: `教學熱忱與革命情感`,
+        isPrincipal: false,
+        badge: `民國 81 年起從代理教師、正式教師至主任 · 第 39 屆三甲導師`,
+        title: `〈溪海六十 生日快樂〉`,
+        excerpt: `夜幕中一間間燈火通明的辦公室、教室，忙碌的身影在校園裡穿梭，大家在乎的不是上班時間長短，而是對教育的熱忱與投入。`,
+        echo: `將偏鄉小校淬鍊出「精緻有品的校園文化」，當外賓為生態綠旗與閱讀亮點讚嘆時，「身為溪海人，就是一種驕傲！」`,
+        paragraphs: [
+          `在時光流轉中，一甲子的春夏秋冬悄然而過，溪海國小六十歲了。`,
+          `我是在民國八十一年來到溪海服務，服務期間從擔任代理教師到成為正式教師，再到擔任主任職務，算算陪著溪海也逾三分之一的歲月了。`,
+          `還記得初到溪海時，第一年擔任導師，帶的是三年甲班（第三十九屆畢業生），班上四十幾個調皮搗蛋的小蘿蔔頭，讓我的教學生涯初體驗，每天都充滿了不同的挑戰，雖然有苦有累，但更多的卻是成長與喜悅。溪海雖是偏鄉小學，但樸實的人文風情，精緻有品的校園文化，讓我一待就是二十五個年頭，也早已以溪海人自居了。`,
+          `除了學校優美的環境與活潑可愛的學生之外，當然還有一群共同為溪海奮鬥打拼的教育夥伴，班級導師放學後常留學生下來進行課業輔導，假日裡也常有行政同仁及老師到學校處理校務或級務，如果遇到學校要辦理活動時，夜幕中一間間燈火通明的辦公室、教室，忙碌的身影在校園裡穿梭，更是常有的景象。大家在乎的不是上班時間長短，或有無休假，而是對教育的熱忱與投入，是一份付出，也是一種感動，溪海的優良文化是所有曾參與過的同仁所形塑的，因此，每當聽到外賓衷心的讚嘆時，身為溪海人，就是一種驕傲！`,
+          `欣逢溪海國小六十週年校慶，對一個人而言，一甲子的歲月，有很多精彩的人生回憶，對一個學校而言，六十年則代表桃李滿園的豐收喜悅，最後，僅以此短文和最誠摯的心，祝福溪海國小六十週年生日快樂，校運昌隆！`
+        ]
+      },
+      {
+        id: `t-chen`,
+        author: `陳欣禮 主任`,
+        subtitle: `溪海國小學務主任（服務滿 14 年）`,
+        role: `溪海教師與主任群`,
+        theme: `辦學績效與未來期許`,
+        isPrincipal: false,
+        badge: `14 年前夏天初任導師，後接行政並任學務主任`,
+        title: `〈溪海六十慶花甲 活力奔馳展風華〉`,
+        excerpt: `若說緣份是天注定，那麼我相信到溪海是上天對我最好的安排。`,
+        echo: `六十週年時提醒「守成及創新」，後續在健康促進（「健康小玩子」樂樂棒球與體能遊戲）及食農教育中充分體現活力與創新。`,
+        paragraphs: [
+          `恭喜溪海國小六十歲了，歷經一甲子的歲月，培育無數優秀人才，在這個特別的日子，不免俗的要向溪海國小說聲：「溪海國小六十歲生日快樂。」`,
+          `十四年前的夏天，我來到溪海國小服務，溪海國小是個鄉村型的學校，學生純樸有禮、家長親切熱心，再加上環境優美的校景，造就了溪海快樂祥和的校園文化，讓人深深的喜歡這個地方。`,
+          `回想剛來溪海的情景，那影像歷歷在目，一開始人生地不熟的我，還好有學校同事及家長的幫忙，讓我能漸漸熟悉溪海這個環境，更感謝我教導過的學生們，因為和你們一起成長，讓我的教職生涯更加豐富，若說緣份是天注定，那麼我相信到溪海是上天對我最好的安排。`,
+          `剛來到溪海時是擔任導師的職務，那也是我和學生相處最密切的一段時光，接著陸續接觸了許多行政業務，在今年擔任了學務主任一職，算一算在溪海也有十幾年的時間，期間雖然有辛苦、有挫折，但能和一群志同道合的夥伴共同為溪海打拚，我想再多的辛苦都是值得的。`,
+          `走過一甲子著實不容易，在我們緬懷前人的蓽路藍縷時，更需時時提醒自己如何守成及創新，如此才能再創溪海另一六十風華。`
+        ]
+      }
+    ];
+
+    const SAMPLE_GUESTBOOK = [
+      { role: `溪海國小校友`, author: `第 28 屆校友 林○○`, coord: `雙鳳凰木與校園記憶`, msg: `最懷念下課後在鳳凰木下奔跑的時光，還有飛機飛過操場上空的轟隆聲。祝溪海七十週年校慶快樂！` },
+      { role: `現任／退休師長`, author: `退休教師 張老師`, coord: `師恩與同窗情誼`, msg: `難忘當年全校十二班大家一起熬夜編校刊、課餘包水餃的革命情感，願溪海故事繼續溫暖寫下去。` },
+      { role: `在校學弟妹與家長`, author: `四年甲班 家長`, coord: `生態綠旗與食農體驗`, msg: `孩子帶回家親手種的小黃瓜和食米學園飯糰，眼裡閃耀著對土地的珍惜與自信，謝謝溪海師長團隊！` }
+    ];
+
+    /* ============================================================
+       STATE MANAGEMENT (Persisted via window.notebookAppApi)
+       ============================================================ */
+
+    /* ---------- Optimized helpers (added) ---------- */
+    const $ = (id) => document.getElementById(id);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+    const debounce = (fn, ms = 150) => { let timer; return (...a) => { clearTimeout(timer); timer = setTimeout(() => fn(...a), ms); }; };
+    const escapeHtml = (s) => String(s ?? ``).replace(/[&<>"']/g, (c) => ({ "&": `&amp;`, "<": `&lt;`, ">": `&gt;`, '"': `&quot;`, "'": `&#39;` }[c]));
+    // Chart.js: lazy-load only when a chart is actually needed (was a blocking <script> in <head>)
+    let chartJsPromise = null;
+    function loadChartJs() {
+      if (typeof Chart !== `undefined`) return Promise.resolve();
+      if (!chartJsPromise) {
+        chartJsPromise = new Promise((resolve, reject) => {
+          const s = document.createElement(`script`);
+          s.src = `https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js`;
+          s.defer = true;
+          s.onload = resolve; s.onerror = () => reject(new Error(`Chart.js 載入失敗`));
+          document.head.appendChild(s);
+        }).catch((e) => { chartJsPromise = null; throw e; });
+      }
+      return chartJsPromise;
+    }
+    let chartsRequested = false;
+    function requestCharts() {
+      if (chartsRequested) return;
+      chartsRequested = true;
+      loadChartJs().then(() => initCharts()).catch(() => { /* 圖表載入失敗時保留文字內容，不阻塞頁面 */ });
+    }
+
+    let appState = {
+      activeTab: `museum`,
+      iotMoisture: 34,
+      iotTemp: 11,
+      zhanCard: {
+        role: `溪海國小校友`,
+        name: ``,
+        msg: `祝溪海國小七十週年校慶快樂！感謝師長如燈火般的春風化雨，願雙鳳凰木下的學弟妹各展長才、飲水思源。`
+      },
+      guestbookEntries: []
+    };
+
+    let keepsakeIdx = 0;
+    let sampleGbIdx = 0;
+    let timelineOpenMap = {};
+    let tributeOpenMap = { 't-huang': true };
+    let chartDensity = null;
+    let chartScale = null;
+
+    function getCssVar(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    // Debounced persist: slider / typing used to call setAppState on every single input event
+    let persistTimer = null;
+    function persistState() {
+      clearTimeout(persistTimer);
+      persistTimer = setTimeout(async () => {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          try { await window.notebookAppApi.setAppState(appState); } catch (e) { /* silent fallback */ }
+        }
+      }, 250);
+    }
+
+    /* ============================================================
+       NAVIGATION & PORTAL TABS
+       ============================================================ */
+    function switchPortalTab(tabKey, skipPersist) {
+      const valid = [`museum`, `zhan`, `tribute`, `principals`];
+      if (!valid.includes(tabKey)) tabKey = `museum`;
+      appState.activeTab = tabKey;
+
+      valid.forEach((k) => {
+        const btn = document.getElementById(`tab-btn-${k}`);
+        const panel = document.getElementById(`panel-${k}`);
+        const isCurrent = k === tabKey;
+        if (btn) btn.setAttribute(`aria-selected`, isCurrent ? `true` : `false`);
+        if (panel) {
+          if (isCurrent) panel.classList.add(`is-active`);
+          else panel.classList.remove(`is-active`);
+        }
+      });
+
+      if (tabKey === `museum` || tabKey === `tribute`) requestCharts();
+      if (tabKey === `museum` && chartDensity) chartDensity.resize();
+      if (tabKey === `tribute` && chartScale) chartScale.resize();
+      if (tabKey === `principals`) {
+        history.replaceState(null, ``, `#principals`);
+      } else if (window.location.hash === `#principals`) {
+        history.replaceState(null, ``, window.location.pathname + window.location.search);
+      }
+
+      if (!skipPersist) persistState();
+    }
+
+    function openPrincipalsGalleryTab() {
+      switchPortalTab(`principals`);
+      window.scrollTo({ top: 0, behavior: `smooth` });
+    }
+
+    function scrollToEl(elId) {
+      const el = document.getElementById(elId);
+      if (el) el.scrollIntoView({ behavior: `smooth`, block: `start` });
+    }
+
+    function openPrincipalTributeInTab3() {
+      switchPortalTab(`tribute`);
+      tributeOpenMap[`t-huang`] = true;
+      const roleSel = document.getElementById(`trib-role-select`);
+      const themeSel = document.getElementById(`trib-theme-select`);
+      const searchIn = document.getElementById(`trib-search`);
+      if (roleSel) roleSel.value = `all`;
+      if (themeSel) themeSel.value = `all`;
+      if (searchIn) searchIn.value = ``;
+      filterTributes();
+      setTimeout(() => {
+        scrollToEl(`sec-t-wall`);
+      }, 60);
+    }
+
+    /* ============================================================
+       TAB 1: CROP CYCLES, IOT SIMULATOR & TIMELINE
+       ============================================================ */
+    function selectCropCycle(key, btnEl) {
+      const data = CROP_CYCLES[key];
+      if (!data) return;
+
+      document.querySelectorAll(`[data-crop-key]`).forEach((b) => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const titleEl = document.getElementById(`crop-title`);
+      const descEl = document.getElementById(`crop-desc`);
+      const cellsEl = document.getElementById(`phenology-cells`);
+
+      if (titleEl) titleEl.textContent = data.title;
+      if (descEl) descEl.textContent = data.desc;
+      if (cellsEl) {
+        let html = ``;
+        for (let m = 1; m <= 12; m++) {
+          let cls = `season-cell`;
+          if (data.peak.includes(m)) cls += ` is-peak`;
+          else if (data.prep.includes(m)) cls += ` is-prep`;
+          html += `<span class="${cls}" title="${m}月">${m}</span>`;
+        }
+        cellsEl.innerHTML = html;
+      }
+    }
+
+    function syncMoistureFromSlider(val) {
+      const num = Math.max(10, Math.min(90, Number(val) || 34));
+      const inEl = document.getElementById(`input-moisture`);
+      if (inEl) inEl.value = num;
+      appState.iotMoisture = num;
+      updateIotStatus();
+      persistState();
+    }
+
+    function syncMoistureFromNumber(val) {
+      const num = Math.max(10, Math.min(90, Number(val) || 34));
+      const slEl = document.getElementById(`slider-moisture`);
+      if (slEl) slEl.value = num;
+      appState.iotMoisture = num;
+      updateIotStatus();
+      persistState();
+    }
+
+    function syncTempFromSlider(val) {
+      const num = Math.max(5, Math.min(36, Number(val) || 11));
+      const inEl = document.getElementById(`input-temp`);
+      if (inEl) inEl.value = num;
+      appState.iotTemp = num;
+      updateIotStatus();
+      persistState();
+    }
+
+    function syncTempFromNumber(val) {
+      const num = Math.max(5, Math.min(36, Number(val) || 11));
+      const slEl = document.getElementById(`slider-temp`);
+      if (slEl) slEl.value = num;
+      appState.iotTemp = num;
+      updateIotStatus();
+      persistState();
+    }
+
+    function updateIotStatus() {
+      const box = document.getElementById(`iot-status-box`);
+      if (!box) return;
+      const m = appState.iotMoisture;
+      const t = appState.iotTemp;
+      const irrigating = m < 40;
+      const tempNote = t <= 14
+        ? `氣溫 ${t}°C：寒流低溫有助甘王草莓累積糖分，呈現紅潤甘甜果實。`
+        : t >= 28
+          ? `氣溫 ${t}°C：高溫日照較強，宜留意遮蔭與蒸散水量。`
+          : `氣溫 ${t}°C：溫和日照適合植株生長與田間生態觀察。`;
+
+      if (irrigating) {
+        box.classList.remove(`is-standby`);
+        box.textContent = `模擬灌溉已啟動 ON（土壤濕度 ${m}% 低於 40% 門檻）· ${tempNote}`;
+      } else {
+        box.classList.add(`is-standby`);
+        box.textContent = `系統待機監測中 OFF（土壤濕度 ${m}% 水分充足）· ${tempNote}`;
+      }
+    }
+
+    function renderYearTrack() {
+      const track = document.getElementById(`tl-year-track`);
+      if (!track) return;
+      track.innerHTML = TIMELINE_DATA.map((node) => {
+        const cls = node.highlight ? `year-pill is-cinnabar` : `year-pill`;
+        return `<button type="button" class="${cls}" data-action="jump-timeline" data-id="${node.id}" ">${node.year} ${node.shortRoc}</button>`;
+      }).join(``);
+    }
+
+    function jumpToTimelineNode(nodeId) {
+      const eraSel = document.getElementById(`tl-era-select`);
+      const catSel = document.getElementById(`tl-cat-select`);
+      const searchIn = document.getElementById(`tl-search`);
+      if (eraSel) eraSel.value = `all`;
+      if (catSel) catSel.value = `all`;
+      if (searchIn) searchIn.value = ``;
+      timelineOpenMap[nodeId] = true;
+      filterTimeline();
+      const card = document.getElementById(`tl-card-${nodeId}`);
+      if (card) card.scrollIntoView({ behavior: `smooth`, block: `center` });
+    }
+
+    function filterTimeline() {
+      const era = document.getElementById(`tl-era-select`)?.value || `all`;
+      const cat = document.getElementById(`tl-cat-select`)?.value || `all`;
+      const kw = (document.getElementById(`tl-search`)?.value || ``).trim().toLowerCase();
+
+      const filtered = TIMELINE_DATA.filter((n) => {
+        if (era !== `all` && n.era !== era) return false;
+        if (cat !== `all` && !n.cats.includes(cat)) return false;
+        if (kw) {
+          const hay = `${n.roc} ${n.year} ${n.title} ${n.summary} ${n.items.join(` `)} ${n.meaning}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const countEl = document.getElementById(`tl-count-label`);
+      if (countEl) countEl.textContent = `共顯示 ${filtered.length} 個校史節點（總收錄 ${TIMELINE_DATA.length} 個節點）`;
+
+      const container = document.getElementById(`tl-list-container`);
+      if (!container) return;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state"><strong>找不到符合條件的校史紀錄</strong><span>請嘗試清空關鍵字或點選下方按鈕重設篩選條件。</span><button type="button" class="btn btn-sm" data-action="reset-timeline">重設所有篩選條件</button></div>`;
+        return;
+      }
+
+      let lastStage = ``;
+      let html = ``;
+      filtered.forEach((n) => {
+        if (n.eraLabel !== lastStage) {
+          html += `<div class="timeline-stage-banner">${n.eraLabel}</div>`;
+          lastStage = n.eraLabel;
+        }
+        const isOpen = !!timelineOpenMap[n.id];
+        const cardCls = n.highlight ? `timeline-card is-cinnabar` : `timeline-card`;
+        const tagsHtml = n.cats.map((c) => `<span class="tag">${c}</span>`).join(``);
+        const itemsHtml = n.items.map((it) => `<li>${it}</li>`).join(``);
+
+        html += `
+          <article class="${cardCls}" id="tl-card-${n.id}">
+            <div class="timeline-card-head">
+              <div>
+                <div class="tag-row" style="margin-bottom: var(--space-xs);">
+                  <span class="tag ${n.highlight ? `is-cinnabar` : `is-moss`}">${n.roc}</span>
+                  ${tagsHtml}
+                </div>
+                <h3 class="timeline-title">${n.title}</h3>
+              </div>
+              <button type="button" class="btn btn-sm" data-action="toggle-timeline" data-id="${n.id}" ">
+                ${isOpen ? `收合細節` : `展開史料 (${n.items.length})`}
+              </button>
+            </div>
+            <p class="washi-note">${n.summary}</p>
+            <div class="timeline-details" ${isOpen ? `` : `hidden`}>
+              <strong>完整校史條目紀錄</strong>
+              <ul class="bullet-list">${itemsHtml}</ul>
+              <div class="tribute-echo-box"><strong>歷史意義與脈絡解讀：</strong>${n.meaning}</div>
+            </div>
+          </article>
+        `;
+      });
+
+      container.innerHTML = html;
+    }
+
+    function toggleTimelineCard(id) {
+      timelineOpenMap[id] = !timelineOpenMap[id];
+      // In-place toggle: previously this rebuilt all 24 cards via filterTimeline(),
+      // losing scroll position and button focus on every click.
+      const card = $(`tl-card-${id}`);
+      if (!card) { filterTimeline(); return; }
+      const details = card.querySelector(`.timeline-details`);
+      const btn = card.querySelector(`[data-action="toggle-timeline"]`);
+      const node = TIMELINE_DATA.find((n) => n.id === id);
+      if (details) details.hidden = !timelineOpenMap[id];
+      if (btn) btn.textContent = timelineOpenMap[id] ? `收合細節` : `展開史料 (${node ? node.items.length : 0})`;
+    }
+
+    function toggleAllTimeline(openState) {
+      TIMELINE_DATA.forEach((n) => {
+        timelineOpenMap[n.id] = openState;
+      });
+      filterTimeline();
+    }
+
+    function resetTimelineFilters() {
+      const eraSel = document.getElementById(`tl-era-select`);
+      const catSel = document.getElementById(`tl-cat-select`);
+      const searchIn = document.getElementById(`tl-search`);
+      if (eraSel) eraSel.value = `all`;
+      if (catSel) catSel.value = `all`;
+      if (searchIn) searchIn.value = ``;
+      filterTimeline();
+    }
+
+    /* ============================================================
+       TAB 2: ZHAN ZHAONAN ORAL HISTORY INTERACTIONS
+       ============================================================ */
+    function selectDailySlice(key, btnEl) {
+      const item = ZHAN_DAILY[key];
+      if (!item) return;
+
+      document.querySelectorAll(`#sec-z-daily .selector-item`).forEach((b) => b.setAttribute(`aria-selected`, `false`));
+      if (btnEl) btnEl.setAttribute(`aria-selected`, `true`);
+
+      const k = document.getElementById(`zhan-daily-kicker`);
+      const t = document.getElementById(`zhan-daily-title`);
+      const q = document.getElementById(`zhan-daily-quote`);
+      const n = document.getElementById(`zhan-daily-note`);
+      const tg = document.getElementById(`zhan-daily-tags`);
+
+      if (k) k.textContent = item.kicker;
+      if (t) t.textContent = item.title;
+      if (q) q.textContent = item.quote;
+      if (n) n.textContent = item.note;
+      if (tg) tg.innerHTML = item.tags.map((x) => `<span class="tag">${x}</span>`).join(``);
+    }
+
+    function filterCompare(cat, btnEl) {
+      document.querySelectorAll(`#sec-z-compare .btn`).forEach((b) => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const rows = cat === `all` ? ZHAN_COMPARE : ZHAN_COMPARE.filter((r) => r.cat === cat);
+      const tbody = document.getElementById(`zhan-compare-tbody`);
+      if (!tbody) return;
+      tbody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${r.dim}</strong><br><span class="washi-label">${r.cat}</span></td>
+          <td>${r.past}</td>
+          <td>${r.now}</td>
+        </tr>
+      `).join(``);
+    }
+
+    function selectZhanCareer(idx, btnEl) {
+      const m = ZHAN_CAREER[idx];
+      if (!m) return;
+      document.querySelectorAll(`#sec-z-craft .detail-folio .btn`).forEach((b) => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const t = document.getElementById(`zhan-career-title`);
+      const d = document.getElementById(`zhan-career-desc`);
+      const l = document.getElementById(`zhan-career-lesson`);
+      if (t) t.textContent = m.title;
+      if (d) d.textContent = m.desc;
+      if (l) l.textContent = m.lesson;
+    }
+
+    function selectFilingDrawer(key, btnEl) {
+      const d = ZHAN_DRAWERS[key];
+      if (!d) return;
+      document.querySelectorAll(`#sec-z-craft .iot-panel .btn`).forEach((b) => b.classList.remove(`is-active`));
+      if (btnEl) btnEl.classList.add(`is-active`);
+
+      const box = document.getElementById(`zhan-drawer-note`);
+      if (box) {
+        box.innerHTML = `<span class="washi-label">${d.label}</span><p class="washi-note">${d.text}</p>`;
+      }
+    }
+
+    function updateKeepsakePreview(shouldPersist) {
+      const role = document.getElementById(`card-role`)?.value || `溪海國小校友`;
+      const name = (document.getElementById(`card-name`)?.value || ``).trim();
+      const msg = (document.getElementById(`card-msg`)?.value || ``).trim() || KEEPSAKE_QUOTES[0];
+
+      appState.zhanCard = { role, name, msg };
+
+      const pRole = document.getElementById(`preview-role`);
+      const pMsg = document.getElementById(`preview-msg`);
+      const pAuth = document.getElementById(`preview-author`);
+
+      if (pRole) pRole.textContent = role;
+      if (pMsg) pMsg.textContent = msg;
+      if (pAuth) pAuth.textContent = `敬賀人：${name || role}`;
+
+      if (shouldPersist) persistState();
+    }
+
+    function cycleKeepsakeQuote() {
+      keepsakeIdx = (keepsakeIdx + 1) % KEEPSAKE_QUOTES.length;
+      const msgEl = document.getElementById(`card-msg`);
+      if (msgEl) msgEl.value = KEEPSAKE_QUOTES[keepsakeIdx];
+      updateKeepsakePreview(true);
+    }
+
+    function copyKeepsakeToGuestbook() {
+      const role = document.getElementById(`card-role`)?.value || `溪海國小校友`;
+      const name = (document.getElementById(`card-name`)?.value || ``).trim() || role;
+      const msg = (document.getElementById(`card-msg`)?.value || ``).trim();
+
+      switchPortalTab(`tribute`);
+      const gbRole = document.getElementById(`gb-role`);
+      const gbAuth = document.getElementById(`gb-author`);
+      const gbMsg = document.getElementById(`gb-message`);
+      if (gbRole) {
+        gbRole.value = role === `在校學弟妹` ? `在校學弟妹與家長` : role === `和平里與地方鄉親` ? `溪海里與地方鄉親` : role;
+      }
+      if (gbAuth) gbAuth.value = name;
+      if (gbMsg) gbMsg.value = msg;
+      setTimeout(() => {
+        scrollToEl(`sec-t-guestbook`);
+      }, 60);
+    }
+
+    /* ============================================================
+       TAB 3: MEMORY CORRIDOR, 10 TRIBUTES & GUESTBOOK
+       ============================================================ */
+    function selectCorridorEra(key, btnEl) {
+      const item = CORRIDOR_ERAS[key];
+      if (!item) return;
+      document.querySelectorAll(`#sec-t-corridor .selector-item`).forEach((b) => b.setAttribute(`aria-selected`, `false`));
+      if (btnEl) btnEl.setAttribute(`aria-selected`, `true`);
+
+      const lbl = document.getElementById(`corridor-era-label`);
+      const t = document.getElementById(`corridor-title`);
+      const tg = document.getElementById(`corridor-tags`);
+      const tx = document.getElementById(`corridor-text`);
+      const q = document.getElementById(`corridor-quote`);
+
+      if (lbl) lbl.textContent = item.label;
+      if (t) t.textContent = item.title;
+      if (tg) tg.innerHTML = item.tags.map((x) => `<span class="tag">${x}</span>`).join(``);
+      if (tx) tx.textContent = item.text;
+      if (q) q.textContent = item.quote;
+    }
+
+    function filterTributes() {
+      const role = document.getElementById(`trib-role-select`)?.value || `all`;
+      const theme = document.getElementById(`trib-theme-select`)?.value || `all`;
+      const kw = (document.getElementById(`trib-search`)?.value || ``).trim().toLowerCase();
+
+      const filtered = TRIBUTES_DATA.filter((t) => {
+        if (role !== `all` && t.role !== role) return false;
+        if (theme !== `all` && t.theme !== theme) return false;
+        if (kw) {
+          const hay = `${t.author} ${t.subtitle} ${t.title} ${t.excerpt} ${t.echo} ${t.paragraphs.join(` `)}`.toLowerCase();
+          if (!hay.includes(kw)) return false;
+        }
+        return true;
+      });
+
+      const countEl = document.getElementById(`trib-count-label`);
+      if (countEl) countEl.textContent = `目前顯示 ${filtered.length} 篇甲子感言（共收錄 ${TRIBUTES_DATA.length} 篇）`;
+
+      const grid = document.getElementById(`trib-grid`);
+      if (!grid) return;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="empty-state"><strong>找不到符合條件的感言文獻</strong><span>可點選下方按鈕恢復全部 10 篇感言顯示。</span><button type="button" class="btn btn-sm" data-action="reset-tributes">重設篩選</button></div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map((t) => {
+        const isOpen = !!tributeOpenMap[t.id];
+        const cardCls = t.isPrincipal ? `tribute-card is-principal` : `tribute-card`;
+        const fullHtml = t.paragraphs.map((p) => `<p>${p}</p>`).join(``);
+        return `
+          <article class="${cardCls}">
+            <div class="tag-row">
+              <span class="tag ${t.isPrincipal ? `is-cinnabar` : `is-moss`}">${t.role}</span>
+              <span class="tag">${t.theme}</span>
+            </div>
+            <div>
+              <h3 class="tribute-author">${t.author}</h3>
+              <p class="washi-note">${t.subtitle}</p>
+            </div>
+            <h4 class="tribute-article-title">${t.title}</h4>
+            <p class="washi-note">${t.badge}</p>
+            <blockquote class="pull-quote" style="font-size: 0.94rem;">${t.excerpt}</blockquote>
+            <div class="tribute-echo-box"><strong>甲子期許 × 七秩印證：</strong>${t.echo}</div>
+            <div>
+              <button type="button" class="btn btn-sm" data-action="toggle-tribute" data-id="${t.id}" ">
+                ${isOpen ? `收合完整感言` : `閱讀完整感言全文 (${t.paragraphs.length} 段)`}
+              </button>
+            </div>
+            <div class="tribute-fulltext" ${isOpen ? `` : `hidden`}>
+              ${fullHtml}
+            </div>
+          </article>
+        `;
+      }).join(``);
+    }
+
+    function toggleTributeText(id) {
+      tributeOpenMap[id] = !tributeOpenMap[id];
+      const card = document.querySelector(`[data-action="toggle-tribute"][data-id="${id}"]`)?.closest(`.tribute-card`);
+      if (!card) { filterTributes(); return; }
+      const full = card.querySelector(`.tribute-fulltext`);
+      const btn = card.querySelector(`[data-action="toggle-tribute"]`);
+      const item = TRIBUTES_DATA.find((x) => x.id === id);
+      if (full) full.hidden = !tributeOpenMap[id];
+      if (btn) btn.textContent = tributeOpenMap[id] ? `收合完整感言` : `閱讀完整感言全文 (${item ? item.paragraphs.length : 0} 段)`;
+    }
+
+    function toggleAllTributes(openState) {
+      TRIBUTES_DATA.forEach((t) => {
+        tributeOpenMap[t.id] = openState;
+      });
+      filterTributes();
+    }
+
+    function resetTributeFilters() {
+      const r = document.getElementById(`trib-role-select`);
+      const th = document.getElementById(`trib-theme-select`);
+      const kw = document.getElementById(`trib-search`);
+      if (r) r.value = `all`;
+      if (th) th.value = `all`;
+      if (kw) kw.value = ``;
+      filterTributes();
+    }
+
+    function renderGuestbook() {
+      const listEl = document.getElementById(`gb-list`);
+      const countEl = document.getElementById(`gb-count-label`);
+      const entries = appState.guestbookEntries || [];
+
+      if (countEl) countEl.textContent = `已收錄 ${entries.length} 則七十週年新撰迴響箋`;
+      if (!listEl) return;
+
+      if (entries.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            <strong>七十週年迴響牆靜候您的第一筆記憶</strong>
+            <span>左側可填寫您的身分、屆別與想對溪海說的話；若暫無靈感，也可點選「換一則參考祝詞」體驗排版與保存效果。</span>
+          </div>
+        `;
+        return;
+      }
+
+      // XSS fix: guestbook fields are user input and were interpolated raw into innerHTML.
+      // e.g. a message containing <img onerror=...> would have executed. All fields are now escaped.
+      listEl.innerHTML = entries.map((e) => `
+        <article class="guestbook-item">
+          <div class="tag-row">
+            <span class="tag is-moss">${escapeHtml(e.role)}</span>
+            <span class="tag">${escapeHtml(e.coord)}</span>
+            <span class="washi-label" style="margin-left: auto;">${escapeHtml(e.createdAt)}</span>
+          </div>
+          <strong>${escapeHtml(e.author)}</strong>
+          <p style="margin: 0;">${escapeHtml(e.message)}</p>
+        </article>
+      `).join(``);
+    }
+
+    function setGbFeedback(msg, isError) {
+      const fb = document.getElementById(`gb-feedback`);
+      if (!fb) return;
+      fb.textContent = msg;
+      if (isError) fb.classList.add(`is-error`);
+      else fb.classList.remove(`is-error`);
+    }
+
+    function fillSampleGuestbook() {
+      const s = SAMPLE_GUESTBOOK[sampleGbIdx % SAMPLE_GUESTBOOK.length];
+      sampleGbIdx += 1;
+      const r = document.getElementById(`gb-role`);
+      const a = document.getElementById(`gb-author`);
+      const c = document.getElementById(`gb-coord`);
+      const m = document.getElementById(`gb-message`);
+      if (r) r.value = s.role;
+      if (a) a.value = s.author;
+      if (c) c.value = s.coord;
+      if (m) m.value = s.msg;
+      setGbFeedback(`已填入參考祝詞範例，可直接編輯或點選「張貼至七十週年迴響牆」。`, false);
+    }
+
+    function postGuestbookEntry() {
+      const role = document.getElementById(`gb-role`)?.value || `溪海國小校友`;
+      const author = (document.getElementById(`gb-author`)?.value || ``).trim() || role;
+      const coord = document.getElementById(`gb-coord`)?.value || `七十週年校慶祝福`;
+      const message = (document.getElementById(`gb-message`)?.value || ``).trim();
+
+      if (message.length < 8) {
+        setGbFeedback(`感言內容請至少輸入 8 個字，讓您的溪海故事更完整。`, true);
+        return;
+      }
+
+      const nowStr = new Date().toLocaleDateString(`zh-TW`);
+      appState.guestbookEntries = [
+        { role, author, coord, message, createdAt: nowStr },
+        ...(appState.guestbookEntries || [])
+      ];
+
+      const msgEl = document.getElementById(`gb-message`);
+      if (msgEl) msgEl.value = ``;
+      setGbFeedback(`已將「${author}」的七十週年迴響箋張貼並保存！`, false);
+      renderGuestbook();
+      persistState();
+    }
+
+    function clearGuestbookEntries(btn) {
+      if ((appState.guestbookEntries || []).length === 0) {
+        setGbFeedback(`目前尚無自訂留言可清空。`, false);
+        return;
+      }
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `再點一次確認清空`;
+        setGbFeedback(`請再次點擊「再點一次確認清空」以移除所有自訂留言。`, true);
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `清空自訂留言`;
+      appState.guestbookEntries = [];
+      setGbFeedback(`已清空七十週年迴響牆的自訂留言。`, false);
+      renderGuestbook();
+      persistState();
+    }
+
+    function exportGuestbookTxt() {
+      const entries = appState.guestbookEntries || [];
+      let content = `桃園市大園區溪海國民小學 七十週年校慶迴響牆編校稿\n`;
+      content += `匯出時間：${new Date().toLocaleString(`zh-TW`)}\n`;
+      content += `====================================================\n\n`;
+      if (entries.length === 0) {
+        content += `（目前尚未新增迴響箋，以下附錄十篇甲子感言標題清單供編輯對照）\n`;
+        TRIBUTES_DATA.forEach((t, i) => {
+          content += `${i + 1}. ${t.author}｜${t.title}\n`;
+        });
+      } else {
+        entries.forEach((e, idx) => {
+          content += `[第 ${idx + 1} 則] ${e.author}（${e.role}｜${e.coord}｜${e.createdAt}）\n`;
+          content += `${e.message}\n\n`;
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `xihai_70th_guestbook.txt`
+        });
+        setGbFeedback(`已匯出刊物編校稿 xihai_70th_guestbook.txt。`, false);
+      } else {
+        setGbFeedback(`編校稿已備妥（共 ${entries.length} 則紀錄）。`, false);
+      }
+    }
+
+    /* ============================================================
+       CHARTS (Chart.js using Kiln CSS tokens)
+       ============================================================ */
+    function initCharts() {
+      if (typeof Chart === `undefined`) return;
+
+      const cMoss = getCssVar(`--data-1`);
+      const cCinnabar = getCssVar(`--data-2`);
+      const cSumi = getCssVar(`--data-3`);
+      const cOchre = getCssVar(`--data-4`);
+      const cGrid = getCssVar(`--outline-variant`);
+      const cText = getCssVar(`--on-surface-variant`);
+
+      const decLabels = [`39–55年`, `56–75年`, `76–95年`, `96–105年`, `106–115年`];
+      const decCounts = decLabels.map((lbl) => TIMELINE_DATA.filter((n) => n.decade === lbl).length);
+
+      const ctx1 = document.getElementById(`chart-timeline-density`);
+      if (ctx1) {
+        chartDensity = new Chart(ctx1, {
+          type: `bar`,
+          data: {
+            labels: [`民國 39–55 年`, `民國 56–75 年`, `民國 76–95 年`, `民國 96–105 年`, `民國 106–115 年`],
+            datasets: [{
+              label: `校史整理節點數`,
+              data: decCounts,
+              backgroundColor: [cOchre, cMoss, cCinnabar, cSumi, cMoss],
+              borderRadius: 6,
+              borderWidth: 0
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1, color: cText },
+                grid: { color: cGrid }
+              },
+              x: {
+                ticks: { color: cText },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+
+      const ctx2 = document.getElementById(`chart-class-scale`);
+      if (ctx2) {
+        chartScale = new Chart(ctx2, {
+          type: `line`,
+          data: {
+            labels: [`民國 55 年 (二部制平房)`, `民國 66 年 (18 班盛況)`, `民國 72 年 (人口外流縮編)`, `民國 85–87 年 (小而美時期)`, `民國 106 年 (甲子大慶)`],
+            datasets: [{
+              label: `全校班級數（班）`,
+              data: [9, 18, 12, 12, 17],
+              borderColor: cCinnabar,
+              backgroundColor: `rgba(245, 158, 11, 0.18)`,
+              pointBackgroundColor: cCinnabar,
+              pointBorderColor: `#060f1d`,
+              pointBorderWidth: 2,
+              fill: true,
+              borderWidth: 2.5,
+              pointRadius: 5,
+              tension: 0.28
+            }]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: { legend: { display: false } },
+            scales: {
+              y: {
+                beginAtZero: true,
+                max: 22,
+                ticks: { color: cText },
+                grid: { color: cGrid }
+              },
+              x: {
+                ticks: { color: cText },
+                grid: { display: false }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* ============================================================
+       INITIALIZATION & STATE RESTORE
+       ============================================================ */
+    function restoreFromState(saved) {
+      if (!saved || typeof saved !== `object`) return;
+
+      if (saved.activeTab) switchPortalTab(saved.activeTab, true);
+
+      if (typeof saved.iotMoisture === `number`) {
+        appState.iotMoisture = saved.iotMoisture;
+        const slM = document.getElementById(`slider-moisture`);
+        const inM = document.getElementById(`input-moisture`);
+        if (slM) slM.value = saved.iotMoisture;
+        if (inM) inM.value = saved.iotMoisture;
+      }
+      if (typeof saved.iotTemp === `number`) {
+        appState.iotTemp = saved.iotTemp;
+        const slT = document.getElementById(`slider-temp`);
+        const inT = document.getElementById(`input-temp`);
+        if (slT) slT.value = saved.iotTemp;
+        if (inT) inT.value = saved.iotTemp;
+      }
+      updateIotStatus();
+
+      if (saved.zhanCard && typeof saved.zhanCard === `object`) {
+        const cr = document.getElementById(`card-role`);
+        const cn = document.getElementById(`card-name`);
+        const cm = document.getElementById(`card-msg`);
+        if (cr && saved.zhanCard.role) cr.value = saved.zhanCard.role;
+        if (cn && typeof saved.zhanCard.name === `string`) cn.value = saved.zhanCard.name;
+        if (cm && typeof saved.zhanCard.msg === `string`) cm.value = saved.zhanCard.msg;
+        updateKeepsakePreview(false);
+      }
+
+      if (Array.isArray(saved.guestbookEntries)) {
+        appState.guestbookEntries = saved.guestbookEntries;
+        renderGuestbook();
+      }
+    }
+
+    async function initApp() {
+      TIMELINE_DATA.forEach((n) => {
+        if (n.openDefault) timelineOpenMap[n.id] = true;
+      });
+
+      selectCropCycle(`lily`, document.querySelector(`[data-crop-key="lily"]`));
+      updateIotStatus();
+      renderYearTrack();
+      filterTimeline();
+      filterCompare(`all`, document.querySelector(`#sec-z-compare .btn`));
+      filterTributes();
+      updateKeepsakePreview(false);
+      renderGuestbook();
+      // Charts load lazily: only when a chart canvas scrolls into view
+      if (`IntersectionObserver` in window) {
+        const chartObserver = new IntersectionObserver((entries) => {
+          if (entries.some((en) => en.isIntersecting)) { requestCharts(); chartObserver.disconnect(); }
+        }, { rootMargin: `200px` });
+        [`chart-timeline-density`, `chart-class-scale`].forEach((id) => { const c = $(id); if (c) chartObserver.observe(c); });
+      } else { requestCharts(); }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) restoreFromState(saved);
+        } catch (e) {
+          /* continue with defaults */
+        }
+        if (typeof window.notebookAppApi.notifyAppReady === `function`) {
+          window.notebookAppApi.notifyAppReady();
+        }
+      }
+    }
+
+
+    /* ---------- Event delegation (replaces 65 inline onclick/oninput/onchange) ---------- */
+    const debouncedFilterTimeline = debounce(() => filterTimeline(), 150);
+    const debouncedFilterTributes = debounce(() => filterTributes(), 150);
+    const debouncedKeepsake = debounce(() => updateKeepsakePreview(true), 150);
+    function bindDelegatedEvents() {
+      document.addEventListener(`click`, (ev) => {
+        const el = ev.target.closest(`[data-action]`);
+        if (!el) return;
+        const a = el.dataset.action;
+        const key = el.dataset.key, id = el.dataset.id, tab = el.dataset.tab, target = el.dataset.target;
+        if (a === `switch-tab`) switchPortalTab(tab);
+        else if (a === `scroll-to`) scrollToEl(target);
+        else if (a === `crop`) selectCropCycle(key, el);
+        else if (a === `daily`) selectDailySlice(key, el);
+        else if (a === `compare`) filterCompare(el.dataset.cat, el);
+        else if (a === `career`) selectZhanCareer(Number(el.dataset.idx), el);
+        else if (a === `drawer`) selectFilingDrawer(key, el);
+        else if (a === `corridor`) selectCorridorEra(key, el);
+        else if (a === `toggle-all-timeline`) toggleAllTimeline(el.dataset.open === `true`);
+        else if (a === `toggle-all-tributes`) toggleAllTributes(el.dataset.open === `true`);
+        else if (a === `reset-timeline`) resetTimelineFilters();
+        else if (a === `reset-tributes`) resetTributeFilters();
+        else if (a === `open-tribute-huang`) openPrincipalTributeInTab3();
+        else if (a === `open-principals`) openPrincipalsGalleryTab();
+        else if (a === `cycle-quote`) cycleKeepsakeQuote();
+        else if (a === `copy-keepsake`) copyKeepsakeToGuestbook();
+        else if (a === `post-guestbook`) postGuestbookEntry();
+        else if (a === `fill-sample`) fillSampleGuestbook();
+        else if (a === `export-guestbook`) exportGuestbookTxt();
+        else if (a === `clear-guestbook`) clearGuestbookEntries(el);
+        else if (a === `jump-timeline`) jumpToTimelineNode(id);
+        else if (a === `toggle-timeline`) toggleTimelineCard(id);
+        else if (a === `toggle-tribute`) toggleTributeText(id);
+      });
+      document.addEventListener(`input`, (ev) => {
+        const el = ev.target;
+        if (el.dataset.search === `timeline`) debouncedFilterTimeline();
+        else if (el.dataset.search === `tributes`) debouncedFilterTributes();
+        else if (el.dataset.keepsake === `text`) debouncedKeepsake();
+        else if (el.dataset.iot === `moisture-slider`) syncMoistureFromSlider(el.value);
+        else if (el.dataset.iot === `moisture-number`) syncMoistureFromNumber(el.value);
+        else if (el.dataset.iot === `temp-slider`) syncTempFromSlider(el.value);
+        else if (el.dataset.iot === `temp-number`) syncTempFromNumber(el.value);
+      });
+      document.addEventListener(`change`, (ev) => {
+        const el = ev.target;
+        if (el.dataset.filter === `timeline`) filterTimeline();
+        else if (el.dataset.filter === `tributes`) filterTributes();
+        else if (el.dataset.keepsake === `role`) updateKeepsakePreview(true);
+      });
+    }
+
+    document.addEventListener(`DOMContentLoaded`, () => {
+      bindDelegatedEvents();
+      initApp().then(() => {
+        if (window.location.hash === `#principals`) {
+          switchPortalTab(`principals`, true);
+        }
+      });
+
+      const tabOrder = [`museum`, `zhan`, `tribute`, `principals`];
+      tabOrder.forEach((key, idx) => {
+        const btn = document.getElementById(`tab-btn-${key}`);
+        if (!btn) return;
+        btn.addEventListener(`keydown`, (ev) => {
+          if (ev.key === `ArrowRight` || ev.key === `ArrowLeft`) {
+            ev.preventDefault();
+            const nextIdx = ev.key === `ArrowRight`
+              ? (idx + 1) % tabOrder.length
+              : (idx - 1 + tabOrder.length) % tabOrder.length;
+            const nextKey = tabOrder[nextIdx];
+            switchPortalTab(nextKey);
+            const nextBtn = document.getElementById(`tab-btn-${nextKey}`);
+            if (nextBtn) nextBtn.focus();
+          }
+        });
+      });
+    });
+
+    // 自動同步分頁 04 iframe 高度，消除雙重捲軸
+    window.addEventListener(`message`, (event) => {
+      if (event.data && event.data.type === `XIHAI_PRINCIPALS_HEIGHT`) {
+        const frame = document.getElementById(`principals-iframe`);
+        if (frame && event.data.height > 600) {
+          frame.style.height = `${event.data.height + 40}px`;
+        }
+      }
+    });
+  </script>
+</body>
+</html>

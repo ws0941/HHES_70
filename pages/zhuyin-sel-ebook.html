@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>與飛機賽跑的孩子・溪海七十注音版SEL版電子書</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;
+ background:#10233c;color:#f3e7cf;min-height:100vh;display:flex;flex-direction:column}
+header{padding:10px 16px 4px;display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+header h1{font-size:20px;letter-spacing:.08em}
+header .sub{font-size:14px;color:#cdb27e}
+#stageWrap{flex:1;display:flex;align-items:center;justify-content:center;padding:8px 12px;min-height:0}
+#stage{position:relative;width:min(100%,calc((100vh - 190px)*297/210));aspect-ratio:297/210;
+ background:#f6f1e7;border:3px solid #b08d4f;border-radius:10px;overflow:hidden;
+ box-shadow:0 10px 34px rgba(0,0,0,.45)}
+#pageImg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;-webkit-user-drag:none}
+@keyframes inR{from{transform:translateX(46px);opacity:.25}to{transform:none;opacity:1}}
+@keyframes inL{from{transform:translateX(-46px);opacity:.25}to{transform:none;opacity:1}}
+.inR{animation:inR .38s ease}.inL{animation:inL .38s ease}
+.zone{position:absolute;top:0;height:100%;width:50%;cursor:pointer;z-index:3}
+#zoneL{left:0}#zoneR{right:0}
+.zone span{position:absolute;top:50%;transform:translateY(-50%);font-size:40px;color:rgba(16,35,60,.0);
+ background:rgba(246,241,231,.0);border-radius:50%;width:64px;height:64px;line-height:64px;text-align:center;transition:.2s}
+#zoneL span{left:12px}#zoneR span{right:12px}
+.zone:hover span{color:#10233c;background:rgba(246,241,231,.82)}
+#progress{height:8px;background:rgba(243,231,207,.22)}
+#bar{height:100%;width:2.1%;background:#c9a45c;transition:width .35s ease}
+#toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;
+ padding:12px 14px 16px;background:rgba(0,0,0,.22)}
+button,select,input{font:inherit;font-size:18px;border-radius:10px;border:2px solid #b08d4f;
+ background:#f6f1e7;color:#33291d;padding:10px 16px;cursor:pointer}
+button:hover{background:#efe4cf}
+button:disabled{opacity:.42;cursor:default}
+#playBtn{background:#b23a2e;border-color:#d98a7e;color:#fdf6ec;font-weight:700;min-width:148px}
+#pageInfo{font-size:19px;font-weight:700;min-width:104px;text-align:center}
+#status{font-size:15px;color:#cdb27e;min-width:118px;text-align:center}
+#pageInput{width:82px;text-align:center;cursor:text}
+label{font-size:16px;color:#e8dcc0}
+@media(max-width:640px){header h1{font-size:16px}button,select,input{font-size:16px;padding:9px 11px}
+ #stage{width:100%}#status{display:none}}
+</style></head><body>
+<header><h1>與飛機賽跑的孩子</h1><span class="sub">溪海七十・注音版SEL版電子書（共47頁）</span></header>
+<div id="stageWrap"><div id="stage">
+<img id="pageImg" alt="故事書頁面">
+<div class="zone" id="zoneL" title="上一頁"><span>‹</span></div>
+<div class="zone" id="zoneR" title="下一頁"><span>›</span></div>
+</div></div>
+<div id="progress"><div id="bar"></div></div>
+<div id="toolbar">
+<button id="prevBtn">‹ 上一頁</button>
+<button id="playBtn">▶ 自動翻頁</button>
+<button id="nextBtn">下一頁 ›</button>
+<label>間隔 <select id="interval">
+<option value="3000">3秒</option><option value="5000" selected>5秒</option>
+<option value="8000">8秒</option><option value="10000">10秒</option></select></label>
+<span id="pageInfo">1 / 47</span>
+<label>跳到 <input id="pageInput" type="number" min="1" max="47" value="1"> 頁</label>
+<button id="goBtn">跳頁</button>
+<select id="toc" aria-label="目錄"></select>
+<button id="fsBtn">⛶ 全螢幕</button>
+<span id="status">點右邊下一頁</span>
+</div>
+<script>
+"use strict";
+const PAGES = ["zhuyin-sel-ebook-images/page-001.webp", "zhuyin-sel-ebook-images/page-002.webp", "zhuyin-sel-ebook-images/page-003.webp", "zhuyin-sel-ebook-images/page-004.webp", "zhuyin-sel-ebook-images/page-005.webp", "zhuyin-sel-ebook-images/page-006.webp", "zhuyin-sel-ebook-images/page-007.webp", "zhuyin-sel-ebook-images/page-008.webp", "zhuyin-sel-ebook-images/page-009.webp", "zhuyin-sel-ebook-images/page-010.webp", "zhuyin-sel-ebook-images/page-011.webp", "zhuyin-sel-ebook-images/page-012.webp", "zhuyin-sel-ebook-images/page-013.webp", "zhuyin-sel-ebook-images/page-014.webp", "zhuyin-sel-ebook-images/page-015.webp", "zhuyin-sel-ebook-images/page-016.webp", "zhuyin-sel-ebook-images/page-017.webp", "zhuyin-sel-ebook-images/page-018.webp", "zhuyin-sel-ebook-images/page-019.webp", "zhuyin-sel-ebook-images/page-020.webp", "zhuyin-sel-ebook-images/page-021.webp", "zhuyin-sel-ebook-images/page-022.webp", "zhuyin-sel-ebook-images/page-023.webp", "zhuyin-sel-ebook-images/page-024.webp", "zhuyin-sel-ebook-images/page-025.webp", "zhuyin-sel-ebook-images/page-026.webp", "zhuyin-sel-ebook-images/page-027.webp", "zhuyin-sel-ebook-images/page-028.webp", "zhuyin-sel-ebook-images/page-029.webp", "zhuyin-sel-ebook-images/page-030.webp", "zhuyin-sel-ebook-images/page-031.webp", "zhuyin-sel-ebook-images/page-032.webp", "zhuyin-sel-ebook-images/page-033.webp", "zhuyin-sel-ebook-images/page-034.webp", "zhuyin-sel-ebook-images/page-035.webp", "zhuyin-sel-ebook-images/page-036.webp", "zhuyin-sel-ebook-images/page-037.webp", "zhuyin-sel-ebook-images/page-038.webp", "zhuyin-sel-ebook-images/page-039.webp", "zhuyin-sel-ebook-images/page-040.webp", "zhuyin-sel-ebook-images/page-041.webp", "zhuyin-sel-ebook-images/page-042.webp", "zhuyin-sel-ebook-images/page-043.webp", "zhuyin-sel-ebook-images/page-044.webp", "zhuyin-sel-ebook-images/page-045.webp", "zhuyin-sel-ebook-images/page-046.webp", "zhuyin-sel-ebook-images/page-047.webp"];
+const TOC = [[1, "封面", ""], [2, "第一章　歲月啟航・溪海初章", "章節"], [3, "第1鏡　從天空開始", "第一章"], [4, "第2鏡　鳳凰木下的歲月", "第一章"], [5, "第3鏡　上學的路", "第一章"], [6, "第4鏡　晨光中的升旗", "第一章"], [7, "第5鏡　童年的遊戲", "第一章"], [8, "第6鏡　操場上的奔跑", "第一章"], [9, "第7鏡　蒸籠裡的溫暖", "第一章"], [10, "第8鏡　一顆種子的開始", "第一章"], [11, "第二章　燈火與愛・一所學校的溫度", "章節"], [12, "第9鏡　一棒接一棒的守護", "第二章"], [13, "第10鏡　深夜不熄的燈火", "第二章"], [14, "第11鏡　放學後的陪伴", "第二章"], [15, "第12鏡　一起工作的日子", "第二章"], [16, "第13鏡　歲月裡的美好時刻", "第二章"], [17, "第14鏡　離開校園，走向世界", "第二章"], [18, "第15鏡　帶著下一代回家", "第二章"], [19, "第16鏡　更多希望", "第二章"], [20, "第三章　食農與綠意・永續生態綠旗", "章節"], [21, "第17鏡　飛機掠過，綠意甦醒", "第三章"], [22, "第18鏡　環保成為習慣", "第三章"], [23, "第19鏡　珍惜每一滴水", "第三章"], [24, "第20鏡　從一株花開始", "第三章"], [25, "第21鏡　親手栽種", "第三章"], [26, "第22鏡　珍愛食物，從產地到餐桌", "第三章"], [27, "第23鏡　走進田野", "第三章"], [28, "第24鏡　綠旗榮耀", "第三章"], [29, "第四章　閱讀與展翼・讓世界看見溪海", "章節"], [30, "第25鏡　閱讀，打開世界的第一扇窗", "第四章"], [31, "第26鏡　努力被看見", "第四章"], [32, "第27鏡　開口說英語", "第四章"], [33, "第28鏡　向世界分享家鄉", "第四章"], [34, "第29鏡　探索科技", "第四章"], [35, "第30鏡　健康生活", "第四章"], [36, "第31鏡　小小行動家", "第四章"], [37, "第32鏡　與飛機賽跑的孩子", "第四章"], [38, "第五章　七十同行・展翼飛向未來", "章節"], [39, "第33鏡　七十印記", "第五章"], [40, "第34鏡　校友回家", "第五章"], [41, "第35鏡　師恩難忘", "第五章"], [42, "第36鏡　薪火相傳", "第五章"], [43, "第37鏡　七十同行", "第五章"], [44, "第38鏡　一棵樹的約定", "第五章"], [45, "第39鏡　展翼未來", "第五章"], [46, "第40鏡　溪海七十，感謝有你", "第五章"], [47, "結尾頁", ""]];
+const TOTAL = PAGES.length;
+let cur = 1, playing = false, timer = null;
+const img = document.getElementById("pageImg");
+const info = document.getElementById("pageInfo");
+const bar = document.getElementById("bar");
+const statusEl = document.getElementById("status");
+const playBtn = document.getElementById("playBtn");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const tocSel = document.getElementById("toc");
+const pageInput = document.getElementById("pageInput");
+const intervalSel = document.getElementById("interval");
+
+(function buildToc(){
+  let group = null, optgroup = null;
+  TOC.forEach(function(item){
+    const page = item[0], label = item[1], grp = item[2];
+    const opt = document.createElement("option");
+    opt.value = page; opt.textContent = "第" + page + "頁　" + label;
+    if (grp && grp !== group) {
+      group = grp;
+      optgroup = document.createElement("optgroup");
+      optgroup.label = grp;
+      tocSel.appendChild(optgroup);
+    }
+    if (grp && optgroup) optgroup.appendChild(opt); else tocSel.appendChild(opt);
+  });
+})();
+
+function show(page, dir) {
+  cur = Math.max(1, Math.min(TOTAL, page));
+  img.src = PAGES[cur - 1];
+  img.classList.remove("inR", "inL");
+  void img.offsetWidth;
+  if (dir) img.classList.add(dir > 0 ? "inR" : "inL");
+  info.textContent = cur + " / " + TOTAL;
+  bar.style.width = (cur / TOTAL * 100) + "%";
+  pageInput.value = cur;
+  tocSel.value = String(cur);
+  prevBtn.disabled = cur === 1;
+  nextBtn.disabled = cur === TOTAL;
+  if (cur === TOTAL && playing) stopAuto("讀完了・已停在結尾頁");
+  else if (!playing) statusEl.textContent = cur === TOTAL ? "讀完了" : "點右邊下一頁";
+}
+function resetTimer() {
+  if (!playing) return;
+  clearInterval(timer);
+  timer = setInterval(tick, Number(intervalSel.value));
+}
+function tick() {
+  if (cur >= TOTAL) { stopAuto("讀完了・已停在結尾頁"); return; }
+  show(cur + 1, 1);
+}
+function startAuto() {
+  if (cur >= TOTAL) show(1, -1);
+  playing = true;
+  playBtn.textContent = "⏸ 暫停翻頁";
+  statusEl.textContent = "自動翻頁中・每" + (Number(intervalSel.value)/1000) + "秒";
+  resetTimer();
+}
+function stopAuto(msg) {
+  playing = false;
+  clearInterval(timer); timer = null;
+  playBtn.textContent = "▶ 自動翻頁";
+  if (msg) statusEl.textContent = msg;
+}
+function go(page, dir) { show(page, dir); resetTimer(); }
+
+document.getElementById("zoneR").addEventListener("click", function(){ go(cur + 1, 1); });
+document.getElementById("zoneL").addEventListener("click", function(){ go(cur - 1, -1); });
+nextBtn.addEventListener("click", function(){ go(cur + 1, 1); });
+prevBtn.addEventListener("click", function(){ go(cur - 1, -1); });
+playBtn.addEventListener("click", function(){ playing ? stopAuto("已暫停") : startAuto(); });
+intervalSel.addEventListener("change", function(){
+  if (playing) { statusEl.textContent = "自動翻頁中・每" + (Number(intervalSel.value)/1000) + "秒"; resetTimer(); }
+});
+document.getElementById("goBtn").addEventListener("click", function(){
+  const p = parseInt(pageInput.value, 10);
+  if (!isNaN(p)) go(p, p >= cur ? 1 : -1);
+});
+pageInput.addEventListener("keydown", function(e){
+  if (e.key === "Enter") document.getElementById("goBtn").click();
+  e.stopPropagation();
+});
+tocSel.addEventListener("change", function(){
+  const p = parseInt(tocSel.value, 10);
+  go(p, p >= cur ? 1 : -1);
+});
+document.getElementById("fsBtn").addEventListener("click", function(){
+  if (document.fullscreenElement) document.exitFullscreen();
+  else document.documentElement.requestFullscreen();
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "ArrowRight" || e.key === " ") { e.preventDefault(); go(cur + 1, 1); }
+  else if (e.key === "ArrowLeft") { e.preventDefault(); go(cur - 1, -1); }
+  else if (e.key === "Home") go(1, -1);
+  else if (e.key === "End") go(TOTAL, 1);
+});
+let touchX = null;
+const stage = document.getElementById("stage");
+stage.addEventListener("touchstart", function(e){ touchX = e.changedTouches[0].clientX; }, {passive:true});
+stage.addEventListener("touchend", function(e){
+  if (touchX === null) return;
+  const dx = e.changedTouches[0].clientX - touchX;
+  touchX = null;
+  if (Math.abs(dx) > 48) go(cur + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+}, {passive:true});
+show(1, 0);
+</script></body></html>
